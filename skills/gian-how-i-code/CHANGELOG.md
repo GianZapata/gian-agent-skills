@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.76 — 2026-12-01
+
+- Superficie de captura: el texto explicativo prohibido incluye calificativos en la etiqueta ("(Admin)", "(opcional)").
+
 ## 1.4.75 — 2026-12-01
 
 - Superficie de captura (HARD): prohibido el texto explicativo no pedido (`helperText`, caption, tooltip o párrafo que describa el campo, su cálculo o a dónde se suma). Un texto existente en el componente no autoriza imitarlo en un campo nuevo.
