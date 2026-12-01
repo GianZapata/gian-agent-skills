@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.75 — 2026-12-01
+
+- Superficie de captura (HARD): prohibido el texto explicativo no pedido (`helperText`, caption, tooltip o párrafo que describa el campo, su cálculo o a dónde se suma). Un texto existente en el componente no autoriza imitarlo en un campo nuevo.
+
 ## 1.4.74 — 2026-11-27
 
 - `32` §1 nueva subsección Render según el request (HARD con Inertia): una sola `CustomException` cuyo `render()` responde envelope JSON a JSON, `back()->withErrors(...)` a Inertia con 422 o `errors`, y página de error solo para 401/403/404/5xx. Prohibido el segundo camino (`FormError::reject`). Un test por rama.
