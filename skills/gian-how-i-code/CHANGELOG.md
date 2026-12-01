@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.77 — 2026-12-01
+
+- Superficie de captura: el texto explicativo en campos no tocados de la misma pantalla se lista al cierre y se pregunta antes de quitarlo.
+
 ## 1.4.76 — 2026-12-01
 
 - Superficie de captura: el texto explicativo prohibido incluye calificativos en la etiqueta ("(Admin)", "(opcional)").
