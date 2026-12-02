@@ -1,6 +1,6 @@
 # Calidad visual de interfaz
 
-Abrir este archivo antes de la primera decisión visual si la tarea propone, crea, modifica o revisa UI visible. Plan, análisis y review incluidos. También si una feature funcional agrega UI. No hace falta que el pedido nombre skills.
+Abrir este archivo antes de la primera decisión visual si la tarea propone, crea, modifica o revisa UI visible. Plan, análisis y review incluidos. También si una feature funcional agrega UI. Agregar, renombrar o quitar un dato que el usuario ve (campo, columna, valor de enum, estado) es UI visible aunque el pedido hable solo de datos o de backend. No hace falta que el pedido nombre skills.
 
 No abrirlo para SQL, API sin superficie, git o infra.
 
@@ -79,7 +79,7 @@ No descartar la principal ni `impeccable` para preferir contexto de código. Una
 
 ## Obligaciones
 
-Aplican siempre, incluidas 2, 6, 8, 9, 10, 11 y 12. Solo 1, 3 y 5 se pueden omitir, y solo en un ajuste menor (sección Rediseño autorizado); el cierre declara cuáles se omitieron.
+Aplican siempre, incluidas 2, 6, 8, 9, 10, 11, 12 y 13. Solo 1, 3 y 5 se pueden omitir, y solo en un ajuste menor (sección Rediseño autorizado); el cierre declara cuáles se omitieron.
 
 1. Audiencia, tarea, contenido, frecuencia y restricciones antes del layout. Preguntar solo si no están y la decisión es material.
 2. Inspeccionar UI, tokens y componentes. En un refinamiento, conservar la identidad y corregir el defecto.
@@ -93,3 +93,4 @@ Aplican siempre, incluidas 2, 6, 8, 9, 10, 11 y 12. Solo 1, 3 y 5 se pueden omit
 10. Si no se vio después de intentarlo (9), decir exactamente qué falta y por qué. No afirmar acabado solo con código.
 11. La referencia (HTML, captura, Figma, plan) aporta composición, tokens y datos de ejemplo. Su título, sus notas de fase, muestra, Mock o entrega no son copy. Sección sin datos: constante + `TODO(datos)` en código, sin rótulo. Fuera de alcance: no se monta. Detectarlo, implementarlo igual y avisar en el plan y en el cierre (*Sin datos todavía*, *Texto de la referencia que no publiqué*). Ver `gian-how-i-code` `15`.
 12. Cada acción muestra su efecto donde el usuario está mirando. Si el efecto cae fuera del viewport (por ejemplo, filtra una tabla más abajo), la acción lleva hasta ahí con scroll y foco, o no se pone. Una flecha `→` promete navegación. Una acción no desaparece antes de que su resultado se vea. Al arreglar «no pasa nada», reproducir primero qué cambia y dónde, y no declarar que funciona sin verlo.
+13. Dato visible nuevo, renombrado o quitado: ubicar antes de escribir cada pantalla que lo muestra (tablas, formularios, filtros, detalle, exportaciones) y nombrarlas en el plan y en el cierre. El dato nuevo recibe el trato de sus hermanos: alineación, ancho, formato, valor vacío, orden y filtro si ellos los tienen, y un lugar en el layout móvil. Si la tabla o el formulario ya no lo absorbe (desborde, columnas apretadas, saltos de línea), decidir qué se prioriza, se oculta o pasa a detalle, y avisar; no encajarlo a la fuerza. Un test funcional (roles, etiquetas, valores) prueba el comportamiento, no el acabado: la obligación 9 se cumple igual. Una pantalla que consume el dato y quedó sin revisar se declara según la 10.
