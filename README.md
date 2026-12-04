@@ -17,6 +17,7 @@ Installed copies and this clone must stay the **same wording**. Do not put host 
 | `gian-code-review` | Read-only review of a diff through parallel lenses; runs alongside RDD |
 | `admin-dashboard-architect` | Admin panels, tables, forms and dialogs for a new surface; structure and copy rules elsewhere |
 | `modern-ui-architect` | Minimal modern UI for prototypes and new screens without an existing identity |
+| `gian-screen-audit` | Live read-only audit of a running app with Playwright: screen inventory, per-module findings (R1–R15) another model can implement, and re-audit |
 
 ## Layout
 
@@ -61,6 +62,7 @@ npx --yes skills@latest add GianZapata/gian-agent-skills \
   --skill gian-development-workflow \
   --skill gian-how-i-code \
   --skill gian-php-style \
+  --skill gian-screen-audit \
   --skill gian-ts-style \
   --skill modern-ui-architect
 ```
@@ -74,6 +76,7 @@ npx --yes skills@latest add GianZapata/gian-agent-skills \
   --skill gian-development-workflow \
   --skill gian-how-i-code \
   --skill gian-php-style \
+  --skill gian-screen-audit \
   --skill gian-ts-style \
   --skill modern-ui-architect \
   -g

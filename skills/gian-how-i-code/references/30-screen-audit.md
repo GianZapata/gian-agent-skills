@@ -61,13 +61,15 @@ Una tabla o lista resumen (dashboard, overview) responde «¿cuál necesita aten
 
 Tarjetas, KPIs y bloques siguen la misma lógica: un dato principal por tarjeta, sin apilar métricas que no responden la pregunta.
 
+Fricción y espacio desperdiciado (menú con pocas opciones, modal innecesario, dato duplicado, contenedor estrecho, tarjeta para un dato, texto que no aporta, campos unificables, pasos de más): reglas R1–R15 de la skill `gian-screen-audit`. No se copian aquí.
+
 ### 6. Estados
 
 Vacío, cargando (skeleton con forma, Hard Rule «Carga con forma»), error, y el caso extremo: nombres largos, valores en 0, muchísimos registros. Cada uno se ve bien y dice algo útil.
 
 ### 7. Visto en vivo
 
-Abrir la pantalla real a 375, 768 y 1440 px (`visual-quality.md`). Densidad, jerarquía, truncado y coherencia de acciones no se dan por cubiertos leyendo solo el código: si no se abrió, el reporte lo dice («leído, no visto»).
+Abrir la pantalla real a 375, 768 y 1440 px (`visual-quality.md`). Densidad, jerarquía, truncado y coherencia de acciones no se dan por cubiertos leyendo solo el código: si no se abrió, el reporte lo dice («leído, no visto»). Si el usuario acota los breakpoints (p. ej. «solo desktop»), se respetan y el reporte dice cuáles se omitieron. Para una auditoría en vivo con navegador (Playwright, solo lectura), usar `gian-screen-audit`.
 
 ## Severidad
 
