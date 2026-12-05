@@ -47,11 +47,12 @@ Todo va a `.audits/<AAAA-MM-DD>/` en la raíz del repo auditado. Es la única ru
 
 ## Seguridad
 
-- Permitido: navegar, escribir en campos, abrir menús y modales, filtrar, ordenar, y simular respuestas con interceptación de red (500, lista vacía, respuesta lenta, 403). Escribir en un campo que valida contra el servidor es lectura.
+- Permitido: navegar, escribir en campos, abrir menús y modales, filtrar, ordenar, y simular respuestas con interceptación de red (500, lista vacía, respuesta lenta, 403). Escribir en un campo que valida contra el servidor es lectura. Simular una respuesta por interceptación no altera datos del servidor: nunca cuenta como escritura.
 - Prohibido: enviar un formulario, confirmar una acción, borrar, desvincular, disparar mensajes, llamadas o correos.
 - Un control que guarda al cambiar se devuelve a su valor original y se reporta en «Valores restaurados».
 - Lo que no se pueda ver sin escribir se reporta como «no verificado». No se inventa.
 - Si la app no carga, repórtalo y detente.
+- El inicio de sesión se captura, se mide y se guarda antes de escribir las credenciales. Ningún snapshot ni resultado guardado lleva el valor de un campo de contraseña.
 - **Única excepción, escritura declarada.** Si un flujo exige escribir para avanzar (subir un archivo, crear un borrador), se hace solo cuando el usuario declaró qué escritura, con qué dato de prueba y dónde detenerse. Nunca se da el paso que confirma. El reporte lista lo que quedó creado.
 
 ## `inventario`
@@ -81,17 +82,18 @@ Un módulo o un flujo por corrida. Un solo navegador: ningún subagente navega.
      5. Contraste del texto secundario.
      6. Qué sobra o promete otra cosa: texto, adorno o bloque que no le sirve a quien usa la pantalla; icono o texto que no corresponde a lo que hace.
 
-     Las seis líneas de cada pantalla se escriben en `tmp/<módulo>-visual.md` antes de usar el snapshot o correr `checks.md`. Cada observación termina en una regla (R, D, V, E, C, A), en «Decisiones de diseño» o descartada con el motivo.
-   - **Subagente de visión.** Si el host tiene subagentes con visión, la pasada visual de cada pantalla la hace un subagente: uno por pantalla, no por captura. Recibe la captura de viewport, las de elemento de esa pantalla y la frase de «quién y para qué»; no recibe DOM, código ni mediciones. Hace la prueba de visión con la primera imagen y devuelve sus tres detalles y las seis líneas; se guardan en `tmp/<módulo>-visual.md`, una sección por pantalla. Si un subagente falla su prueba, o el host no tiene subagentes, la pasada de esa pantalla la haces tú antes de usar el snapshot. Tu prueba de visión, una vez por corrida, se mantiene: las capturas de estados (inválido, vacío, error, menú abierto) y toda comparación entre pantallas las miras tú. La línea `Visión` del reporte dice `subagente` y lleva los tres detalles del subagente de la primera pantalla; los tuyos van al inicio de `tmp/<módulo>-visual.md`.
+     Las seis líneas de cada pantalla se escriben en `tmp/<módulo>-visual.md` antes de usar el snapshot o correr `checks.md`. Cada observación termina en una regla (R, D, V, E, C, A), en «Decisiones de diseño» o descartada con el motivo. Las seis líneas son obligatorias por pantalla, las escriba quien las escriba. Una pantalla sin sus seis líneas en `tmp/<módulo>-visual.md` no está auditada.
+   - **Subagente de visión.** Si el host tiene subagentes con visión, la pasada visual de cada pantalla la hace un subagente: uno por pantalla, no por captura. Recibe la ruta de la captura de viewport y de las de elemento de esa pantalla, no la imagen pegada, y la frase de «quién y para qué»; las abre con su lector de imágenes; no recibe DOM, código ni mediciones. Hace la prueba de visión con la primera imagen y devuelve sus tres detalles y las seis líneas; se guardan en `tmp/<módulo>-visual.md`, una sección por pantalla. Si contesta que no ve la imagen, se le reenvía una vez con la ruta absoluta. Si vuelve a fallar, o el host no tiene subagentes, la pasada de esa pantalla la haces tú antes de usar el snapshot. Tu prueba de visión, una vez por corrida, se mantiene: las capturas de estados (inválido, vacío, error, menú abierto) y toda comparación entre pantallas las miras tú. La línea `Visión` del reporte dice `subagente` y lleva los tres detalles del subagente de la primera pantalla; los tuyos van al inicio de `tmp/<módulo>-visual.md`.
 4. **Interactúa** y captura cada estado: tab por los controles, valor válido e inválido en cada campo con validación, cada menú y modal, hover en acciones con tooltip.
 5. **Provoca estados** por interceptación: vacío, cargando, error del servidor, sin permisos, texto largo, muchas filas.
 6. **Lee consola y red.**
-7. **Mide** con `references/checks.md` lo que la captura mostró.
+7. **Mide** con `references/checks.md` lo que la captura mostró. Cada candidato que pasa su umbral se anota en `tmp/<módulo>-candidatos.md` con su destino: el ID del hallazgo, o descartado con lo que se vio en la captura. Ninguno queda sin destino. La medición confirma lo que viste; no lo descarta cuando el script no mide esa zona.
 8. **Coherencia de acciones.** Cada botón o link lleva a lo que nombra, con el filtro aplicado y visible y la misma cantidad que anunciaba.
 9. **Aplica** `references/rules.md` y `references/coverage.md`. Si es un flujo, llena primero la tabla de `references/flows.md`.
 10. **Ubica la causa.** Lee el código lo justo para nombrar el componente de origen. Una causa es un hallazgo: si ya existe en otro módulo, agrega la pantalla a su lista.
-11. Escribe `<módulo>.md` y actualiza `inventory.md` e `index.md` según `references/report-format.md`.
-12. Entrega el siguiente prompt («implementar» y «re-auditar») y la ruta del reporte, el conteo por severidad y lo no verificado.
+11. **Cobertura.** Por pantalla marca `sí`, `parcial` o `no` en: pasada visual, interacción, estados, consola y red, medición, candidatos resueltos. Una pantalla con la pasada visual o la medición en `no` se lista en la línea `Incompletas` del encabezado de `<módulo>.md` y no pasa a `auditada` en `inventory.md`.
+12. Escribe `<módulo>.md` y actualiza `inventory.md` e `index.md` según `references/report-format.md`.
+13. Entrega el siguiente prompt («implementar» y «re-auditar») y la ruta del reporte, el conteo por severidad y lo no verificado.
 
 ## `re-auditar`
 

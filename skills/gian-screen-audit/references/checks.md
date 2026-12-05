@@ -1,6 +1,6 @@
 # Medición en la página
 
-Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o equivalente). Devuelve **candidatos**, no hallazgos: cada uno se confirma en la captura antes de entrar al reporte. Corre después de la pasada visual (`SKILL.md`, paso 3), en cada viewport y en cada estado que importe (modal abierto incluido).
+Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o equivalente). Devuelve **candidatos**, no hallazgos: cada uno se confirma en la captura antes de entrar al reporte. Corre después de la pasada visual (`SKILL.md`, paso 3), en cada viewport y en cada estado que importe (modal abierto incluido). Un candidato sobre su umbral nunca se ignora: termina en hallazgo o descartado con motivo (`SKILL.md`, paso 7).
 
 ```js
 () => {
@@ -69,7 +69,7 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
         label: clean(label?.textContent) || el.getAttribute('aria-label') || '',
         placeholder: el.getAttribute('placeholder') || '',
         helper: helperId ? helperId.split(' ').map((id) => clean(document.getElementById(id)?.textContent)).join(' | ') : '',
-        value: el.value ?? '',
+        value: el.type === 'password' ? '' : (el.value ?? ''),
         disabled: el.disabled || el.readOnly || el.getAttribute('aria-disabled') === 'true',
         height: Math.round(r.height),
         radius: s.borderTopLeftRadius,
@@ -308,7 +308,7 @@ Para confirmar lo que la captura mostró entre elementos concretos (alineación,
   const own = (el) => clean(el.matches('input, textarea') ? el.value || el.getAttribute('placeholder') : el.textContent);
   const all = [...document.querySelectorAll('body *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
   return texts.map((text) => {
-    const el = all.filter((e) => own(e).includes(text)).sort((a, b) => own(a).length - own(b).length)[0];
+    const el = all.filter((e) => own(e).toLowerCase().includes(text.toLowerCase())).sort((a, b) => own(a).length - own(b).length)[0];
     if (!el) return { text, found: false };
     const box = el.closest('button, [role="button"], input, select, textarea') || el;
     const range = document.createRange();
@@ -329,3 +329,4 @@ Dos elementos que deberían compartir borde o renglón y difieren de 2 a 12 px e
 - Componentes que no usan `label` ni `aria-describedby` devuelven `label` y `helper` vacíos. Lee esos textos de la captura.
 - Si el script falla en la página, repórtalo y sigue con la captura. No lo reescribas en cada pantalla.
 - Una acción suelta en la orilla (un botón de página) resta vacío a `width`; R4 se confirma en la captura.
+- El primer script mide `main` o el diálogo abierto. Un panel fuera de `main` (una mitad de marca, una barra lateral) no entra en `width`: se mide con «Medir elementos señalados» o se juzga en la captura con `Fuente: captura`.

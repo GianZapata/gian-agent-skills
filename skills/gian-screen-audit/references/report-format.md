@@ -11,6 +11,7 @@ Todo vive en `.audits/<AAAA-MM-DD>/`. Las rutas dentro de los reportes son relat
   shots/<módulo>/<pantalla>-<estado>-<viewport>.png
   scripts/               scripts propios, si hicieron falta
   tmp/<módulo>-visual.md   pasada visual, una sección por pantalla
+  tmp/<módulo>-candidatos.md   candidatos medidos y su destino
 ```
 
 Nombres de captura en minúsculas y con guiones: `users-create-default-1440.png`, `users-create-invalid-email-1440.png`. La re-auditoría agrega `-after`.
@@ -51,7 +52,14 @@ Viewports: 1440
 Pantallas: /users, /users/create, /users/3/edit
 Rol y viewport: admin · 1440
 Visión: archivo — botón principal cobalto arriba a la derecha; zona vacía más grande a la derecha del formulario; ninguno
+Incompletas: /users/3/edit
 Resumen: 1 Alta · 3 Media · 4 Baja
+
+## Cobertura
+| Pantalla | Visual | Interacción | Estados | Consola y red | Medición | Candidatos |
+|---|---|---|---|---|---|---|
+| /users | sí | sí | parcial | sí | sí | sí |
+| /users/3/edit | no | sí | no | sí | sí | parcial |
 
 ## Hallazgos
 (bloques, de mayor a menor severidad)
@@ -84,7 +92,7 @@ Un flujo agrega su tabla de `flows.md` y el conteo antes de «Hallazgos».
 Se escribe para que otro modelo lo ejecute sin más contexto.
 
 ```
-### H-012 · R4 · Media
+### H-012 · R4 Contenedor angosto o acciones de página desalineadas · Media
 Pantallas: /users/create, /users/3/edit, /tenants/create
 Rol y viewport: admin · 1440
 Componente de origen: resources/js/.../UserFormFields.tsx
@@ -98,7 +106,8 @@ Veredicto: [ ] aprobar  [ ] ajustar  [ ] descartar
 Nota del usuario:
 ```
 
-- El encabezado lleva ID, regla o letra de cobertura (`R4`, `D1`, `V1`, `E`, `C`, `A`, `Bug`) y severidad.
+- El encabezado lleva ID, la regla con su nombre copiado de la tabla de `SKILL.md` y severidad. Una letra de cobertura lleva el nombre de su sección en `coverage.md` (`E Estados`, `Bug Consola y red`). Si el nombre no describe lo que pasa, la regla está mal elegida.
+- `Pantallas` lista solo donde el problema se comprobó. `Captura` es una imagen donde el problema se ve.
 - IDs `H-001`… únicos en toda la auditoría, no por módulo. No se renumeran ni se reusan.
 - `Fuente` dice quién detectó el hallazgo: `captura` (solo visible en la imagen: contraste, jerarquía, encimado, recorte), `medición` (solo en el DOM, `checks.md`, consola o red) o `ambas`. Un hallazgo visual sin captura abierta no entra.
 - `Componente de origen` se deja como «no ubicado» si no se encontró. No se adivina.
@@ -125,7 +134,7 @@ Nota del usuario:
 ```
 
 - Sin severidad y fuera del conteo del Resumen.
-- Dos opciones concretas, ninguna con datos que el sistema no tiene.
+- Dos opciones concretas, ninguna con datos que el sistema no tiene ni con datos de la plataforma en una pantalla sin sesión.
 - Máximo tres por módulo.
 - IDs `DD-01`… únicos en toda la auditoría.
 - No se implementa nada sin elección marcada.

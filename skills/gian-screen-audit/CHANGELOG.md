@@ -18,6 +18,7 @@ Agrega dos familias de reglas, decisiones de diseño y corrige las mediciones.
 - La propuesta es una sola decisión, nunca condicional.
 - R3 y R6 ampliadas.
 - Severidad de paleta, de A y de V.
+- Cobertura por pantalla y línea `Incompletas`; candidatos medidos con destino obligatorio; nombre de la regla en el encabezado del hallazgo; credenciales fuera de snapshots y resultados.
 
 ## 2.0.0
 

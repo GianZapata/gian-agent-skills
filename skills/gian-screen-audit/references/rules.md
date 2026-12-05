@@ -218,6 +218,7 @@ Elementos hermanos de un bloque, o de zonas espejo (dos mitades, dos columnas), 
 - Criterio de aceptación: diferencia de 0 a 1 px.
 - BAD: una etiqueta que arranca 6 px a la derecha del borde del pie de su mismo panel; los pies de dos mitades a distinta altura.
 - GOOD: un solo eje por bloque.
+- No es V1: una diferencia mayor a 12 px, ni un bloque centrado frente a un logo o un pie anclados al margen de la página. Eso es composición; si estorba, va a «Decisiones de diseño».
 
 ## V2. Fuera del sistema declarado
 
