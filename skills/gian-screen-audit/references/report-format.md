@@ -106,7 +106,7 @@ Veredicto: [ ] aprobar  [ ] ajustar  [ ] descartar
 Nota del usuario:
 ```
 
-- El encabezado lleva ID, la regla con su nombre copiado de la tabla de `SKILL.md` y severidad. Una letra de cobertura lleva el nombre de su sección en `coverage.md` (`E Estados`, `Bug Consola y red`). Si el nombre no describe lo que pasa, la regla está mal elegida.
+- El encabezado lleva el ID y el nombre de la regla copiados de las tablas de `SKILL.md`, y la severidad; en cobertura, la letra y su nombre (`E Estados`, `C Consistencia`, `A Accesibilidad básica`, `Bug Consola y red`). Si el nombre no describe lo que pasa, la regla está mal elegida.
 - `Pantallas` lista solo donde el problema se comprobó. `Captura` es una imagen donde el problema se ve.
 - IDs `H-001`… únicos en toda la auditoría, no por módulo. No se renumeran ni se reusan.
 - `Fuente` dice quién detectó el hallazgo: `captura` (solo visible en la imagen: contraste, jerarquía, encimado, recorte), `medición` (solo en el DOM, `checks.md`, consola o red) o `ambas`. Un hallazgo visual sin captura abierta no entra.

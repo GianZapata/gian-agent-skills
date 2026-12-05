@@ -69,7 +69,7 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
         label: clean(label?.textContent) || el.getAttribute('aria-label') || '',
         placeholder: el.getAttribute('placeholder') || '',
         helper: helperId ? helperId.split(' ').map((id) => clean(document.getElementById(id)?.textContent)).join(' | ') : '',
-        value: el.type === 'password' ? '' : (el.value ?? ''),
+        value: /pass/i.test([el.type, el.name, el.id, el.getAttribute('autocomplete')].join(' ')) ? '' : (el.value ?? ''),
         disabled: el.disabled || el.readOnly || el.getAttribute('aria-disabled') === 'true',
         height: Math.round(r.height),
         radius: s.borderTopLeftRadius,

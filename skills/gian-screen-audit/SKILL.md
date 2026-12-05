@@ -52,7 +52,7 @@ Todo va a `.audits/<AAAA-MM-DD>/` en la raíz del repo auditado. Es la única ru
 - Un control que guarda al cambiar se devuelve a su valor original y se reporta en «Valores restaurados».
 - Lo que no se pueda ver sin escribir se reporta como «no verificado». No se inventa.
 - Si la app no carga, repórtalo y detente.
-- El inicio de sesión se captura, se mide y se guarda antes de escribir las credenciales. Ningún snapshot ni resultado guardado lleva el valor de un campo de contraseña.
+- Ningún snapshot ni resultado guardado lleva el valor de un campo de contraseña. Antes de guardar, quita ese valor, lo hayas escrito tú o venga precargado, esté oculto o visible.
 - **Única excepción, escritura declarada.** Si un flujo exige escribir para avanzar (subir un archivo, crear un borrador), se hace solo cuando el usuario declaró qué escritura, con qué dato de prueba y dónde detenerse. Nunca se da el paso que confirma. El reporte lista lo que quedó creado.
 
 ## `inventario`
