@@ -1,4 +1,4 @@
-# Reglas R1–R15 y D1–D7
+# Reglas R1–R15, D1–D7 y V1–V5
 
 Cada regla trae su criterio y un ejemplo. El criterio decide; el ejemplo solo ilustra. Los números se miden con `checks.md`, no se estiman.
 
@@ -27,6 +27,9 @@ Un valor se muestra una vez por bloque. Un estado se muestra en un solo lugar.
 - Entre bloques: subtítulo que repite el correo del campo de abajo; chip de estado más una fila «Estado» con el mismo texto; vista previa de algo que la página ya muestra.
 - Dentro de un campo: el valor completo en el sufijo del input, en una línea debajo y en la vista previa; «disponible» como icono, texto y chip.
 - En un flujo: el mismo total en el encabezado, en el panel lateral y en el pie.
+- El mismo conteo en una cifra, en el título de la tabla y en su pie.
+- La misma salida ofrecida tres veces: migas, enlace de regreso y botón «Volver».
+- El mismo horario o valor en el control, en una línea de ayuda y en un resumen.
 - No es repetición si el segundo lugar agrega algo (motivo, fecha, desglose).
 
 ## R4. Contenedor angosto o acciones desalineadas
@@ -49,6 +52,7 @@ Un helper se queda solo si da algo que la etiqueta y el placeholder no dan: form
 
 - BAD: «Nombre» + «Nombre visible en el listado». «Datos del usuario» + «Actualiza nombre, correo, contraseña o rol».
 - GOOD: «Déjala vacía para mantener la contraseña actual».
+- Aplica igual al rótulo sobre el título que repite la sección o las migas, al subtítulo de una cifra que repite su etiqueta y al pie decorativo. BAD: «PLATAFORMA» sobre «Empresas»; «Total empresas» + «Registradas en plataforma».
 - El texto nuevo se propone; no se cambia sin aprobación.
 
 ## R7. Campos que se pueden unir
@@ -137,11 +141,11 @@ R1–R15 miran el desperdicio funcional: clics, modales, datos repetidos. La fam
 
 Fuentes del criterio: guías de densidad de dashboards, de visualización de datos y de interfaces web. Este archivo ya trae los umbrales; no hace falta cargar otras skills.
 
-La paleta no es hallazgo por gusto. Solo entra si el texto falla el contraste WCAG (4.5:1 normal, 3:1 grande) o si dos series de un gráfico no se distinguen. Un cambio de dirección visual va al documento de diseño del proyecto, no al reporte.
+La paleta no es hallazgo por gusto. Solo entra si el texto falla el contraste WCAG (4.5:1 normal, 3:1 grande) o si dos series de un gráfico no se distinguen. Un cambio de dirección visual va a «Decisiones de diseño», nunca como hallazgo. Un color que contradice el tema declarado es V2.
 
 ## D1. Tarjeta o panel con mucho vacío
 
-Más del 40% del alto de la tarjeta queda sin contenido (`density[].emptyRatio` mayor a 0.40).
+Una franja vacía continua mide más del 40% del alto de la tarjeta (`density[].emptyRatio` mayor a 0.40).
 
 - No cuenta el vacío de un estado vacío bien diseñado, que tiene su propio mensaje y acción.
 - Propuesta: alto según el contenido, o juntar la tarjeta con su vecina en la misma fila.
@@ -177,7 +181,7 @@ Las cifras de arriba no siguen la prioridad de quien usa la pantalla.
 
 ## D5. Tabla que debería ser lista o cifras en línea
 
-Una tabla con menos de 3 filas o menos de 3 columnas reales, o con una cabecera que es adorno (`tables[]` con `rows < 3` o `cols < 3`, o cabecera con radio, fondo fuerte o sombra propia).
+Una tabla con menos de 3 filas o menos de 3 columnas reales, o con una cabecera que es adorno (`tables[]` con `rows < 3` o `colCount < 3`, o cabecera con radio, fondo fuerte o sombra propia).
 
 - Propuesta: lista de pares etiqueta–valor, cifras en línea o una franja de celdas.
 - Si la tabla crece con los datos (listado paginado), no aplica con pocas filas de prueba.
@@ -202,3 +206,47 @@ Una zona vacía grande (más del 25% del ancho útil en una fila, o una columna 
 - Nunca inventes un dato, una métrica ni un gráfico que el sistema no tiene. Si no hay dato, la propuesta es achicar o reacomodar (D1, R4), no rellenar.
 - BAD: «agregar un gráfico de tendencia» sin que exista la serie.
 - GOOD: «mostrar la fecha del último pago, que ya está en la ficha del deudor».
+
+# Acabado visual (V1–V5)
+
+La familia V mira lo que solo se ve en la captura. Cada regla exige un criterio que otro pueda comprobar; una impresión que no se puede escribir así no es hallazgo. Antes de señalar una forma o un color se lee el tema, los tokens o el documento de diseño del proyecto: el sistema declarado manda.
+
+## V1. Alineación rota
+
+Elementos hermanos de un bloque, o de zonas espejo (dos mitades, dos columnas), que deberían compartir borde o renglón y difieren de 2 a 12 px. Se confirma con «Medir elementos señalados» (`checks.md`).
+
+- Criterio de aceptación: diferencia de 0 a 1 px.
+- BAD: una etiqueta que arranca 6 px a la derecha del borde del pie de su mismo panel; los pies de dos mitades a distinta altura.
+- GOOD: un solo eje por bloque.
+
+## V2. Fuera del sistema declarado
+
+Dos casos: dos controles del mismo tipo con radio, alto o grosor distintos en la misma pantalla (`shapes[]`); o un control o color que contradice el valor que el tema declara.
+
+- No es hallazgo: botones en cápsula con campos de radio chico cuando se repite igual en todas las pantallas; eso es decisión del sistema.
+- Sin tema declarado, proponer unificar formas o cambiar el color de acento va a «Decisiones de diseño».
+
+## V3. Patrón que promete otra cosa
+
+- Texto estático donde la convención pone un enlace o una acción.
+- Icono que no corresponde a la acción.
+- Control que no parece control, o texto que parece enlace y no lo es.
+- Un mismo lugar que cambia de significado entre vistas.
+
+Antes de proponer el enlace que falta, comprueba en las rutas que la función existe; si no existe, la propuesta es quitar el texto.
+
+- BAD: «Acceso corporativo» junto a «Recordarme», donde va la recuperación de contraseña; «Volver» con una X; un chip que en detalle dice el estado de la empresa y en edición la disponibilidad del subdominio.
+
+## V4. Elemento que no le sirve a quien usa la pantalla
+
+Se decide con la frase «quién y para qué» (`SKILL.md`, paso 2). Adorno sin relación con la tarea ni con el producto, bloque de venta en una pantalla interna, lenguaje de arquitectura a la vista.
+
+- Propuesta: quitarlo. Si quitarlo deja un hueco que pide rediseñar, va a «Decisiones de diseño».
+- Nunca se rellena con datos, métricas ni vistas previas que el sistema no tiene (D7).
+- BAD: una flecha gris gigante en el panel de un login; «Aislamiento por empresa» en el pie.
+
+## V5. Texto cortado en reposo
+
+Un marcador, una etiqueta o un botón recortado a 1440 sin que el usuario haya escrito nada (`controls[].placeholderCut`, o visible en la captura).
+
+- BAD: «Buscar por nombre o domin».

@@ -50,6 +50,7 @@ Implementa solo los hallazgos con veredicto aprobar o ajustar, uno por cambio.
 En los de ajustar manda la nota del usuario sobre la propuesta.
 Respeta "No tocar". Si un hallazgo nombra varias pantallas, corrige el componente de origen, no cada pantalla.
 No instales librerías que el reporte no marque como aprobadas.
+Implementa también las decisiones de diseño con elección A o B marcada, tal como dice la opción. Las que no tengan elección no se tocan.
 No marques nada como cerrado: eso lo decide la re-auditoría.
 
 Al terminar lista los IDs que tocaste y los que no pudiste, con el motivo.

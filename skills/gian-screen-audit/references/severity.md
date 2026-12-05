@@ -32,16 +32,21 @@ Cada hallazgo lleva una sola. Ante la duda entre dos, la menor.
 - E: estado de error ausente, o estado vacío o de error sin mensaje útil.
 - Texto cortado o encimado.
 - Bug de consola que no rompe la pantalla.
+- Contraste WCAG insuficiente en texto, o series de un gráfico que no se distinguen.
+- V3, V5.
+- A: modal que no atrapa el foco o no cierra con Escape; orden de tab que no sigue el visual.
 
 ## Baja
 
 - R3, R4, R5, R6, R7.
 - D1, D3, D5, D7.
-- Paleta solo por contraste WCAG insuficiente o series que no se distinguen: Media si afecta texto, Baja si es adorno.
+- V1, V2, V4.
+- Contraste insuficiente en adorno o borde.
 - R9 que no es un secreto.
 - El resto de R10, R11 y R12.
 - C.
 - E: estado vacío sin guía.
+- El resto de A.
 - Desviaciones menores del sistema de diseño.
 
 ## Ajustes

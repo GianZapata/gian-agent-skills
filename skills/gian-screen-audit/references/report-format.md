@@ -35,6 +35,9 @@ Viewports: 1440
 
 ## No accesible
 - /reports: 403 con los dos roles.
+
+## Sin enlace
+- /sendings/14/review: abierta con un ID del listado de envíos; ninguna pantalla la enlaza.
 ```
 
 `Estado`: `pendiente`, `auditada`, `no accesible`. `Acciones con efecto` se escribe como `verbo + objeto`; dos filas con la misma entrada son candidatas a R13.
@@ -46,10 +49,14 @@ Viewports: 1440
 
 Pantallas: /users, /users/create, /users/3/edit
 Rol y viewport: admin · 1440
+Visión: archivo — botón principal cobalto arriba a la derecha; zona vacía más grande a la derecha del formulario; ninguno
 Resumen: 1 Alta · 3 Media · 4 Baja
 
 ## Hallazgos
 (bloques, de mayor a menor severidad)
+
+## Decisiones de diseño
+(bloques DD, máximo tres)
 
 ## Librerías recomendadas
 | Qué resuelve | Opción | Ya instalada | Pantallas |
@@ -68,6 +75,8 @@ Resumen: 1 Alta · 3 Media · 4 Baja
 ```
 
 Un flujo agrega su tabla de `flows.md` y el conteo antes de «Hallazgos».
+
+`Visión` dice cómo se vio la captura: `archivo | inline | subagente | no disponible`, y los tres detalles de la prueba de visión: botón principal (color y posición); zona vacía más grande; elemento desalineado o pegado, o «ninguno». Con `no disponible` no lleva detalles y todo hallazgo visual va a «No verificado».
 
 ## Bloque de hallazgo
 
@@ -88,13 +97,37 @@ Veredicto: [ ] aprobar  [ ] ajustar  [ ] descartar
 Nota del usuario:
 ```
 
-- El encabezado lleva ID, regla o letra de cobertura (`R4`, `D1`, `E`, `C`, `A`, `Bug`) y severidad.
+- El encabezado lleva ID, regla o letra de cobertura (`R4`, `D1`, `V1`, `E`, `C`, `A`, `Bug`) y severidad.
 - IDs `H-001`… únicos en toda la auditoría, no por módulo. No se renumeran ni se reusan.
 - `Fuente` dice quién detectó el hallazgo: `captura` (solo visible en la imagen: contraste, jerarquía, encimado, recorte), `medición` (solo en el DOM, `checks.md`, consola o red) o `ambas`. Un hallazgo visual sin captura abierta no entra.
 - `Componente de origen` se deja como «no ubicado» si no se encontró. No se adivina.
 - `Criterio de aceptación` es medible o visible en una captura. «Se ve mejor» no sirve.
+- El criterio de aceptación se comprueba solo; si depende de que otro hallazgo se aplique primero, lo dice con su ID.
+- La propuesta es una sola decisión; nunca condicional (si X haz A, si no B).
 - `No tocar` nombra lo que el cambio no debe mover.
 - Un hallazgo que ya existe en otro módulo no se duplica: se agrega la pantalla a su lista y este reporte lo cita por ID.
+
+## Bloque de decisión de diseño
+
+Va en «Decisiones de diseño» de `<módulo>.md`, después de «Hallazgos».
+
+```
+### DD-01 · <qué se decide>
+Pantallas: /login
+Captura: shots/auth/login-default-1440.png
+Por qué: <la frase de quién y para qué, o la regla que no alcanza>
+Opción A: <cambio concreto>
+Opción B: <cambio concreto>
+Recomendada: A — <motivo en una línea>
+Elección: [ ] A  [ ] B  [ ] dejar igual
+Nota del usuario:
+```
+
+- Sin severidad y fuera del conteo del Resumen.
+- Dos opciones concretas, ninguna con datos que el sistema no tiene.
+- Máximo tres por módulo.
+- IDs `DD-01`… únicos en toda la auditoría.
+- No se implementa nada sin elección marcada.
 
 ## `index.md`
 
@@ -110,6 +143,9 @@ Progreso: 3 de 7 módulos
 
 ## Todos los hallazgos
 | ID | Regla | Severidad | Módulo | Pantallas | Veredicto | Estado |
+
+## Decisiones de diseño
+| ID | Módulo | Elección |
 
 ## Librerías recomendadas
 ## No verificado

@@ -1,4 +1,4 @@
-# Cobertura fuera de R1–R15
+# Cobertura fuera de R1–R15, D1–D7 y V1–V5
 
 Cuatro revisiones que se hacen en cada pantalla auditada. En el reporte llevan su letra en lugar del número de regla.
 

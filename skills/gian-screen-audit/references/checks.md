@@ -14,14 +14,45 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
   const root = document.querySelector('[role="dialog"]') || document.querySelector('main') || document.body;
   const rootRect = root.getBoundingClientRect();
 
-  // R4: ancho que ocupa el contenido contra el ancho útil.
-  const content = [...root.querySelectorAll('input, select, textarea, button, a, table, p, h1, h2, h3, li, td, th, label')].filter(visible);
-  const left = Math.min(...content.map((el) => el.getBoundingClientRect().left));
-  const right = Math.max(...content.map((el) => el.getBoundingClientRect().right));
-  const width = {
-    usable: Math.round(rootRect.width),
-    used: Math.round(right - left),
-    emptyRatio: +(1 - (right - left) / rootRect.width).toFixed(2),
+  // R4: ancho cubierto por contenido y contenedores contra el ancho útil.
+  const contentRects = (el) => {
+    const rects = [];
+    const range = document.createRange();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim() || !n.parentElement || !visible(n.parentElement)) continue;
+      range.selectNodeContents(n);
+      rects.push(...range.getClientRects());
+    }
+    for (const m of el.querySelectorAll('svg, img, canvas, video, input, select, textarea, button')) {
+      if (visible(m)) rects.push(m.getBoundingClientRect());
+    }
+    return rects.filter((b) => b.width > 0 && b.height > 0);
+  };
+  const framed = [...root.querySelectorAll('*')].filter((el) => {
+    if (!visible(el)) return false;
+    const s = getComputedStyle(el);
+    return el.matches('table, [role="table"], [role="grid"]') || s.boxShadow !== 'none' || (parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0);
+  }).map((el) => el.getBoundingClientRect());
+  let covered = 0;
+  let cursor = rootRect.left;
+  const spans = [...contentRects(root), ...framed].sort((a, b) => a.left - b.left);
+  for (const b of spans) {
+    const start = Math.max(b.left, cursor);
+    const end = Math.min(b.right, rootRect.right);
+    if (end > start) { covered += end - start; cursor = end; }
+  }
+  const width = spans.length
+    ? { usable: Math.round(rootRect.width), used: Math.round(covered), emptyRatio: +(1 - covered / rootRect.width).toFixed(2) }
+    : { usable: Math.round(rootRect.width), used: 0, emptyRatio: null };
+
+  // V5: marcador más ancho que el campo.
+  const ruler = document.createElement('canvas').getContext('2d');
+  const placeholderCut = (el, s) => {
+    const text = el.getAttribute('placeholder');
+    if (!text || el.value) return false;
+    ruler.font = s.font || `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    return ruler.measureText(text).width > el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
   };
 
   // R6, R10, R11: anatomía y textos de cada control.
@@ -46,8 +77,23 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
         padRight: px(s.paddingRight),
         labelGap: lr ? Math.round(sameRow ? r.left - lr.right : r.top - lr.bottom) : null,
         labelSide: lr ? (sameRow ? 'inline' : 'above') : null,
+        placeholderCut: placeholderCut(el, s),
       };
     });
+
+  // V2: formas por tipo de control.
+  const kind = (el) => el.matches('button, [role="button"]') ? 'button'
+    : el.matches('input[type=checkbox], [role="checkbox"], [role="switch"]') ? 'checkbox'
+    : el.matches('select, [role="combobox"]') ? 'select' : 'field';
+  const shapeCount = new Map();
+  for (const el of [...root.querySelectorAll('button, [role="button"], input:not([type=hidden]):not([type=radio]), select, textarea, [role="combobox"], [role="checkbox"], [role="switch"]')].filter(visible)) {
+    if (kind(el) === 'button' && !clean(el.textContent)) continue;
+    const r = el.getBoundingClientRect();
+    const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+    const key = `${kind(el)}|${radius >= r.height / 2 ? 'pill' : radius}`;
+    shapeCount.set(key, (shapeCount.get(key) || 0) + 1);
+  }
+  const shapes = [...shapeCount].map(([key, count]) => { const [type, radius] = key.split('|'); return { type, radius, count }; });
 
   // R9: textos con forma de dato interno.
   const patterns = {
@@ -95,6 +141,7 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
     overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     width,
     controls,
+    shapes,
     internal,
     repeated,
     unnamed,
@@ -107,6 +154,9 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
 | Campo | Umbral | Regla |
 |---|---|---|
 | `width.emptyRatio` | mayor a 0.30 en escritorio | R4 |
+| `width.emptyRatio` | `null`: no hay contenido medible; se revisa como estado vacío, no como R4 | E |
+| `controls[].placeholderCut` | `true` | V5 |
+| `shapes[]` | dos filas del mismo `type` con distinto `radius` | V2 |
 | `controls[].padLeft` / `padRight` | menor a 8 | R11 |
 | `controls[].labelGap` | menor a 8 | R11 |
 | `controls[].height` o `radius` distintos entre hermanos | cualquier diferencia | R11 |
@@ -130,16 +180,34 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
   };
   const px = (v) => parseFloat(v) || 0;
   const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();
-  const textBox = (el) => {
+  const contentRects = (el) => {
+    const rects = [];
     const range = document.createRange();
-    range.selectNodeContents(el);
-    const rects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
-    if (!rects.length) return null;
-    return {
-      top: Math.min(...rects.map((r) => r.top)),
-      bottom: Math.max(...rects.map((r) => r.bottom)),
-      width: Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left)),
-    };
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim() || !n.parentElement || !visible(n.parentElement)) continue;
+      range.selectNodeContents(n);
+      rects.push(...range.getClientRects());
+    }
+    for (const m of el.querySelectorAll('svg, img, canvas, video, input, select, textarea, button')) {
+      if (visible(m)) rects.push(m.getBoundingClientRect());
+    }
+    return rects.filter((b) => b.width > 0 && b.height > 0);
+  };
+  const textWidth = (el) => {
+    const rects = contentRects(el);
+    return rects.length ? Math.max(...rects.map((b) => b.right)) - Math.min(...rects.map((b) => b.left)) : 0;
+  };
+  const largestGap = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    let cursor = r.top + px(s.paddingTop);
+    let max = 0;
+    for (const b of contentRects(el).sort((a, c) => a.top - c.top)) {
+      max = Math.max(max, b.top - cursor);
+      cursor = Math.max(cursor, b.bottom);
+    }
+    return Math.max(max, r.bottom - px(s.paddingBottom) - cursor);
   };
   const label = (el) => clean(el.querySelector('h1,h2,h3,h4,[role="heading"]')?.textContent || el.textContent).slice(0, 50);
 
@@ -154,9 +222,7 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
     .filter((el) => !cards.some((other) => other !== el && el.contains(other)))
     .map((el) => {
       const r = el.getBoundingClientRect();
-      const box = textBox(el);
-      const used = box ? box.bottom - r.top + px(getComputedStyle(el).paddingBottom) : 0;
-      return { label: label(el), height: Math.round(r.height), emptyRatio: +(1 - used / r.height).toFixed(2) };
+      return { label: label(el), height: Math.round(r.height), emptyRatio: +(largestGap(el) / r.height).toFixed(2) };
     })
     .filter((c) => c.emptyRatio > 0.4);
 
@@ -176,7 +242,7 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
     const headStyle = head[0] ? getComputedStyle(head[0].closest('thead,tr,[role="row"]') || head[0]) : null;
     const cols = head.map((th, i) => {
       const cells = rows.map((row) => row.querySelectorAll('td,[role="cell"],[role="gridcell"]')[i]).filter(Boolean);
-      const longest = Math.max(textBox(th)?.width || 0, ...cells.map((c) => textBox(c)?.width || 0));
+      const longest = Math.max(textWidth(th), ...cells.map((c) => textWidth(c)));
       const truncated = cells.some((c) => c.scrollWidth > c.clientWidth + 1 || [...c.querySelectorAll('*')].some((n) => n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).textOverflow === 'ellipsis'));
       const width = th.getBoundingClientRect().width;
       return { name: clean(th.textContent), width: Math.round(width), ratio: +(width / Math.max(longest, 1)).toFixed(2), truncated };
@@ -188,6 +254,7 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
       rows: rows.length,
       colCount: head.length,
       decorativeHead: !!headStyle && (px(headStyle.borderTopLeftRadius) > 4 || headStyle.boxShadow !== 'none'),
+      tintedHead: !!headStyle && headStyle.backgroundColor !== 'rgba(0, 0, 0, 0)' && headStyle.backgroundColor !== getComputedStyle(t).backgroundColor,
       cols,
     };
   });
@@ -219,12 +286,38 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
 | `notices[].ratio` | mayor a 1.8 | D3 |
 | `tables[].rows` o `tables[].colCount` | menor a 3 en una tabla que no pagina | D5 |
 | `tables[].decorativeHead` | `true` | D5 |
+| `tables[].tintedHead` | `true` y en la captura el fondo de la cabecera pesa más que las filas | D5 |
 | `tables[].cols[].ratio` | mayor a 2 con otra columna `truncated` | D6 |
 | `tables[].spare` | mayor a 0.50: las columnas se reparten el ancho sin necesitarlo | D6 |
 
 - Las tarjetas se detectan por borde o sombra. Si el proyecto usa fondos planos sin borde, el script no las ve: mide el vacío a ojo en la captura y anota `Fuente: captura`.
 - `tied` busca campos de fecha (input de fecha, grupo con segmentos o con etiqueta de fecha o rango) junto a grupos de botones o pestañas. Si el campo solo aparece al elegir una opción (por ejemplo «Personalizado»), elígela antes de correr el script. Otros pares ligados (búsqueda y filtros, paginación y tamaño de página) se revisan en la captura.
 - D4 y D7 no tienen medición: se deciden en la pasada visual y con el código o el contrato de datos para nombrar la fuente del dato.
+- Una gráfica hecha con divs o un fondo con imagen cuenta como vacío en `density`; se confirma en la captura.
+
+## Medir elementos señalados
+
+Para confirmar lo que la captura mostró entre elementos concretos (alineación, radios, color). Solo se cambia la lista `texts`.
+
+```js
+() => {
+  const texts = ['<texto visible 1>', '<texto visible 2>'];
+  const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const own = (el) => clean(el.matches('input, textarea') ? el.value || el.getAttribute('placeholder') : el.textContent);
+  const all = [...document.querySelectorAll('body *')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  return texts.map((text) => {
+    const el = all.filter((e) => own(e).includes(text)).sort((a, b) => own(a).length - own(b).length)[0];
+    if (!el) return { text, found: false };
+    const box = el.closest('button, [role="button"], input, select, textarea') || el;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const r = el.matches('input, textarea') || !el.textContent.trim() ? el.getBoundingClientRect() : range.getBoundingClientRect();
+    return { text, found: true, left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), radius: getComputedStyle(box).borderTopLeftRadius, color: getComputedStyle(el).color };
+  });
+}
+```
+
+Dos elementos que deberían compartir borde o renglón y difieren de 2 a 12 px en `left`, `right`, `top` o `bottom` son V1.
 
 ## Límites del script
 
@@ -233,3 +326,4 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
 - El contraste no se mide aquí. Usa la herramienta de accesibilidad del navegador si existe.
 - Componentes que no usan `label` ni `aria-describedby` devuelven `label` y `helper` vacíos. Lee esos textos de la captura.
 - Si el script falla en la página, repórtalo y sigue con la captura. No lo reescribas en cada pantalla.
+- Una acción suelta en la orilla (un botón de página) resta vacío a `width`; R4 se confirma en la captura.
