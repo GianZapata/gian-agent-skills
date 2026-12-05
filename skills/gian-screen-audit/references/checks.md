@@ -156,7 +156,7 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
 | `width.emptyRatio` | mayor a 0.30 en escritorio | R4 |
 | `width.emptyRatio` | `null`: no hay contenido medible; se revisa como estado vacío, no como R4 | E |
 | `controls[].placeholderCut` | `true` | V5 |
-| `shapes[]` | dos filas del mismo `type` con distinto `radius` | V2 |
+| `shapes[]` | dos filas del mismo `type` con distinto `radius` | R11 si `type` es `field` o `select`; V2 en los demás |
 | `controls[].padLeft` / `padRight` | menor a 8 | R11 |
 | `controls[].labelGap` | menor a 8 | R11 |
 | `controls[].height` o `radius` distintos entre hermanos | cualquier diferencia | R11 |
@@ -240,6 +240,7 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
     const rows = [...t.querySelectorAll('tbody tr,[role="row"]')].filter((row) => !row.querySelector('th,[role="columnheader"]'));
     const head = [...t.querySelectorAll('th,[role="columnheader"]')];
     const headStyle = head[0] ? getComputedStyle(head[0].closest('thead,tr,[role="row"]') || head[0]) : null;
+    const headBg = head[0] ? [head[0], head[0].closest('tr,[role="row"]'), head[0].closest('thead')].filter(Boolean).map((n) => getComputedStyle(n).backgroundColor).find((c) => c !== 'rgba(0, 0, 0, 0)') : null;
     const cols = head.map((th, i) => {
       const cells = rows.map((row) => row.querySelectorAll('td,[role="cell"],[role="gridcell"]')[i]).filter(Boolean);
       const longest = Math.max(textWidth(th), ...cells.map((c) => textWidth(c)));
@@ -254,7 +255,7 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
       rows: rows.length,
       colCount: head.length,
       decorativeHead: !!headStyle && (px(headStyle.borderTopLeftRadius) > 4 || headStyle.boxShadow !== 'none'),
-      tintedHead: !!headStyle && headStyle.backgroundColor !== 'rgba(0, 0, 0, 0)' && headStyle.backgroundColor !== getComputedStyle(t).backgroundColor,
+      tintedHead: !!headBg && headBg !== getComputedStyle(t).backgroundColor,
       cols,
     };
   });
@@ -294,6 +295,7 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
 - `tied` busca campos de fecha (input de fecha, grupo con segmentos o con etiqueta de fecha o rango) junto a grupos de botones o pestañas. Si el campo solo aparece al elegir una opción (por ejemplo «Personalizado»), elígela antes de correr el script. Otros pares ligados (búsqueda y filtros, paginación y tamaño de página) se revisan en la captura.
 - D4 y D7 no tienen medición: se deciden en la pasada visual y con el código o el contrato de datos para nombrar la fuente del dato.
 - Una gráfica hecha con divs o un fondo con imagen cuenta como vacío en `density`; se confirma en la captura.
+- `density` mide solo la caja con borde más interna: una tarjeta que contiene otra caja con borde (zona de carga, vista previa) no se mide; su vacío se ve en la captura.
 
 ## Medir elementos señalados
 

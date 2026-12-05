@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   author: gian
   version: "2.1.0"
-  when-to-use: "Auditar o revisar pantallas en el navegador; 'audita la UI', 'audita toda la app', 'revisa con playwright', 'qué se ve mal', 'espacio desperdiciado', 'demasiados clics', 'demasiados pasos', 're-audita'. No sirve para revisar diffs (gian-code-review), ni para implementar, ni para auditar pantallas solo desde el código (gian-how-i-code 30)."
+  when-to-use: "Auditar o revisar pantallas en el navegador; 'audita la UI', 'audita toda la app', 'revisa con playwright', 'qué se ve mal', 'espacio desperdiciado', 'demasiados clics', 'demasiados pasos', 're-audita', 'critica el diseño', 'se ve genérico', 'qué sobra en esta pantalla'. No sirve para revisar diffs (gian-code-review), ni para implementar, ni para auditar pantallas solo desde el código (gian-how-i-code 30)."
 ---
 
 # gian-screen-audit
@@ -70,10 +70,10 @@ Un módulo o un flujo por corrida. Un solo navegador: ningún subagente navega.
 
 1. Lee `inventory.md` y toma el módulo nombrado o el siguiente pendiente.
 2. **Quién y para qué.** Una frase por pantalla: quién la usa y qué viene a resolver. Si no puedes escribirla, ese es el primer hallazgo.
-3. **Captura y mira.** Viewport y página completa. Abre la imagen y analízala tú. Sin captura abierta no hay hallazgo visual. El DOM y las mediciones solo confirman.
-   - **Prueba de visión, una vez por corrida.** Abre la primera captura guardada con el lector de imágenes del host y describe tres detalles que no están en el DOM: color y posición del botón principal, la zona vacía más grande, y si algún elemento se ve desalineado o pegado, cuál; si no hay, dilo. Los tres detalles se escriben en la línea `Visión` del reporte. Si la respuesta sale genérica o el lector no abre la imagen, toma la captura inline (la herramienta de captura sin ruta de archivo) para la pasada visual. Si tampoco así ves la imagen, todo hallazgo visual va a «No verificado» y el reporte lo dice arriba.
+3. **Captura y mira.** Viewport y página completa. La captura se analiza mirándola: tú, o el subagente de visión si el host lo tiene. Sin captura abierta no hay hallazgo visual. El DOM y las mediciones solo confirman.
+   - **Prueba de visión, una vez por corrida.** Abre la primera captura guardada con el lector de imágenes del host y describe tres detalles que no están en el DOM: color y posición del botón principal, la zona vacía más grande, y si algún elemento se ve desalineado o pegado, cuál; si no hay, dilo. Los tres detalles van en la línea `Visión` del reporte, salvo con subagente de visión. Si la respuesta sale genérica o el lector no abre la imagen, toma la captura inline (la herramienta de captura sin ruta de archivo) para la pasada visual. Si tampoco así ves la imagen, todo hallazgo visual va a «No verificado» y el reporte lo dice arriba.
    - Analiza la captura de viewport y la de elemento (modal, tabla, tarjeta). La página completa solo sirve para el scroll y el espacio vacío global: una imagen alta se reduce antes de llegar al modelo y no sirve para juzgar paddings, contraste ni texto chico.
-   - **Pasada visual antes de medir.** En este orden, una observación por punto o «nada»:
+   - **Pasada visual antes de medir.** Si la herramienta devuelve el snapshot al navegar, no lo uses para la pasada: las seis líneas salen solo de la imagen. En este orden, una observación por punto o «nada»:
      1. Dónde cae el ojo primero y si eso es la acción principal.
      2. La zona vacía más grande.
      3. Bordes y alineación entre bloques y entre zonas espejo.
@@ -81,8 +81,8 @@ Un módulo o un flujo por corrida. Un solo navegador: ningún subagente navega.
      5. Contraste del texto secundario.
      6. Qué sobra o promete otra cosa: texto, adorno o bloque que no le sirve a quien usa la pantalla; icono o texto que no corresponde a lo que hace.
 
-     Las seis líneas de cada pantalla se escriben en `tmp/<módulo>-visual.md` antes de leer el snapshot o correr `checks.md`. Cada observación termina en una regla (R, D, V, E, C, A), en «Decisiones de diseño» o descartada con el motivo.
-   - **Subagente de visión.** Si el host tiene subagentes con visión, la pasada visual de cada pantalla la hace un subagente: uno por pantalla, no por captura. Recibe la captura de viewport, las de elemento de esa pantalla y la frase de «quién y para qué»; no recibe DOM, código ni mediciones. Hace la prueba de visión con la primera imagen y devuelve las seis líneas. Si falla la prueba o el host no tiene subagentes, la pasada la haces tú antes de leer el snapshot. Las capturas de estados (inválido, vacío, error, menú abierto) y toda comparación entre pantallas las revisas tú.
+     Las seis líneas de cada pantalla se escriben en `tmp/<módulo>-visual.md` antes de usar el snapshot o correr `checks.md`. Cada observación termina en una regla (R, D, V, E, C, A), en «Decisiones de diseño» o descartada con el motivo.
+   - **Subagente de visión.** Si el host tiene subagentes con visión, la pasada visual de cada pantalla la hace un subagente: uno por pantalla, no por captura. Recibe la captura de viewport, las de elemento de esa pantalla y la frase de «quién y para qué»; no recibe DOM, código ni mediciones. Hace la prueba de visión con la primera imagen y devuelve sus tres detalles y las seis líneas; se guardan en `tmp/<módulo>-visual.md`, una sección por pantalla. Si un subagente falla su prueba, o el host no tiene subagentes, la pasada de esa pantalla la haces tú antes de usar el snapshot. Tu prueba de visión, una vez por corrida, se mantiene: las capturas de estados (inválido, vacío, error, menú abierto) y toda comparación entre pantallas las miras tú. La línea `Visión` del reporte dice `subagente` y lleva los tres detalles del subagente de la primera pantalla; los tuyos van al inicio de `tmp/<módulo>-visual.md`.
 4. **Interactúa** y captura cada estado: tab por los controles, valor válido e inválido en cada campo con validación, cada menú y modal, hover en acciones con tooltip.
 5. **Provoca estados** por interceptación: vacío, cargando, error del servidor, sin permisos, texto largo, muchas filas.
 6. **Lee consola y red.**
@@ -97,7 +97,7 @@ Un módulo o un flujo por corrida. Un solo navegador: ningún subagente navega.
 
 1. Lee el reporte. Toma solo los hallazgos con veredicto `aprobar` o `ajustar`; en `ajustar` manda la nota del usuario. Toma también las decisiones de diseño con elección A o B y comprueba que la pantalla coincide con la opción elegida.
 2. Por hallazgo: misma URL, rol, viewport y estado. Captura nueva con sufijo `-after`, abierta junto a la anterior.
-3. Marca `cerrado`, `parcial` o `abierto` contra su criterio de aceptación.
+3. Marca `cerrado`, `parcial` o `abierto` contra su criterio de aceptación; en una decisión de diseño, contra el texto de la opción elegida.
 4. Revisa cada pantalla de la lista del hallazgo, no solo la primera.
 5. Anota regresiones: algo que estaba bien en la captura anterior y ya no. Un texto, etiqueta o contenedor nuevo que el hallazgo no pedía también es regresión (R6). Si el arreglo solo «explica» la pantalla con copy, marca `parcial` y propone otra salida o descartar el hallazgo.
 6. Escribe `reaudit.md`. Si quedan abiertos o parciales, entrega otra vez el prompt «implementar» limitado a esos IDs.

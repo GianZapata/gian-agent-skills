@@ -10,6 +10,7 @@ Todo vive en `.audits/<AAAA-MM-DD>/`. Las rutas dentro de los reportes son relat
   reaudit.md
   shots/<módulo>/<pantalla>-<estado>-<viewport>.png
   scripts/               scripts propios, si hicieron falta
+  tmp/<módulo>-visual.md   pasada visual, una sección por pantalla
 ```
 
 Nombres de captura en minúsculas y con guiones: `users-create-default-1440.png`, `users-create-invalid-email-1440.png`. La re-auditoría agrega `-after`.
@@ -169,3 +170,5 @@ Progreso: 3 de 7 módulos
 ```
 
 `Resultado`: `cerrado`, `parcial`, `abierto`. Un hallazgo con varias pantallas es `cerrado` solo si todas cumplen.
+
+Las decisiones de diseño con elección van en la misma tabla con su ID `DD-…`; en `Veredicto` va la opción elegida.

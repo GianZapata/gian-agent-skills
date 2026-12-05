@@ -52,7 +52,7 @@ Un helper se queda solo si da algo que la etiqueta y el placeholder no dan: form
 
 - BAD: «Nombre» + «Nombre visible en el listado». «Datos del usuario» + «Actualiza nombre, correo, contraseña o rol».
 - GOOD: «Déjala vacía para mantener la contraseña actual».
-- Aplica igual al rótulo sobre el título que repite la sección o las migas, al subtítulo de una cifra que repite su etiqueta y al pie decorativo. BAD: «PLATAFORMA» sobre «Empresas»; «Total empresas» + «Registradas en plataforma».
+- Aplica igual al rótulo sobre el título que repite la sección o las migas y al subtítulo de una cifra que repite su etiqueta. BAD: «PLATAFORMA» sobre «Empresas»; «Total empresas» + «Registradas en plataforma».
 - El texto nuevo se propone; no se cambia sin aprobación.
 
 ## R7. Campos que se pueden unir
@@ -221,7 +221,7 @@ Elementos hermanos de un bloque, o de zonas espejo (dos mitades, dos columnas), 
 
 ## V2. Fuera del sistema declarado
 
-Dos casos: dos controles del mismo tipo con radio, alto o grosor distintos en la misma pantalla (`shapes[]`); o un control o color que contradice el valor que el tema declara.
+Dos casos: dos botones, casillas, interruptores o chips del mismo tipo con forma distinta en la misma pantalla (`shapes[]` da el radio de botones, casillas e interruptores; el chip, el alto y el grosor se ven en la captura); o un control o color que contradice el valor que el tema declara. Los campos de formulario hermanos son R11.
 
 - No es hallazgo: botones en cápsula con campos de radio chico cuando se repite igual en todas las pantallas; eso es decisión del sistema.
 - Sin tema declarado, proponer unificar formas o cambiar el color de acento va a «Decisiones de diseño».
@@ -241,6 +241,7 @@ Antes de proponer el enlace que falta, comprueba en las rutas que la función ex
 
 Se decide con la frase «quién y para qué» (`SKILL.md`, paso 2). Adorno sin relación con la tarea ni con el producto, bloque de venta en una pantalla interna, lenguaje de arquitectura a la vista.
 
+- Un texto que repite algo de la pantalla es R6. V4 es para lo que no repite nada y aun así no le sirve a quien la usa.
 - Propuesta: quitarlo. Si quitarlo deja un hueco que pide rediseñar, va a «Decisiones de diseño».
 - Nunca se rellena con datos, métricas ni vistas previas que el sistema no tiene (D7).
 - BAD: una flecha gris gigante en el panel de un login; «Aislamiento por empresa» en el pie.
