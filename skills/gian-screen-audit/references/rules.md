@@ -1,4 +1,4 @@
-# Reglas R1–R15
+# Reglas R1–R15 y D1–D7
 
 Cada regla trae su criterio y un ejemplo. El criterio decide; el ejemplo solo ilustra. Los números se miden con `checks.md`, no se estiman.
 
@@ -130,3 +130,75 @@ Un valor elegido no coincide con lo que la pantalla siguiente dice. Se reporta c
 - Fechas o totales que no cuadran entre pasos.
 - Singular y plural mal: «1 llamadas».
 - La misma fecha en dos filas sin agrupar.
+
+# Densidad y jerarquía (D1–D7)
+
+R1–R15 miran el desperdicio funcional: clics, modales, datos repetidos. La familia D mira cuánto ocupa cada cosa y en qué orden aparece. Los umbrales se miden con `checks.md` sobre la captura de viewport y no dependen de ninguna librería.
+
+Fuentes del criterio: guías de densidad de dashboards, de visualización de datos y de interfaces web. Este archivo ya trae los umbrales; no hace falta cargar otras skills.
+
+La paleta no es hallazgo por gusto. Solo entra si el texto falla el contraste WCAG (4.5:1 normal, 3:1 grande) o si dos series de un gráfico no se distinguen. Un cambio de dirección visual va al documento de diseño del proyecto, no al reporte.
+
+## D1. Tarjeta o panel con mucho vacío
+
+Más del 40% del alto de la tarjeta queda sin contenido (`density[].emptyRatio` mayor a 0.40).
+
+- No cuenta el vacío de un estado vacío bien diseñado, que tiene su propio mensaje y acción.
+- Propuesta: alto según el contenido, o juntar la tarjeta con su vecina en la misma fila.
+- BAD: una tarjeta de pagos próximos con dos filas y 300px de alto porque copia el alto de la tarjeta de al lado.
+- GOOD: la tarjeta mide lo que sus dos filas necesitan y la columna sobrante muestra otra tarjeta.
+
+## D2. Control ligado a otro en una fila aparte
+
+Dos controles que deciden lo mismo están en filas distintas (`tied[]` con `sameRow: false`).
+
+- Ligados: el rango de fechas y el selector de periodo, la búsqueda y sus filtros, la paginación y el tamaño de página.
+- Propuesta: el control dependiente aparece en la misma fila, junto al que lo activa.
+- BAD: «Hoy · 7 días · 30 días · Personalizado» arriba y el campo de rango en una fila propia debajo.
+- GOOD: al elegir «Personalizado», el campo de rango aparece a su derecha en la misma fila.
+
+## D3. Aviso más alto que su contenido
+
+Un aviso, banner o alerta de una línea mide más de 1.8 veces el alto de esa línea más su padding (`notices[].ratio` mayor a 1.8), o ocupa una banda de ancho completo con un título, un párrafo y una acción que caben en una línea.
+
+- Propuesta: una fila con icono, texto y acción a la derecha.
+- Con varios ítems, título arriba y lista debajo. Ahí el alto sí está justificado.
+- BAD: una banda de 120px para «20 registros por revisar · Revisar».
+- GOOD: una fila de 48px con el mismo texto y la acción al final.
+
+## D4. KPIs fuera del orden de prioridad
+
+Las cifras de arriba no siguen la prioridad de quien usa la pantalla.
+
+- Si el proyecto declara la prioridad (documento de diseño, manifiesto, AGENTS), manda esa.
+- Si no la declara: primero lo que pide una acción, luego dinero, luego tasas y porcentajes, al final conteos de contexto.
+- Lo que pide una acción va arriba a la izquierda o como primera cifra de la franja.
+- No es hallazgo si el orden ya sigue la regla. No inventes una prioridad que la pantalla no permite deducir: si dudas, anótalo como pregunta en «No verificado».
+
+## D5. Tabla que debería ser lista o cifras en línea
+
+Una tabla con menos de 3 filas o menos de 3 columnas reales, o con una cabecera que es adorno (`tables[]` con `rows < 3` o `cols < 3`, o cabecera con radio, fondo fuerte o sombra propia).
+
+- Propuesta: lista de pares etiqueta–valor, cifras en línea o una franja de celdas.
+- Si la tabla crece con los datos (listado paginado), no aplica con pocas filas de prueba.
+- BAD: un resumen por canal como tabla de dos filas con la cabecera en una pastilla redondeada.
+- GOOD: dos filas tipo lista, cada canal con sus cifras en línea.
+
+## D6. Columna mucho más ancha que su contenido
+
+Dos casos:
+
+- Una columna mide más del doble de su valor más largo mientras otra columna de la misma tabla se trunca o parte su texto (`tables[].cols[]` con `ratio` mayor a 2 y otra con `truncated`).
+- Las columnas se reparten el ancho de la tarjeta sin necesitarlo: más de la mitad del ancho de la tabla es aire entre valores cortos (`tables[].spare` mayor a 0.50). Fechas, montos y estados quedan lejos de la columna que los nombra.
+- Propuesta: ancho según el contenido para fechas, montos y estados; el texto libre se lleva el sobrante. Si no hay texto libre, la tabla no ocupa todo el ancho o el espacio pasa a D7.
+- BAD: la columna Fecha ocupa 300px para «2 dic 11:05» y el nombre del destinatario sale cortado.
+- GOOD: Fecha al ancho de su valor y el nombre completo.
+
+## D7. Espacio libre que podría mostrar un dato existente
+
+Una zona vacía grande (más del 25% del ancho útil en una fila, o una columna de la grilla sin uso) junto a contenido que tiene datos relacionados que la pantalla no muestra.
+
+- La propuesta nombra de dónde sale el dato: el campo del modelo, el endpoint o la otra pantalla que ya lo enseña.
+- Nunca inventes un dato, una métrica ni un gráfico que el sistema no tiene. Si no hay dato, la propuesta es achicar o reacomodar (D1, R4), no rellenar.
+- BAD: «agregar un gráfico de tendencia» sin que exista la serie.
+- GOOD: «mostrar la fecha del último pago, que ya está en la ficha del deudor».

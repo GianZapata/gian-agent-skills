@@ -1,6 +1,6 @@
 # Medición en la página
 
-Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o equivalente). Devuelve **candidatos**, no hallazgos: cada uno se confirma en la captura antes de entrar al reporte. Corre después de mirar la captura, en cada viewport y en cada estado que importe (modal abierto incluido).
+Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o equivalente). Devuelve **candidatos**, no hallazgos: cada uno se confirma en la captura antes de entrar al reporte. Corre después de la pasada visual (`SKILL.md`, paso 3), en cada viewport y en cada estado que importe (modal abierto incluido).
 
 ```js
 () => {
@@ -116,6 +116,115 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
 | `repeated[]` | `count` mayor a 1 | R3 |
 | `overflowX` | `true` | Bug |
 | `unnamed[]` | cualquiera | A |
+
+## Densidad y jerarquía (D1–D7)
+
+Segundo script, aparte para no inflar el primero. Corre en la captura de viewport, después de la pasada visual. Devuelve candidatos para D1, D2, D3, D5 y D6; D4 y D7 se deciden con la captura y el contexto.
+
+```js
+() => {
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    const s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+  };
+  const px = (v) => parseFloat(v) || 0;
+  const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();
+  const textBox = (el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+    if (!rects.length) return null;
+    return {
+      top: Math.min(...rects.map((r) => r.top)),
+      bottom: Math.max(...rects.map((r) => r.bottom)),
+      width: Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left)),
+    };
+  };
+  const label = (el) => clean(el.querySelector('h1,h2,h3,h4,[role="heading"]')?.textContent || el.textContent).slice(0, 50);
+
+  const isCard = (el) => {
+    const s = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const framed = px(s.borderTopWidth) > 0 || s.boxShadow !== 'none';
+    return framed && r.width > 160 && r.height > 100 && !el.closest('table') && el.children.length > 0;
+  };
+  const cards = [...(document.querySelector('main') || document.body).querySelectorAll('*')].filter((el) => visible(el) && isCard(el));
+  const density = cards
+    .filter((el) => !cards.some((other) => other !== el && el.contains(other)))
+    .map((el) => {
+      const r = el.getBoundingClientRect();
+      const box = textBox(el);
+      const used = box ? box.bottom - r.top + px(getComputedStyle(el).paddingBottom) : 0;
+      return { label: label(el), height: Math.round(r.height), emptyRatio: +(1 - used / r.height).toFixed(2) };
+    })
+    .filter((c) => c.emptyRatio > 0.4);
+
+  const notices = [...document.querySelectorAll('[role="alert"],[role="status"],[class*="alert" i],[class*="banner" i],[class*="notice" i]')]
+    .filter(visible)
+    .map((el) => {
+      const s = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const line = px(s.lineHeight) || px(s.fontSize) * 1.4;
+      return { label: label(el), height: Math.round(r.height), ratio: +(r.height / (line + px(s.paddingTop) + px(s.paddingBottom))).toFixed(2) };
+    })
+    .filter((n) => n.ratio > 1.8);
+
+  const tables = [...document.querySelectorAll('table,[role="table"],[role="grid"]')].filter(visible).map((t) => {
+    const rows = [...t.querySelectorAll('tbody tr,[role="row"]')].filter((row) => !row.querySelector('th,[role="columnheader"]'));
+    const head = [...t.querySelectorAll('th,[role="columnheader"]')];
+    const headStyle = head[0] ? getComputedStyle(head[0].closest('thead,tr,[role="row"]') || head[0]) : null;
+    const cols = head.map((th, i) => {
+      const cells = rows.map((row) => row.querySelectorAll('td,[role="cell"],[role="gridcell"]')[i]).filter(Boolean);
+      const longest = Math.max(textBox(th)?.width || 0, ...cells.map((c) => textBox(c)?.width || 0));
+      const truncated = cells.some((c) => c.scrollWidth > c.clientWidth + 1 || [...c.querySelectorAll('*')].some((n) => n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).textOverflow === 'ellipsis'));
+      const width = th.getBoundingClientRect().width;
+      return { name: clean(th.textContent), width: Math.round(width), ratio: +(width / Math.max(longest, 1)).toFixed(2), truncated };
+    });
+    const used = cols.reduce((sum, c) => sum + c.width / Math.max(c.ratio, 1), 0);
+    return {
+      label: label(t.closest('section,article,[class*="card" i]') || t),
+      spare: +(1 - used / Math.max(t.getBoundingClientRect().width, 1)).toFixed(2),
+      rows: rows.length,
+      colCount: head.length,
+      decorativeHead: !!headStyle && (px(headStyle.borderTopLeftRadius) > 4 || headStyle.boxShadow !== 'none'),
+      cols,
+    };
+  });
+
+  const groups = [...document.querySelectorAll('[role="radiogroup"],[role="tablist"],[role="group"]')].filter(visible);
+  const dateLabel = /fecha|rango|date|range|desde|hasta/i;
+  const dates = [...document.querySelectorAll('input[type="date"],input[type="datetime-local"],[role="group"],[data-type="date"]')]
+    .filter((el) => visible(el) && (el.matches('input,[data-type="date"]') || dateLabel.test(el.getAttribute('aria-label') || '') || el.querySelector('[role="spinbutton"]')))
+    .filter((el, _, all) => !all.some((other) => other !== el && other.contains(el)));
+  const tied = dates.map((d) => {
+    const dr = d.getBoundingClientRect();
+    const nearest = groups
+      .filter((g) => !g.contains(d) && !d.contains(g) && !dates.includes(g))
+      .map((g) => ({ g, dist: Math.abs(g.getBoundingClientRect().top - dr.top) }))
+      .sort((a, b) => a.dist - b.dist)[0];
+    if (!nearest) return null;
+    const gr = nearest.g.getBoundingClientRect();
+    return { control: label(d) || 'fecha', group: label(nearest.g), sameRow: dr.top < gr.bottom && gr.top < dr.bottom };
+  }).filter(Boolean);
+
+  return { density, notices, tables, tied };
+}
+```
+
+| Campo | Umbral | Regla |
+|---|---|---|
+| `density[].emptyRatio` | mayor a 0.40 | D1 |
+| `tied[].sameRow` | `false` | D2 |
+| `notices[].ratio` | mayor a 1.8 | D3 |
+| `tables[].rows` o `tables[].colCount` | menor a 3 en una tabla que no pagina | D5 |
+| `tables[].decorativeHead` | `true` | D5 |
+| `tables[].cols[].ratio` | mayor a 2 con otra columna `truncated` | D6 |
+| `tables[].spare` | mayor a 0.50: las columnas se reparten el ancho sin necesitarlo | D6 |
+
+- Las tarjetas se detectan por borde o sombra. Si el proyecto usa fondos planos sin borde, el script no las ve: mide el vacío a ojo en la captura y anota `Fuente: captura`.
+- `tied` busca campos de fecha (input de fecha, grupo con segmentos o con etiqueta de fecha o rango) junto a grupos de botones o pestañas. Si el campo solo aparece al elegir una opción (por ejemplo «Personalizado»), elígela antes de correr el script. Otros pares ligados (búsqueda y filtros, paginación y tamaño de página) se revisan en la captura.
+- D4 y D7 no tienen medición: se deciden en la pasada visual y con el código o el contrato de datos para nombrar la fuente del dato.
 
 ## Límites del script
 

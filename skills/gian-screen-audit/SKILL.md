@@ -1,10 +1,10 @@
 ---
 name: gian-screen-audit
-description: "Auditoría en vivo de una app completa con Playwright: inventario de pantallas, auditoría por módulo o flujo con capturas que el propio modelo analiza (reglas R1–R15, estados, consistencia, consola, accesibilidad básica) y re-auditoría de lo aprobado. Entrega un reporte que otro modelo puede implementar. No edita código."
+description: "Auditoría en vivo de una app completa con Playwright: inventario de pantallas, auditoría por módulo o flujo con capturas que el propio modelo analiza (reglas R1–R15, densidad y jerarquía D1–D7, estados, consistencia, consola, accesibilidad básica) y re-auditoría de lo aprobado. Entrega un reporte que otro modelo puede implementar. No edita código."
 license: Apache-2.0
 metadata:
   author: gian
-  version: "2.0.0"
+  version: "2.1.0"
   when-to-use: "Auditar o revisar pantallas en el navegador; 'audita la UI', 'audita toda la app', 'revisa con playwright', 'qué se ve mal', 'espacio desperdiciado', 'demasiados clics', 'demasiados pasos', 're-audita'. No sirve para revisar diffs (gian-code-review), ni para implementar, ni para auditar pantallas solo desde el código (gian-how-i-code 30)."
 ---
 
@@ -70,6 +70,9 @@ Un módulo o un flujo por corrida. Sin subagentes: un solo navegador.
 1. Lee `inventory.md` y toma el módulo nombrado o el siguiente pendiente.
 2. **Quién y para qué.** Una frase por pantalla: quién la usa y qué viene a resolver. Si no puedes escribirla, ese es el primer hallazgo.
 3. **Captura y mira.** Viewport y página completa. Abre la imagen y analízala tú. Sin captura abierta no hay hallazgo visual. El DOM y las mediciones solo confirman.
+   - **Prueba de visión, una vez por corrida.** Abre la primera captura guardada con el lector de imágenes del host y describe tres detalles que no están en el DOM: color y posición del botón principal, la zona vacía más grande, un elemento desalineado o pegado. Si la respuesta sale genérica o el lector no abre la imagen, toma la captura inline (la herramienta de captura sin ruta de archivo) para la pasada visual. Si tampoco así ves la imagen, todo hallazgo visual va a «No verificado» y el reporte lo dice arriba.
+   - Analiza la captura de viewport y la de elemento (modal, tabla, tarjeta). La página completa solo sirve para el scroll y el espacio vacío global: una imagen alta se reduce antes de llegar al modelo y no sirve para juzgar paddings, contraste ni texto chico.
+   - **Pasada visual antes de medir.** Anota de 3 a 5 observaciones visuales (jerarquía, espacio muerto, alineación, contraste, texto cortado o encimado) antes de leer el snapshot o correr `checks.md`. Así la medición confirma lo que viste y no al revés.
 4. **Interactúa** y captura cada estado: tab por los controles, valor válido e inválido en cada campo con validación, cada menú y modal, hover en acciones con tooltip.
 5. **Provoca estados** por interceptación: vacío, cargando, error del servidor, sin permisos, texto largo, muchas filas.
 6. **Lee consola y red.**
@@ -86,7 +89,7 @@ Un módulo o un flujo por corrida. Sin subagentes: un solo navegador.
 2. Por hallazgo: misma URL, rol, viewport y estado. Captura nueva con sufijo `-after`, abierta junto a la anterior.
 3. Marca `cerrado`, `parcial` o `abierto` contra su criterio de aceptación.
 4. Revisa cada pantalla de la lista del hallazgo, no solo la primera.
-5. Anota regresiones: algo que estaba bien en la captura anterior y ya no.
+5. Anota regresiones: algo que estaba bien en la captura anterior y ya no. Un texto, etiqueta o contenedor nuevo que el hallazgo no pedía también es regresión (R6). Si el arreglo solo «explica» la pantalla con copy, marca `parcial` y propone otra salida o descartar el hallazgo.
 6. Escribe `reaudit.md`. Si quedan abiertos o parciales, entrega otra vez el prompt «implementar» limitado a esos IDs.
 
 ## Reglas
@@ -111,11 +114,26 @@ Detalle, criterio y ejemplos en `references/rules.md`.
 | R14 | Confirmación a ciegas |
 | R15 | Un paso contradice a otro |
 
+Densidad y jerarquía (`references/rules.md`, familia D):
+
+| ID | Regla |
+|---|---|
+| D1 | Tarjeta o panel con más del 40% de su alto vacío |
+| D2 | Control ligado a otro en una fila aparte |
+| D3 | Aviso de una línea más alto que su contenido |
+| D4 | KPIs fuera del orden de prioridad |
+| D5 | Tabla que debería ser lista o cifras en línea |
+| D6 | Columna mucho más ancha que su contenido |
+| D7 | Espacio libre que podría mostrar un dato existente |
+
+La paleta no es hallazgo salvo que falle el contraste WCAG o que dos series no se distingan.
+
 Cobertura aparte (`references/coverage.md`): E estados, C consistencia, A accesibilidad básica, Bug consola y red.
 
 ## Límites
 
 - No propongas código. La propuesta dice qué cambia en la pantalla y cómo se comprueba.
 - El copy solo se propone; no se da por aprobado.
+- No propongas copy que explique el layout, como una etiqueta sobre tarjetas o un aviso del tipo «estos totales son globales». Si solo se arregla así, no es hallazgo. Ejemplo: KPIs globales sobre una tabla filtrada son normales mientras la tabla muestre su propio conteo.
 - No instales librerías. R12 recomienda; el usuario decide.
 - Un hallazgo sin captura, sin criterio de aceptación o sin severidad no entra al reporte.

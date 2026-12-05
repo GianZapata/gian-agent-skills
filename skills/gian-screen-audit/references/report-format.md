@@ -80,6 +80,7 @@ Rol y viewport: admin · 1440
 Componente de origen: resources/js/.../UserFormFields.tsx
 Qué pasa: el formulario ocupa el 42% del ancho útil y «Volver» queda en el borde de la ventana.
 Captura: shots/users/users-create-default-1440.png
+Fuente: ambas
 Propuesta: dos columnas desde escritorio; «Volver» sobre el título, en el borde izquierdo del formulario.
 Criterio de aceptación: `width.emptyRatio` menor a 0.30 a 1440; «Volver» y el formulario comparten el borde izquierdo.
 No tocar: textos, validaciones, props.
@@ -87,8 +88,9 @@ Veredicto: [ ] aprobar  [ ] ajustar  [ ] descartar
 Nota del usuario:
 ```
 
-- El encabezado lleva ID, regla o letra de cobertura (`R4`, `E`, `C`, `A`, `Bug`) y severidad.
+- El encabezado lleva ID, regla o letra de cobertura (`R4`, `D1`, `E`, `C`, `A`, `Bug`) y severidad.
 - IDs `H-001`… únicos en toda la auditoría, no por módulo. No se renumeran ni se reusan.
+- `Fuente` dice quién detectó el hallazgo: `captura` (solo visible en la imagen: contraste, jerarquía, encimado, recorte), `medición` (solo en el DOM, `checks.md`, consola o red) o `ambas`. Un hallazgo visual sin captura abierta no entra.
 - `Componente de origen` se deja como «no ubicado» si no se encontró. No se adivina.
 - `Criterio de aceptación` es medible o visible en una captura. «Se ve mejor» no sirve.
 - `No tocar` nombra lo que el cambio no debe mover.

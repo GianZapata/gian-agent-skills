@@ -22,6 +22,8 @@ Cada hallazgo lleva una sola. Ante la duda entre dos, la menor.
 ## Media
 
 - R1, R2, R8, R13.
+- D2, D4, D6.
+- D3 cuando empuja la acción principal bajo el primer pantallazo a 1440.
 - R10 sin verificación en vivo o sin estado de ocupado.
 - R11: texto, adorno o etiqueta pegados al control.
 - R12 cuando el control deja entrar un dato mal formado.
@@ -34,6 +36,8 @@ Cada hallazgo lleva una sola. Ante la duda entre dos, la menor.
 ## Baja
 
 - R3, R4, R5, R6, R7.
+- D1, D3, D5, D7.
+- Paleta solo por contraste WCAG insuficiente o series que no se distinguen: Media si afecta texto, Baja si es adorno.
 - R9 que no es un secreto.
 - El resto de R10, R11 y R12.
 - C.
