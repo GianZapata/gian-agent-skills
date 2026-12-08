@@ -1,21 +1,26 @@
 # Dependencias
 
-CSS nativo primero. Una librería entra solo cuando mejora el tacto, la accesibilidad o la compatibilidad en móvil de algo que la página sí necesita.
+En un proyecto con gestor de paquetes y bundler, los paquetes de esta lista se instalan al empezar, sin preguntar. La lista es el permiso del usuario para una landing. Ninguno se omite en silencio. Todo lo que no está aquí se pregunta antes.
 
-La lista preaprobada es el permiso del usuario para instalar esos paquetes en una landing, sin preguntar. Todo lo demás sigue la regla de dependencias del host y se pregunta antes.
+## Se instalan siempre
 
-## Siempre sin librería
+| Paquete | Se usa para |
+|---|---|
+| `embla-carousel`, o su envoltorio del framework | El carrusel de opiniones |
+| `lucide`, o `lucide-react` | Todos los iconos. Cada icono se importa por separado. Sin SVG hechos a mano ni emojis |
+| `motion` en React, cargada con `LazyMotion`; `gsap` fuera de React. Una sola | Los efectos opcionales elegidos: entradas, ligados al scroll y el protagonista |
 
-Respuesta al cursor y al foco, atenuar vecinos, texto que rueda, grano, tarjetas apiladas, sección fija, acordeón, barra de progreso, encuadre y parallax ligados al scroll, tipografía, bordes y sombras.
+Un paquete cuya sección no se monta no se instala.
 
-## Lista preaprobada
+## Se instala con condición
 
-| Paquete | Para qué | Condición |
+| Paquete | Se usa para | Condición |
 |---|---|---|
-| `embla-carousel`, o su envoltorio del framework | Carrusel de opiniones | Cuando el carrusel necesita arrastre con cursor o bucle, o el de `scroll-snap` falla en un navegador comprobado. Si no, `scroll-snap` nativo |
-| `lucide`, o `lucide-react` | Iconos | Cuando la página usa más iconos de los que conviene mantener a mano. Cada icono se importa por separado |
-| `photoswipe` | Galería con ampliación | Solo con galería de fotos reales. Se carga al abrir la primera foto, no con la página |
-| `motion` o `gsap`, una sola | Efecto protagonista | Solo cuando el protagonista no se sostiene en CSS: texto partido por líneas, transición de layout entre fotos o avance fino ligado al scroll. `motion` en React, cargada con `LazyMotion`; `gsap` fuera de React o si hace falta una línea de tiempo |
+| `photoswipe` | Galería con ampliación | Solo si la página lleva galería de fotos reales. Se carga al abrir la primera foto, no con la página |
+
+## Siguen en CSS
+
+Respuesta al cursor y al foco, atenuar vecinos, texto que rueda, grano, tarjetas apiladas, sección fija, acordeón, tipografía, bordes y sombras. Y toda entrada de la portada.
 
 ## Prohibidas
 
@@ -28,9 +33,11 @@ Si el usuario pide una, se le dice por qué no va y se propone la de la lista.
 
 ## Al instalar
 
-- Solo en un proyecto que ya tiene gestor de paquetes y bundler. Se usa el gestor del proyecto.
+- Se usa el gestor de paquetes del proyecto.
 - El nombre exacto de la lista, desde el registro oficial. Nunca un paquete de nombre parecido.
 - La versión estable actual, fijada en el lockfile.
-- Una librería no cambia las reglas: primer pintado, `prefers-reduced-motion`, tres opcionales con un protagonista y la lista de lo que delata a una página hecha por IA siguen igual. La portada no depende de ninguna.
-- El carrusel con librería conserva flechas, puntos, teclado y deslizamiento, sin avance automático.
-- El cierre declara cada paquete instalado, para qué y cuánto pesa en el build.
+- Si un paquete no se puede instalar (sin red, sin permiso, conflicto), se dice en ese momento, se sigue con la alternativa nativa de `efectos.md` y queda en el reporte.
+- Un paquete instalado se usa. El que al cierre no tiene ningún uso se desinstala.
+- Una librería no cambia las reglas: primer pintado, `prefers-reduced-motion`, tres opcionales con un protagonista y la lista de lo que delata a una página hecha por IA siguen igual.
+- El carrusel conserva flechas, puntos, teclado y deslizamiento, sin avance automático.
+- El cierre declara cada paquete instalado, para qué se usa y cuánto pesa en el build.

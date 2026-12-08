@@ -36,7 +36,7 @@ Página completa a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la 
 - Con movimiento reducido, la página se ve completa.
 - Sin errores en la consola.
 - Los comandos de validación que declara el repo.
-- Cada paquete instalado está en la lista de `dependencias.md` y cumple su condición. No hay ninguno de la lista de prohibidas.
+- Están instalados los paquetes de `dependencias.md` que aplican, y cada uno tiene al menos un uso. No hay ninguno de la lista de prohibidas ni fuera de la lista sin aprobación.
 - Cada dato tiene su fuente en la ficha o lleva el marcador de muestra. Ninguna calificación, precio, garantía o certificación es de muestra. Un contacto que falta usa el marcador evidente, no un dato con apariencia real. Sin lorem ipsum.
 - La búsqueda del marcador de muestra coincide con la lista de `PENDIENTES.md`.
 - El JSON-LD `LocalBusiness`, o el subtipo del giro, sale del mismo archivo de datos. No se emite mientras exista un marcador de muestra, igual que no se quita `noindex`.

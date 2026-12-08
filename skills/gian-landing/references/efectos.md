@@ -4,7 +4,7 @@ Catálogo de movimiento y acabado. Toda landing lleva los de base y elige hasta 
 
 ## Reglas comunes
 
-- CSS, `IntersectionObserver`, `scroll-snap`, `<details>` y `<dialog>` nativos cubren este catálogo. Una librería entra solo por `dependencias.md`.
+- Los efectos de base y los de cursor y foco van en CSS. Los opcionales de entrada y ligados al scroll usan la librería de movimiento de `dependencias.md`; donde no esté instalada, el CSS que indica cada fila.
 - Solo se animan `transform` y `opacity`. Nada que mueva el layout.
 - Duraciones: 150 a 200 ms en respuesta al cursor o al toque; 500 a 700 ms en entradas. Curva de salida suave (`cubic-bezier(0.22, 1, 0.36, 1)`). Sin rebote ni elástico.
 - Escalonado entre elementos de un grupo: 60 a 120 ms.
@@ -17,6 +17,7 @@ Catálogo de movimiento y acabado. Toda landing lleva los de base y elige hasta 
 - La imagen principal de la portada se pinta completa en el primer pintado. Nunca arranca en opacidad 0 ni espera a JavaScript.
 - El `h1` está en el HTML inicial. No queda oculto a la espera de hidratación ni de `IntersectionObserver`.
 - Si el `h1` lleva una entrada, es solo CSS, arranca en el primer pintado y termina en 700 ms como máximo.
+- Ninguna entrada de la portada depende de JavaScript, aunque haya una librería de movimiento instalada.
 
 ## Base: van siempre
 
@@ -27,7 +28,7 @@ Son funcionales. Ninguno es una entrada animada.
 | Velo sobre foto | Portada, franja de contacto | Degradado oscuro donde va el texto, con contraste AA |
 | Encabezado que cambia | Encabezado | Transparente sobre la portada; sólido al bajar |
 | Respuesta al presionar | Botones, enlaces de acción y tarjetas clicables | Cambio de color y escala 0.98, igual con cursor, foco y toque |
-| Carrusel accesible | Opiniones | `scroll-snap` nativo, o la librería de `dependencias.md` con su condición. Flechas, puntos, teclado y deslizamiento. Sin avance automático |
+| Carrusel accesible | Opiniones | Con la librería de carrusel de `dependencias.md`; donde no esté instalada, `scroll-snap` nativo. Flechas, puntos, teclado y deslizamiento. Sin avance automático |
 | Botón flotante | Acción principal | Aparece al salir la portada y se oculta al entrar la franja de contacto o el pie, con `IntersectionObserver`. No tapa texto |
 | Bordes y sombras | Tarjetas y fotos | Un solo tratamiento en toda la página: borde fino de 1 px o sombra suave, y la misma esquina |
 
@@ -72,7 +73,7 @@ Uno es el protagonista de la página. Los demás lo acompañan sin competir. Se 
 | Trazo bajo el título | Un título por página | Una línea del color de acento se dibuja al entrar |
 | Acordeón | Preguntas frecuentes | `<details>` nativo. Altura animada con `interpolate-size: allow-keywords` y `::details-content` donde haya soporte; sin él, abre sin transición. Con botón y región propios, rejilla de `0fr` a `1fr` |
 | Cinta continua | Colonias que atiende, marcas o certificaciones | Solo con datos reales. Bordes difuminados con `mask-image`. Se detiene con `:hover` y `:focus-within`. La copia que la hace continua lleva `aria-hidden` |
-| Galería con ampliación | Trabajos del negocio | Solo con fotos reales. `<dialog>` nativo, o la librería de `dependencias.md` si hace falta zoom táctil. Cierre con Escape y foco devuelto |
+| Galería con ampliación | Trabajos del negocio | Solo con fotos reales. Con la librería de galería de `dependencias.md`; donde no esté instalada, `<dialog>` nativo. Cierre con Escape y foco devuelto |
 | Antes y después | Trabajos del negocio | Solo con fotos reales del mismo trabajo |
 
 ### Ambiente
