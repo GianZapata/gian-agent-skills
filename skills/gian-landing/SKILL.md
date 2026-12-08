@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # gian-landing
@@ -24,6 +24,8 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - Antes de construir, resolver las imágenes con `references/imagenes.md`: usar las que existen y generar las que faltan. Si el agente no puede generar, o el resultado no cumple, entregar el prompt y parar.
 - La portada se muestra con su imagen definitiva. Con relleno no se pide la decisión.
 - Toda entrega cumple `references/piso-visual.md`. Se mide en capturas, no en código.
+- Si el usuario pide algo que rompe un punto del piso visual o de los efectos: se le dice en una línea qué punto rompe, se hace como lo pidió y el reporte lo marca como excepción pedida. Un detalle técnico con el mismo resultado a la vista se resuelve como dice la skill, y se avisa.
+- Esa excepción no alcanza a las paradas del proceso, los datos de muestra, el contacto, la calificación, las reseñas, las imágenes que fingen ser el negocio ni `noindex`.
 - Dato que no se tiene a la mano: se usa un dato de muestra según `references/datos-de-muestra.md`, marcado en el archivo de datos y listado en `PENDIENTES.md`. La página no lo rotula.
 - Contacto que falta: marcador evidente con el formato real (teléfono en ceros, correo en `example.com`). Nunca un número o un dominio que pueda existir.
 - Nunca son de muestra: la calificación y su número de reseñas, precios, garantías y certificaciones. Si falta uno, se quita el elemento.
@@ -51,6 +53,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 | Falta otra imagen | Relleno declarado como relleno. No se presenta como final |
 | Patrón de servicios: tarjetas con foto o lista editorial | Elegirlo con la tabla de `references/secciones.md` antes de generar imágenes |
 | El negocio tiene fotos propias | Se prefieren. Confirmar derechos antes de publicar |
+| El usuario pide algo que rompe el piso visual o los efectos | Advertir en una línea, hacerlo y marcarlo como excepción pedida |
 | Hace falta una librería fuera de la lista de `references/dependencias.md` | Preguntar. Si está en la lista de prohibidas, no se instala |
 | Un paquete de la lista no se puede instalar | Decirlo, seguir con la alternativa nativa y anotarlo en el reporte |
 
@@ -68,7 +71,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 
 En cada parada: URL local, anchos capturados, autoexamen respondido, qué es relleno o dato de muestra, y una sola pregunta.
 
-Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple con su captura), cada dato de muestra con su ubicación, elementos quitados por falta de dato, paquetes instalados con su peso, o por qué alguno no se instaló, y `PENDIENTES.md`.
+Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple / excepción pedida, con su captura), cada dato de muestra con su ubicación, elementos quitados por falta de dato, paquetes instalados con su peso, o por qué alguno no se instaló, y `PENDIENTES.md`.
 
 ## References
 

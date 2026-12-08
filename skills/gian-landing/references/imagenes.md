@@ -21,6 +21,8 @@ Toda imagen generada o de banco se anota en `PENDIENTES.md` como imagen a reempl
 2. Banco de licencia libre con uso comercial. Anotar URL, autor y licencia en `PENDIENTES.md`.
 3. Generadas, para lo que no aparezca en las dos anteriores.
 
+Una imagen del local que el usuario pide y no existe queda en `PENDIENTES.md` como foto real a pedir al dueño.
+
 No se toman imágenes de un buscador. Una imagen de banco o generada ambienta: no muestra fachadas, rótulos, logotipos, placas, texto legible ni caras en primer plano.
 
 ## Medidas

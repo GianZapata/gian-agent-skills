@@ -44,7 +44,7 @@ Página completa a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la 
 ## Reporte
 
 - Qué se verificó, con la ruta de cada captura.
-- Piso visual, punto por punto.
+- Piso visual, punto por punto. Una excepción pedida por el usuario se marca así, no como fallo.
 - Qué no se hizo o quedó a medias, y por qué.
 - Contenido de `PENDIENTES.md`.
 

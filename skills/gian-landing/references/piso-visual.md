@@ -1,6 +1,6 @@
 # Piso visual
 
-Mínimos que toda landing cumple. Se comprueban en capturas a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la está viendo. Un punto que falla se corrige antes de mostrar.
+Mínimos que toda landing cumple. Se comprueban en capturas a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la está viendo. Un punto que falla se corrige antes de mostrar, salvo que sea una excepción pedida por el usuario: esa se conserva y se marca como tal.
 
 El piso no elige paleta ni forma de las tarjetas. Eso lo decide la skill principal de marketing del host. Si el host no tiene una, la sección Tipografía y superficies es el mínimo.
 
