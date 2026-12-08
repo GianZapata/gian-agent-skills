@@ -11,7 +11,7 @@ En un proyecto con gestor de paquetes y bundler, se instala sin preguntar lo que
 | `lucide`, o el paquete del stack (`lucide-react`) | La página lleva iconos. Cada icono se importa por separado. Sin SVG hechos a mano ni emojis |
 | `embla-carousel`, o su envoltorio del framework | Existe la sección de opiniones |
 | `photoswipe` | Existe una galería de fotos reales que necesita ampliación y zoom táctil. Se carga al abrir la primera foto, no con la página |
-| `motion` con `LazyMotion` en React; `gsap` con `ScrollTrigger` fuera de React o si hace falta una línea de tiempo | La página lleva un opcional de entrada fuera de la portada o uno ligado al scroll. Una sola por landing, nunca las dos |
+| `motion` con `LazyMotion` en React; `gsap` con `ScrollTrigger` fuera de React o si hace falta una línea de tiempo | Siempre. Una sola por landing, nunca las dos. Se usa en los opcionales de entrada fuera de la portada y en los ligados al scroll |
 
 Un paquete que aplica no se omite en silencio: si no se instala, el reporte dice por qué.
 
