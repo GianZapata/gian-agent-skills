@@ -1,6 +1,6 @@
 # Ficha del negocio
 
-Cada dato lleva su fuente. Lo que no se tenga a la mano se deja vacío y se marca `MUESTRA`: el agente lo completa según `references/datos-de-muestra.md`. Los datos de contacto y la calificación no admiten muestra.
+Cada dato lleva su fuente. Lo que no se tenga a la mano se deja vacío y se marca `MUESTRA`: el agente lo completa según `references/datos-de-muestra.md`. Un contacto que falte lleva el marcador evidente. La calificación no admite muestra.
 
 ## Confirmados
 

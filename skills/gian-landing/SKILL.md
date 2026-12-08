@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # gian-landing
@@ -25,7 +25,9 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - La portada se muestra con su imagen definitiva. Con relleno no se pide la decisión.
 - Toda entrega cumple `references/piso-visual.md`. Se mide en capturas, no en código.
 - Dato que no se tiene a la mano: se usa un dato de muestra según `references/datos-de-muestra.md`, marcado en el archivo de datos y listado en `PENDIENTES.md`. La página no lo rotula.
-- Nunca son de muestra: los datos de contacto, la calificación y su número de reseñas, precios, garantías y certificaciones. Si falta uno, se quita el elemento.
+- Contacto que falta: marcador evidente con el formato real (teléfono en ceros, correo en `example.com`). Nunca un número o un dominio que pueda existir.
+- Nunca son de muestra: la calificación y su número de reseñas, precios, garantías y certificaciones. Si falta uno, se quita el elemento.
+- Sin lorem ipsum. El texto de muestra se escribe para el giro.
 - Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
 - Opiniones: reseñas reales con su fuente. Si no hay, de muestra, sin nombre de persona real y sin atribuirlas a una plataforma.
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.

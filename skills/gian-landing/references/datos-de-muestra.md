@@ -14,11 +14,25 @@ Sirven para que la propuesta se vea completa cuando un dato no está a la mano. 
 | Cifras del negocio (años, clientes atendidos) | Redondas y modestas |
 | Imágenes | Generadas o de banco, según `imagenes.md` |
 
+## Contacto: marcadores evidentes
+
+Un contacto que falta no se inventa con apariencia real. Lleva un marcador que nadie confunde con un dato y que no llega a nadie.
+
+| Dato | Marcador |
+|---|---|
+| Teléfono y mensajería | Ceros con el formato del país: `(00) 0000 0000`. Nunca una secuencia como `1234567`, que puede existir |
+| Correo | `contacto@example.com`. `example.com` está reservado para ejemplos. Un dominio inventado (`correo.com`, `empresa.com`) tiene dueño |
+| Dirección | `Calle Ejemplo 123` con la ciudad real. El mapa se centra en la ciudad o no se monta |
+| Enlaces de llamar, mensaje y correo | Se construyen con el marcador, para probar el recorrido |
+
+## Texto
+
+Sin lorem ipsum. El texto de muestra se escribe en el idioma de la página y para el giro: cambia la longitud real de cada bloque, y un prospecto lee el latín como página sin terminar.
+
 ## Qué nunca es de muestra
 
 Si falta, el elemento se quita.
 
-- Teléfono, mensajería, correo, dirección y enlaces de contacto. Un número inventado puede ser de otra persona.
 - Calificación y número de reseñas. Una reseña de muestra no se atribuye a una plataforma ni a una persona real.
 - Precios, promociones, garantías y certificaciones. Son promesas que obligan al negocio.
 
