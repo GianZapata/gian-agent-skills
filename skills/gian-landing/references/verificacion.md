@@ -9,7 +9,7 @@ Se responde por escrito, mirando capturas, antes de mostrar la portada y antes d
 3. ¿Qué patrón de servicios se eligió y por qué? Con tarjetas, ¿cuántas imágenes distintas hay y cuántos servicios?
 4. ¿Alguna fila deja más de un tercio vacío en algún ancho? Decir cuál y en qué ancho.
 5. ¿Qué dos secciones se parecen más? ¿Comparten esqueleto?
-6. ¿Están todos los efectos de base? ¿Cuáles opcionales se eligieron, tres como máximo, y cuál es el protagonista? ¿Alguna entrada se aplica a cada bloque?
+6. ¿Están todos los efectos de base? ¿Cuáles opcionales de movimiento se eligieron, tres como máximo, y cuál es el protagonista? Los acabados y la UI condicional no consumen ese cupo. ¿Alguna entrada se aplica a cada bloque?
 7. ¿Aparece algo de la lista de lo que delata a una página hecha por IA?
 8. ¿Dónde está la prueba respecto a la acción principal? ¿En qué punto de la página empiezan las opiniones?
 9. ¿Qué dato aparece completo más de dos veces? ¿Hay filas idénticas sin agrupar?
@@ -45,6 +45,7 @@ Página completa a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la 
 
 - Qué se verificó, con la ruta de cada captura.
 - Piso visual, punto por punto. Una excepción pedida por el usuario se marca así, no como fallo.
+- Paquetes instalados con su peso, o por qué alguno no se instaló.
 - Qué no se hizo o quedó a medias, y por qué.
 - Contenido de `PENDIENTES.md`.
 

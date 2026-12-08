@@ -1,11 +1,11 @@
 # Efectos
 
-Catálogo de movimiento y acabado. Toda landing lleva los de base y elige hasta tres opcionales. Un efecto existe para guiar la vista hacia la oferta o para responder a una acción; el que no hace ninguna de las dos cosas se quita.
+Catálogo de movimiento y acabado. Toda landing lleva los de base y elige hasta tres opcionales de movimiento. Un efecto existe para guiar la vista hacia la oferta o para responder a una acción; el que no hace ninguna de las dos cosas se quita.
 
 ## Reglas comunes
 
-- Los efectos de base y los de cursor y foco van en CSS. Los opcionales de entrada y ligados al scroll usan la librería de movimiento de `dependencias.md`; donde no esté instalada, el CSS que indica cada fila.
-- Solo se animan `transform` y `opacity`. Nada que mueva el layout.
+- Los efectos de base y los de cursor y foco van en CSS. Los opcionales de entrada fuera de la portada y los ligados al scroll usan la librería de movimiento de `dependencias.md`; donde no esté instalada, el CSS que indica cada fila.
+- Solo se animan `transform`, `opacity` y `clip-path`. La única excepción es la altura del acordeón. Nada más mueve el layout.
 - Duraciones: 150 a 200 ms en respuesta al cursor o al toque; 500 a 700 ms en entradas. Curva de salida suave (`cubic-bezier(0.22, 1, 0.36, 1)`). Sin rebote ni elástico.
 - Escalonado entre elementos de un grupo: 60 a 120 ms.
 - Todo efecto de cursor tiene su equivalente en foco de teclado. El que solo tiene sentido con cursor va dentro de `@media (hover: hover)`.
@@ -32,7 +32,7 @@ Son funcionales. Ninguno es una entrada animada.
 | Botón flotante | Acción principal | Aparece al salir la portada y se oculta al entrar la franja de contacto o el pie, con `IntersectionObserver`. No tapa texto |
 | Bordes y sombras | Tarjetas y fotos | Un solo tratamiento en toda la página: borde fino de 1 px o sombra suave, y la misma esquina |
 
-## Opcionales: tres como máximo
+## Opcionales de movimiento: tres como máximo
 
 Uno es el protagonista de la página. Los demás lo acompañan sin competir. Se eligen por el giro y por lo que la página necesita destacar.
 
@@ -71,15 +71,17 @@ Uno es el protagonista de la página. Los demás lo acompañan sin competir. Se 
 |---|---|---|
 | Cifra que cuenta | Calificación o cifras del negocio | Cuenta hasta el valor al entrar en pantalla, una vez. Nunca hacia una cifra inventada sin marcar |
 | Trazo bajo el título | Un título por página | Una línea del color de acento se dibuja al entrar |
-| Acordeón | Preguntas frecuentes | `<details>` nativo. Altura animada con `interpolate-size: allow-keywords` y `::details-content` donde haya soporte; sin él, abre sin transición. Con botón y región propios, rejilla de `0fr` a `1fr` |
 | Cinta continua | Colonias que atiende, marcas o certificaciones | Solo con datos reales. Bordes difuminados con `mask-image`. Se detiene con `:hover` y `:focus-within`. La copia que la hace continua lleva `aria-hidden` |
-| Galería con ampliación | Trabajos del negocio | Solo con fotos reales. Con la librería de galería de `dependencias.md`; donde no esté instalada, `<dialog>` nativo. Cierre con Escape y foco devuelto |
-| Antes y después | Trabajos del negocio | Solo con fotos reales del mismo trabajo |
 
-### Ambiente
+## Acabados y UI condicional
+
+No cuentan dentro del máximo de tres opcionales. Se usan solo cuando el contenido o el fondo lo piden.
 
 | Efecto | Dónde | Condición |
 |---|---|---|
+| Acordeón | Preguntas frecuentes | `<details>` nativo. Altura animada con `interpolate-size: allow-keywords` y `::details-content` donde haya soporte; sin él, abre sin transición. Con botón y región propios, rejilla de `0fr` a `1fr` |
+| Galería con ampliación | Trabajos del negocio | Solo con fotos reales. Con la librería de galería de `dependencias.md`; donde no esté instalada, `<dialog>` nativo. Cierre con Escape y foco devuelto |
+| Antes y después | Trabajos del negocio | Solo con fotos reales del mismo trabajo |
 | Grano | Fondos oscuros o planos | Filtro SVG `feTurbulence` estático, entre 2 y 4 % de opacidad |
 | Pulso de estado | Indicador «abierto» de la portada | Un pulso cada 2.5 s, sin brillo. Solo mientras está abierto |
 

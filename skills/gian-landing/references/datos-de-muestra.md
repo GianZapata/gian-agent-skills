@@ -45,4 +45,4 @@ Si falta, el elemento se quita.
 
 ## Antes de publicar
 
-No se quita `noindex` mientras la búsqueda del marcador devuelva resultados. Un dato de muestra que el dueño no confirma se quita, no se publica.
+Mientras la búsqueda del marcador devuelva resultados, no se quita `noindex` ni se emite JSON-LD `LocalBusiness`. Un dato de muestra que el dueño no confirma se quita, no se publica.

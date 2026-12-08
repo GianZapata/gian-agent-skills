@@ -1,28 +1,25 @@
 # Dependencias
 
-En un proyecto con gestor de paquetes y bundler, los paquetes de esta lista se instalan antes de construir, sin preguntar. La lista es el permiso del usuario para una landing. Ninguno se omite en silencio. Todo lo que no está aquí se pregunta antes.
+El CSS del proyecto, nativo o con Tailwind donde exista, cubre estilos, tipografía, respuesta al cursor y al foco, atenuar vecinos, texto que rueda, tarjetas apiladas, acordeón con `<details>`, grano y pulso de estado. Para eso no se instala nada.
 
-## Se instalan siempre
+## Lista preaprobada
 
-| Paquete | Se usa para |
+En un proyecto con gestor de paquetes y bundler, se instala sin preguntar lo que aplica al proyecto. La lista es el permiso del usuario para una landing.
+
+| Paquete | Se instala cuando |
 |---|---|
-| `embla-carousel`, o su envoltorio del framework | El carrusel de opiniones |
-| `lucide`, o `lucide-react` | Todos los iconos. Cada icono se importa por separado. Sin SVG hechos a mano ni emojis |
-| `motion` en React, cargada con `LazyMotion`; `gsap` fuera de React. Una sola | Los efectos opcionales elegidos: entradas, ligados al scroll y el protagonista |
+| `lucide`, o el paquete del stack (`lucide-react`) | La página lleva iconos. Cada icono se importa por separado. Sin SVG hechos a mano ni emojis |
+| `embla-carousel`, o su envoltorio del framework | Existe la sección de opiniones |
+| `photoswipe` | Existe una galería de fotos reales que necesita ampliación y zoom táctil. Se carga al abrir la primera foto, no con la página |
+| `motion` con `LazyMotion` en React; `gsap` con `ScrollTrigger` fuera de React o si hace falta una línea de tiempo | La página lleva un opcional de entrada fuera de la portada o uno ligado al scroll. Una sola por landing, nunca las dos |
 
-Un paquete cuya sección no se monta no se instala.
+Un paquete que aplica no se omite en silencio: si no se instala, el reporte dice por qué.
 
-## Se instala con condición
-
-| Paquete | Se usa para | Condición |
-|---|---|---|
-| `photoswipe` | Galería con ampliación | Solo si la página lleva galería de fotos reales. Se carga al abrir la primera foto, no con la página |
-
-## Siguen en CSS
-
-Respuesta al cursor y al foco, atenuar vecinos, texto que rueda, grano, tarjetas apiladas, sección fija, acordeón, tipografía, bordes y sombras. Y toda entrada de la portada.
+Cualquier paquete fuera de esta lista requiere aprobación del usuario.
 
 ## Prohibidas
+
+Sin excepción en una landing de negocio local:
 
 - Kits de aparición masiva: `aos`, `wow.js`, `animate.css`.
 - Carruseles pesados: `swiper`, `slick`.
@@ -36,8 +33,14 @@ Si el usuario pide una, se le dice por qué no va y se propone la de la lista.
 - Se usa el gestor de paquetes del proyecto.
 - El nombre exacto de la lista, desde el registro oficial. Nunca un paquete de nombre parecido.
 - La versión estable actual, fijada en el lockfile.
-- Si un paquete no se puede instalar (sin red, sin permiso, conflicto), se dice en ese momento, se sigue con la alternativa nativa de `efectos.md` y queda en el reporte.
-- Un paquete instalado se usa. El que al cierre no tiene ningún uso se desinstala.
-- Una librería no cambia las reglas: primer pintado, `prefers-reduced-motion`, tres opcionales con un protagonista y la lista de lo que delata a una página hecha por IA siguen igual.
+- Una librería no cambia las reglas: primer pintado, `prefers-reduced-motion`, tres opcionales de movimiento con un protagonista y la lista de lo que delata a una página hecha por IA siguen igual.
 - El carrusel conserva flechas, puntos, teclado y deslizamiento, sin avance automático.
-- El cierre declara cada paquete instalado, para qué se usa y cuánto pesa en el build.
+
+## Si no se puede instalar
+
+Si el repo no usa bundler, o un paquete no se puede instalar (sin red, sin permiso, conflicto), se avisa en ese momento, se usa la alternativa nativa de `efectos.md` y se anota en el reporte.
+
+## Al cierre
+
+- Cada paquete instalado tiene al menos un uso real. El que no lo tiene se desinstala.
+- El reporte declara cada paquete, para qué se usa y su peso aproximado en gzip.

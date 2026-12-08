@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.9.0"
+  version: "0.9.1"
 ---
 
 # gian-landing
@@ -33,9 +33,9 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
 - Opiniones: reseñas reales con su fuente. Si no hay, de muestra, sin nombre de persona real y sin atribuirlas a una plataforma.
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
-- Efectos: todos los de base de `references/efectos.md`, que son funcionales, y tres opcionales como máximo con un solo protagonista. Nada de su lista de lo que delata a una página hecha por IA.
+- Efectos: todos los de base de `references/efectos.md`, que son funcionales, y tres opcionales de movimiento como máximo con un solo protagonista; los acabados y la UI condicional no consumen ese cupo. Nada de su lista de lo que delata a una página hecha por IA.
 - El `h1` y la imagen de la portada se ven desde el primer pintado. No esperan a JavaScript.
-- Dependencias: los paquetes de `references/dependencias.md` se instalan antes de construir, sin preguntar. Ninguno se omite en silencio. Cualquier otro paquete requiere aprobación.
+- Dependencias: los paquetes de `references/dependencias.md` que aplican al proyecto se instalan antes de construir, sin preguntar; los de galería y movimiento, solo si se van a usar. Ninguno que aplique se omite en silencio. Cualquier otro paquete requiere aprobación.
 - `noindex` mientras sea propuesta. Mientras quede un dato de muestra no se quita `noindex` ni se emite JSON-LD `LocalBusiness`.
 - Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
 
@@ -55,13 +55,13 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 | El negocio tiene fotos propias | Se prefieren. Confirmar derechos antes de publicar |
 | El usuario pide algo que rompe el piso visual o los efectos | Advertir en una línea, hacerlo y marcarlo como excepción pedida |
 | Hace falta una librería fuera de la lista de `references/dependencias.md` | Preguntar. Si está en la lista de prohibidas, no se instala |
-| Un paquete de la lista no se puede instalar | Decirlo, seguir con la alternativa nativa y anotarlo en el reporte |
+| El repo no usa bundler, o un paquete de la lista no se puede instalar | Decirlo, seguir con la alternativa nativa y anotarlo en el reporte |
 
 ## Execution Steps
 
 1. Ficha: llenar `assets/ficha.md` y volcarla al archivo de datos.
 2. Imágenes: `references/imagenes.md`. Usar las que existen, generar las que faltan. Sin esa capacidad: prompt y PARAR.
-3. Paquetes: instalar los de `references/dependencias.md`. Piel: acento, dos tipografías, un fondo claro y uno oscuro.
+3. Paquetes: instalar los de `references/dependencias.md` que aplican al proyecto. Piel: acento, dos tipografías, un fondo claro y uno oscuro.
 4. Portada: construirla completa, con su imagen y sus efectos. Capturas y autoexamen. PARAR: decisión del usuario.
 5. Secciones: `references/secciones.md`. Efectos: `references/efectos.md`.
 6. Verificación: `references/verificacion.md`.
