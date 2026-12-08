@@ -10,8 +10,11 @@ Se responde por escrito, mirando capturas, antes de mostrar la portada y antes d
 4. ¿Alguna fila deja más de un tercio vacío en algún ancho? Decir cuál y en qué ancho.
 5. ¿Qué dos secciones se parecen más? ¿Comparten esqueleto?
 6. ¿Qué se mueve al cargar, al bajar y al pasar el cursor?
-7. ¿Qué es relleno o dato de muestra?
-8. Si el usuario dijera "le falta algo", ¿qué sería? Corregirlo antes de mostrar.
+7. ¿Dónde está la prueba respecto a la acción principal? ¿En qué punto de la página empiezan las opiniones?
+8. ¿Qué dato aparece completo más de dos veces? ¿Hay filas idénticas sin agrupar?
+9. ¿Cada servicio dice qué problema resuelve con palabras del cliente?
+10. ¿Qué es relleno o dato de muestra?
+11. Si el usuario dijera "le falta algo", ¿qué sería? Corregirlo antes de mostrar.
 
 ## Capturas
 

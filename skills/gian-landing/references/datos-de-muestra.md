@@ -6,7 +6,7 @@ Sirven para que la propuesta se vea completa cuando un dato no está a la mano. 
 
 | Dato | Cómo se escribe |
 |---|---|
-| Servicios y su línea descriptiva | Los habituales del giro, sin marcas |
+| Servicios y su línea descriptiva | Los habituales del giro, sin marcas, descritos desde el síntoma del cliente |
 | Horario | Uno razonable para el giro y la ciudad |
 | Frase de portada y textos de sección | Específicos del giro y del lugar, sin superlativos |
 | Reseñas | Texto corto y creíble. Autor genérico («Cliente del taller»), sin nombre de persona real, sin fecha y sin plataforma |
