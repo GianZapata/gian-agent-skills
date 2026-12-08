@@ -4,12 +4,12 @@
 
 Se responde por escrito, mirando capturas, antes de mostrar la portada y antes del cierre. Cada respuesta que incumple el piso se corrige primero.
 
-1. ¿Qué parte del primer viewport es imagen o color?
-2. ¿Cuántos fondos de sección distintos hay? ¿Hay tres secciones seguidas iguales?
-3. ¿Cuántas imágenes distintas hay y cuántos servicios?
+1. ¿Qué parte del primer viewport es imagen o color? ¿El `h1` y la imagen se ven desde el primer pintado?
+2. ¿Cuántos fondos de sección distintos hay? ¿Hay tres secciones seguidas iguales? ¿Alguno es blanco o negro puro?
+3. ¿Qué patrón de servicios se eligió y por qué? Con tarjetas, ¿cuántas imágenes distintas hay y cuántos servicios?
 4. ¿Alguna fila deja más de un tercio vacío en algún ancho? Decir cuál y en qué ancho.
 5. ¿Qué dos secciones se parecen más? ¿Comparten esqueleto?
-6. ¿Qué se mueve al cargar, al bajar y al pasar el cursor? ¿Falta algún efecto de base? ¿Cuáles opcionales se eligieron y cuál es el protagonista?
+6. ¿Están todos los efectos de base? ¿Cuáles opcionales se eligieron, tres como máximo, y cuál es el protagonista? ¿Alguna entrada se aplica a cada bloque?
 7. ¿Aparece algo de la lista de lo que delata a una página hecha por IA?
 8. ¿Dónde está la prueba respecto a la acción principal? ¿En qué punto de la página empiezan las opiniones?
 9. ¿Qué dato aparece completo más de dos veces? ¿Hay filas idénticas sin agrupar?
@@ -23,17 +23,22 @@ Página completa a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la 
 
 ## Comprobaciones
 
-- Funcionan llamar, mensaje, correo y cómo llegar.
-- El mapa carga.
+- Funcionan llamar, mensaje, correo y cómo llegar, probados con un clic real.
+- El enlace de mensajería de cada servicio abre con el texto de ese servicio, codificado con `encodeURIComponent`, y el número va en formato internacional. Con contacto de marcador se comprueba la forma del enlace, no el destino.
+- El mapa carga diferido (`loading="lazy"`) o detrás de una fachada que lo carga al tocar, sin errores de terceros en la consola.
 - El día de hoy se resalta bien para la zona horaria del negocio.
 - Sin scroll horizontal de 320 a 1440 px.
-- El botón flotante no tapa contenido.
+- El botón flotante no tapa contenido y se oculta al llegar a la franja de contacto o al pie.
+- Portada móvil a 375 px con `100svh`: la barra del navegador no corta la acción principal ni la franja de datos vivos.
+- La imagen de la portada es el elemento más grande del primer pintado (LCP) y no espera a JavaScript. Fuentes con `font-display: swap`, sin salto de layout (CLS).
+- Cada imagen está dentro del peso de `imagenes.md`.
 - Contraste AA, foco visible, un solo `h1`, nombres accesibles.
 - Con movimiento reducido, la página se ve completa.
 - Sin errores en la consola.
 - Los comandos de validación que declara el repo.
 - Cada dato tiene su fuente en la ficha o lleva el marcador de muestra. Ninguna calificación, precio, garantía o certificación es de muestra. Un contacto que falta usa el marcador evidente, no un dato con apariencia real. Sin lorem ipsum.
 - La búsqueda del marcador de muestra coincide con la lista de `PENDIENTES.md`.
+- El JSON-LD `LocalBusiness`, o el subtipo del giro, sale del mismo archivo de datos. No se emite mientras exista un marcador de muestra, igual que no se quita `noindex`.
 
 ## Reporte
 

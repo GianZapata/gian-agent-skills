@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # gian-landing
@@ -15,7 +15,7 @@ Cargar al crear o rediseñar una landing de una página para un negocio, sea pro
 
 No cargar para producto operativo (paneles, formularios, tablas) ni para un ajuste menor de una landing ya aprobada.
 
-Esta skill decide el proceso y el piso visual. La dirección visual la fija la skill principal de marketing del host. El código sigue la policy de código del host. No duplicar sus reglas aquí.
+Esta skill decide el proceso y el piso visual. La dirección visual la fija la skill principal de marketing del host; si no hay una, rige el mínimo de tipografía y superficies de `references/piso-visual.md`. El código sigue la policy de código del host. No duplicar sus reglas aquí.
 
 ## Hard Rules
 
@@ -31,9 +31,10 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
 - Opiniones: reseñas reales con su fuente. Si no hay, de muestra, sin nombre de persona real y sin atribuirlas a una plataforma.
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
-- Efectos: todos los de base de `references/efectos.md` y tres opcionales como máximo. Nada de su lista de lo que delata a una página hecha por IA.
+- Efectos: todos los de base de `references/efectos.md`, que son funcionales, y tres opcionales como máximo con un solo protagonista. Nada de su lista de lo que delata a una página hecha por IA.
+- El `h1` y la imagen de la portada se ven desde el primer pintado. No esperan a JavaScript.
 - Sin dependencias nuevas para movimiento o carrusel sin aprobación.
-- `noindex` mientras sea propuesta. No se quita mientras quede un dato de muestra.
+- `noindex` mientras sea propuesta. Mientras quede un dato de muestra no se quita `noindex` ni se emite JSON-LD `LocalBusiness`.
 - Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
 
 ## Decision Gates
@@ -48,6 +49,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 | Faltan imágenes y el agente no puede generar, o la generación falla | Entregar el prompt lleno y parar hasta recibirlas |
 | Falta la imagen de la portada o no llega al mínimo | Conseguirla antes de la parada de la portada |
 | Falta otra imagen | Relleno declarado como relleno. No se presenta como final |
+| Patrón de servicios: tarjetas con foto o lista editorial | Elegirlo con la tabla de `references/secciones.md` antes de generar imágenes |
 | El negocio tiene fotos propias | Se prefieren. Confirmar derechos antes de publicar |
 
 ## Execution Steps
@@ -55,7 +57,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 1. Ficha: llenar `assets/ficha.md` y volcarla al archivo de datos.
 2. Imágenes: `references/imagenes.md`. Usar las que existen, generar las que faltan. Sin esa capacidad: prompt y PARAR.
 3. Piel: acento, dos tipografías, un fondo claro y uno oscuro.
-4. Portada: construirla completa, con su imagen y su movimiento. Capturas y autoexamen. PARAR: decisión del usuario.
+4. Portada: construirla completa, con su imagen y sus efectos. Capturas y autoexamen. PARAR: decisión del usuario.
 5. Secciones: `references/secciones.md`. Efectos: `references/efectos.md`.
 6. Verificación: `references/verificacion.md`.
 7. Entrega: reporte y `PENDIENTES.md`.
