@@ -1,6 +1,6 @@
 # Dependencias
 
-En un proyecto con gestor de paquetes y bundler, los paquetes de esta lista se instalan al empezar, sin preguntar. La lista es el permiso del usuario para una landing. Ninguno se omite en silencio. Todo lo que no está aquí se pregunta antes.
+En un proyecto con gestor de paquetes y bundler, los paquetes de esta lista se instalan antes de construir, sin preguntar. La lista es el permiso del usuario para una landing. Ninguno se omite en silencio. Todo lo que no está aquí se pregunta antes.
 
 ## Se instalan siempre
 

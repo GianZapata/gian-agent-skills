@@ -33,7 +33,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
 - Efectos: todos los de base de `references/efectos.md`, que son funcionales, y tres opcionales como máximo con un solo protagonista. Nada de su lista de lo que delata a una página hecha por IA.
 - El `h1` y la imagen de la portada se ven desde el primer pintado. No esperan a JavaScript.
-- Dependencias: los paquetes de `references/dependencias.md` se instalan al empezar, sin preguntar. Ninguno se omite en silencio. Cualquier otro paquete requiere aprobación.
+- Dependencias: los paquetes de `references/dependencias.md` se instalan antes de construir, sin preguntar. Ninguno se omite en silencio. Cualquier otro paquete requiere aprobación.
 - `noindex` mientras sea propuesta. Mientras quede un dato de muestra no se quita `noindex` ni se emite JSON-LD `LocalBusiness`.
 - Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
 
