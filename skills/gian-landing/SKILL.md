@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # gian-landing
@@ -33,7 +33,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
 - Efectos: todos los de base de `references/efectos.md`, que son funcionales, y tres opcionales como máximo con un solo protagonista. Nada de su lista de lo que delata a una página hecha por IA.
 - El `h1` y la imagen de la portada se ven desde el primer pintado. No esperan a JavaScript.
-- Sin dependencias nuevas para movimiento o carrusel sin aprobación.
+- Dependencias: CSS nativo primero. Se instala sin preguntar solo lo de la lista de `references/dependencias.md`, cuando cumple su condición. Cualquier otro paquete requiere aprobación.
 - `noindex` mientras sea propuesta. Mientras quede un dato de muestra no se quita `noindex` ni se emite JSON-LD `LocalBusiness`.
 - Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
 
@@ -51,6 +51,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 | Falta otra imagen | Relleno declarado como relleno. No se presenta como final |
 | Patrón de servicios: tarjetas con foto o lista editorial | Elegirlo con la tabla de `references/secciones.md` antes de generar imágenes |
 | El negocio tiene fotos propias | Se prefieren. Confirmar derechos antes de publicar |
+| Hace falta una librería | En la lista de `references/dependencias.md` y cumple su condición: instalar. Fuera de la lista: preguntar. Prohibida: no se instala |
 
 ## Execution Steps
 
@@ -66,13 +67,14 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 
 En cada parada: URL local, anchos capturados, autoexamen respondido, qué es relleno o dato de muestra, y una sola pregunta.
 
-Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple con su captura), cada dato de muestra con su ubicación, elementos quitados por falta de dato y `PENDIENTES.md`.
+Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple con su captura), cada dato de muestra con su ubicación, elementos quitados por falta de dato, paquetes instalados con su peso y `PENDIENTES.md`.
 
 ## References
 
 - `references/piso-visual.md`
 - `references/secciones.md`
 - `references/efectos.md`
+- `references/dependencias.md`
 - `references/imagenes.md`
 - `references/verificacion.md`
 - `references/datos-de-muestra.md`
