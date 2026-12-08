@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # gian-landing
@@ -24,19 +24,20 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - Antes de construir, resolver las imágenes con `references/imagenes.md`: usar las que existen y generar las que faltan. Si el agente no puede generar, o el resultado no cumple, entregar el prompt y parar.
 - La portada se muestra con su imagen definitiva. Con relleno no se pide la decisión.
 - Toda entrega cumple `references/piso-visual.md`. Se mide en capturas, no en código.
-- No se inventa contenido: reseñas, testimonios, años, clientes, certificaciones, garantías, precios, personas. Dato ausente: se quita el elemento y se anota en `PENDIENTES.md`.
+- Dato que no se tiene a la mano: se usa un dato de muestra según `references/datos-de-muestra.md`, marcado en el archivo de datos y listado en `PENDIENTES.md`. La página no lo rotula.
+- Nunca son de muestra: los datos de contacto, la calificación y su número de reseñas, precios, garantías y certificaciones. Si falta uno, se quita el elemento.
 - Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
-- Opiniones solo con reseñas reales y su fuente. Sin reseñas legibles, la sección no se monta.
+- Opiniones: reseñas reales con su fuente. Si no hay, de muestra, sin nombre de persona real y sin atribuirlas a una plataforma.
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
 - Sin dependencias nuevas para movimiento o carrusel sin aprobación.
-- `noindex` mientras sea propuesta.
+- `noindex` mientras sea propuesta. No se quita mientras quede un dato de muestra.
 - Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
 
 ## Decision Gates
 
 | Situación | Acción |
 |---|---|
-| Falta un dato de la ficha | Quitar el elemento y anotarlo en `PENDIENTES.md` |
+| Falta un dato de la ficha | Dato de muestra marcado. Si es de los que nunca son de muestra, quitar el elemento |
 | El usuario describe el estilo que quiere | Esa dirección, sin ronda de opciones |
 | El usuario no sabe qué estilo quiere, o rechaza la portada | Tres portadas que difieran en composición, con datos reales. Elige una |
 | Rechazo sin motivo claro ("le falta algo", "se ve simple") | Correr el autoexamen y nombrar qué punto del piso falla antes de proponer cambios |
@@ -60,7 +61,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 
 En cada parada: URL local, anchos capturados, autoexamen respondido, qué es relleno o dato de muestra, y una sola pregunta.
 
-Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple con su captura), elementos quitados por falta de dato y `PENDIENTES.md`.
+Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple con su captura), cada dato de muestra con su ubicación, elementos quitados por falta de dato y `PENDIENTES.md`.
 
 ## References
 
@@ -68,5 +69,6 @@ Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple c
 - `references/secciones.md`
 - `references/imagenes.md`
 - `references/verificacion.md`
+- `references/datos-de-muestra.md`
 - `assets/ficha.md`
 - `assets/prompt-arranque.md`

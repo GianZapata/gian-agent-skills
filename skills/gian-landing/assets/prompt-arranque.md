@@ -17,7 +17,7 @@ REGLAS DE ESTA CORRIDA
 - Primero dime qué entendiste del negocio y qué imágenes hacen falta. Usa las que ya existen y genera las que falten. Si no puedes generar, dame el prompt ya lleno y PARA.
 - Con las imágenes listas, construye solo la portada. Ábrela en el navegador, captúrala a 375, 768, 1024 y 1440, responde el autoexamen y PARA. Pregunta una sola cosa: si sigues con esa portada.
 - No construyas otra sección antes de esa respuesta.
-- No inventes reseñas, cifras, precios ni personas. Lo que falte, quítalo y anótalo en PENDIENTES.md.
+- Lo que en la ficha diga MUESTRA, complétalo con datos de muestra según la skill, márcalo en el archivo de datos y lístalo en PENDIENTES.md. Contacto, calificación, precios, garantías y certificaciones nunca son de muestra: si faltan, quita el elemento.
 - Un commit por paso. No hagas push.
 
 AL TERMINAR

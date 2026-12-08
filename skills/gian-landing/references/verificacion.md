@@ -28,7 +28,8 @@ Página completa a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la 
 - Con movimiento reducido, la página se ve completa.
 - Sin errores en la consola.
 - Los comandos de validación que declara el repo.
-- Nada inventado: cada reseña, cifra y dato tiene su fuente en la ficha.
+- Cada dato tiene su fuente en la ficha o lleva el marcador de muestra. Ningún dato de contacto, calificación, precio, garantía o certificación es de muestra.
+- La búsqueda del marcador de muestra coincide con la lista de `PENDIENTES.md`.
 
 ## Reporte
 

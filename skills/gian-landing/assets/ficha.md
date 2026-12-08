@@ -1,6 +1,6 @@
 # Ficha del negocio
 
-Cada dato lleva su fuente. Un dato sin fuente no se publica.
+Cada dato lleva su fuente. Lo que no se tenga a la mano se deja vacío y se marca `MUESTRA`: el agente lo completa según `references/datos-de-muestra.md`. Los datos de contacto y la calificación no admiten muestra.
 
 ## Confirmados
 
@@ -17,7 +17,7 @@ Cada dato lleva su fuente. Un dato sin fuente no se publica.
 
 ## Reseñas reales
 
-Texto exacto, nombre de pila con inicial, fecha y fuente. Mínimo tres para montar la sección.
+Texto exacto, nombre de pila con inicial, fecha y fuente. Mínimo tres. Si no hay, escribir `MUESTRA`.
 
 1.
 2.
@@ -25,7 +25,7 @@ Texto exacto, nombre de pila con inicial, fecha y fuente. Mínimo tres para mont
 
 ## Servicios
 
-Nombre y una línea por servicio. Sin precios, marcas ni garantías que el negocio no haya dado. Marcar cuáles son de muestra.
+Nombre y una línea por servicio. Sin precios, marcas ni garantías que el negocio no haya dado. Si no se conocen, escribir `MUESTRA`.
 
 ## Imágenes disponibles
 
