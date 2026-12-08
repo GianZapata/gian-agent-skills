@@ -33,17 +33,19 @@ El piso no elige tipografía, paleta ni forma de las tarjetas. Eso lo decide la 
 16. Tarjetas e imágenes clicables responden al cursor, al foco y al toque.
 17. Carrusel: flechas, deslizamiento y teclado. No avanza solo.
 18. Con `prefers-reduced-motion`, todo el contenido se ve y nada se anima.
-19. Sin parallax pesado. El mismo efecto de entrada no se aplica a cada bloque de una sección: se aplica al grupo.
+19. Parallax solo ligero, con el límite de `efectos.md`. El mismo efecto de entrada no se aplica a cada bloque de una sección: se aplica al grupo.
+20. La página lleva todos los efectos de base de `efectos.md` y tres opcionales como máximo, con un solo protagonista.
+21. No aparece nada de la lista «Lo que delata a una página hecha por IA» de `efectos.md`.
 
 ## Acción
 
-20. En cada pantalla de scroll hay una acción de contacto visible o a un toque.
-21. En cinco segundos se entiende qué es el negocio, dónde está y cómo contactarlo.
-22. La prueba va junto a la acción: la calificación con su fuente, o una opinión, se ve en el primer viewport al lado de la acción principal.
-23. Si hay opiniones, la sección empieza antes de la mitad de la página.
+22. En cada pantalla de scroll hay una acción de contacto visible o a un toque.
+23. En cinco segundos se entiende qué es el negocio, dónde está y cómo contactarlo.
+24. La prueba va junto a la acción: la calificación con su fuente, o una opinión, se ve en el primer viewport al lado de la acción principal.
+25. Si hay opiniones, la sección empieza antes de la mitad de la página.
 
 ## Contenido
 
-24. Cada servicio dice qué problema resuelve con palabras del cliente: el síntoma («rechina al frenar»), no solo el nombre técnico.
-25. Un mismo dato de contacto u horario se muestra completo dos veces como máximo en toda la página. Los botones de acción no cuentan.
-26. Filas con el mismo valor se agrupan. Un horario con días iguales se escribe por rangos.
+26. Cada servicio dice qué problema resuelve con palabras del cliente: el síntoma («rechina al frenar»), no solo el nombre técnico.
+27. Un mismo dato de contacto u horario se muestra completo dos veces como máximo en toda la página. Los botones de acción no cuentan.
+28. Filas con el mismo valor se agrupan. Un horario con días iguales se escribe por rangos.

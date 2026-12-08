@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # gian-landing
@@ -31,6 +31,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
 - Opiniones: reseñas reales con su fuente. Si no hay, de muestra, sin nombre de persona real y sin atribuirlas a una plataforma.
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
+- Efectos: todos los de base de `references/efectos.md` y tres opcionales como máximo. Nada de su lista de lo que delata a una página hecha por IA.
 - Sin dependencias nuevas para movimiento o carrusel sin aprobación.
 - `noindex` mientras sea propuesta. No se quita mientras quede un dato de muestra.
 - Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
@@ -55,7 +56,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 2. Imágenes: `references/imagenes.md`. Usar las que existen, generar las que faltan. Sin esa capacidad: prompt y PARAR.
 3. Piel: acento, dos tipografías, un fondo claro y uno oscuro.
 4. Portada: construirla completa, con su imagen y su movimiento. Capturas y autoexamen. PARAR: decisión del usuario.
-5. Secciones y movimiento: `references/secciones.md`.
+5. Secciones: `references/secciones.md`. Efectos: `references/efectos.md`.
 6. Verificación: `references/verificacion.md`.
 7. Entrega: reporte y `PENDIENTES.md`.
 
@@ -69,6 +70,7 @@ Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple c
 
 - `references/piso-visual.md`
 - `references/secciones.md`
+- `references/efectos.md`
 - `references/imagenes.md`
 - `references/verificacion.md`
 - `references/datos-de-muestra.md`

@@ -1,4 +1,4 @@
-# Secciones y movimiento
+# Secciones
 
 Estructura base. El orden se puede ajustar al negocio. Una sección sin datos no se monta.
 
@@ -23,15 +23,7 @@ El horario completo se lee también sin JavaScript.
 
 ## Movimiento
 
-| Momento | Efecto | Regla |
-|---|---|---|
-| Carga | Título, frase, acciones y franja entran escalonados. La foto se asienta con un acercamiento leve | Una vez |
-| Al bajar | Cada grupo aparece con desvanecido y desplazamiento corto | Una vez por grupo, con `IntersectionObserver` o CSS |
-| Cursor, foco, toque | La foto de la tarjeta se acerca y aparece la acción | Mismo efecto en foco de teclado |
-| Encabezado | Cambia de transparente a sólido | Transición corta |
-| Carrusel | `scroll-snap`, flechas, teclado | Sin avance automático |
-
-Con `prefers-reduced-motion` no corre ninguno y el contenido queda visible.
+Los efectos de base, los opcionales y lo que no se usa están en `efectos.md`.
 
 ## Móvil
 
