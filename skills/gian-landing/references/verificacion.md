@@ -1,0 +1,40 @@
+# Verificación
+
+## Autoexamen
+
+Se responde por escrito, mirando capturas, antes de mostrar la portada y antes del cierre. Cada respuesta que incumple el piso se corrige primero.
+
+1. ¿Qué parte del primer viewport es imagen o color?
+2. ¿Cuántos fondos de sección distintos hay? ¿Hay tres secciones seguidas iguales?
+3. ¿Cuántas imágenes distintas hay y cuántos servicios?
+4. ¿Alguna fila deja más de un tercio vacío en algún ancho? Decir cuál y en qué ancho.
+5. ¿Qué dos secciones se parecen más? ¿Comparten esqueleto?
+6. ¿Qué se mueve al cargar, al bajar y al pasar el cursor?
+7. ¿Qué es relleno o dato de muestra?
+8. Si el usuario dijera "le falta algo", ¿qué sería? Corregirlo antes de mostrar.
+
+## Capturas
+
+Página completa a 375, 768, 1024 y 1440 px, y en el ancho en que el usuario la está viendo. Se guardan en el proyecto. Tests o build en verde no cuentan como haber visto la página.
+
+## Comprobaciones
+
+- Funcionan llamar, mensaje, correo y cómo llegar.
+- El mapa carga.
+- El día de hoy se resalta bien para la zona horaria del negocio.
+- Sin scroll horizontal de 320 a 1440 px.
+- El botón flotante no tapa contenido.
+- Contraste AA, foco visible, un solo `h1`, nombres accesibles.
+- Con movimiento reducido, la página se ve completa.
+- Sin errores en la consola.
+- Los comandos de validación que declara el repo.
+- Nada inventado: cada reseña, cifra y dato tiene su fuente en la ficha.
+
+## Reporte
+
+- Qué se verificó, con la ruta de cada captura.
+- Piso visual, punto por punto.
+- Qué no se hizo o quedó a medias, y por qué.
+- Contenido de `PENDIENTES.md`.
+
+No se reporta terminado si se saltó un paso.

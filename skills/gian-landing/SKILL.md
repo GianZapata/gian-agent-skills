@@ -1,0 +1,72 @@
+---
+name: gian-landing
+description: "Trigger: landing, página de negocio local, demo para prospecto, propuesta web, rediseñar landing. Flujo con decisiones a la vista y piso visual medible para landings de una página."
+license: Apache-2.0
+metadata:
+  author: gian
+  version: "0.1.0"
+---
+
+# gian-landing
+
+## Activation Contract
+
+Cargar al crear o rediseñar una landing de una página para un negocio, sea propuesta para un prospecto o sitio oficial.
+
+No cargar para producto operativo (paneles, formularios, tablas) ni para un ajuste menor de una landing ya aprobada.
+
+Esta skill decide el proceso y el piso visual. La dirección visual la fija la skill principal de marketing del host. El código sigue la policy de código del host. No duplicar sus reglas aquí.
+
+## Hard Rules
+
+- La dirección visual no se fija por escrito. Se construye solo la portada, se abre en el navegador y el usuario decide mirando. Nada más se construye antes de esa decisión.
+- Un brief no prohíbe imagen, profundidad ni movimiento. Lo genérico se evita con contenido específico del negocio, no quitando.
+- Antes de construir, resolver las imágenes con `references/imagenes.md`: usar las que existen y generar las que faltan. Si el agente no puede generar, o el resultado no cumple, entregar el prompt y parar.
+- La portada se muestra con su imagen definitiva. Con relleno no se pide la decisión.
+- Toda entrega cumple `references/piso-visual.md`. Se mide en capturas, no en código.
+- No se inventa contenido: reseñas, testimonios, años, clientes, certificaciones, garantías, precios, personas. Dato ausente: se quita el elemento y se anota en `PENDIENTES.md`.
+- Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
+- Opiniones solo con reseñas reales y su fuente. Sin reseñas legibles, la sección no se monta.
+- El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
+- Sin dependencias nuevas para movimiento o carrusel sin aprobación.
+- `noindex` mientras sea propuesta.
+- Antes de mostrar una entrega, responder por escrito el autoexamen de `references/verificacion.md`. Un reporte en verde no sustituye la decisión del usuario.
+
+## Decision Gates
+
+| Situación | Acción |
+|---|---|
+| Falta un dato de la ficha | Quitar el elemento y anotarlo en `PENDIENTES.md` |
+| El usuario describe el estilo que quiere | Esa dirección, sin ronda de opciones |
+| El usuario no sabe qué estilo quiere, o rechaza la portada | Tres portadas que difieran en composición, con datos reales. Elige una |
+| Rechazo sin motivo claro ("le falta algo", "se ve simple") | Correr el autoexamen y nombrar qué punto del piso falla antes de proponer cambios |
+| Faltan imágenes y el agente puede generar | Generarlas sin preguntar y listarlas en el reporte |
+| Faltan imágenes y el agente no puede generar, o la generación falla | Entregar el prompt lleno y parar hasta recibirlas |
+| Falta la imagen de la portada o no llega al mínimo | Conseguirla antes de la parada de la portada |
+| Falta otra imagen | Relleno declarado como relleno. No se presenta como final |
+| El negocio tiene fotos propias | Se prefieren. Confirmar derechos antes de publicar |
+
+## Execution Steps
+
+1. Ficha: llenar `assets/ficha.md` y volcarla al archivo de datos.
+2. Imágenes: `references/imagenes.md`. Usar las que existen, generar las que faltan. Sin esa capacidad: prompt y PARAR.
+3. Piel: acento, dos tipografías, un fondo claro y uno oscuro.
+4. Portada: construirla completa, con su imagen y su movimiento. Capturas y autoexamen. PARAR: decisión del usuario.
+5. Secciones y movimiento: `references/secciones.md`.
+6. Verificación: `references/verificacion.md`.
+7. Entrega: reporte y `PENDIENTES.md`.
+
+## Output Contract
+
+En cada parada: URL local, anchos capturados, autoexamen respondido, qué es relleno o dato de muestra, y una sola pregunta.
+
+Al cierre: capturas por ancho, piso visual punto por punto (cumple / no cumple con su captura), elementos quitados por falta de dato y `PENDIENTES.md`.
+
+## References
+
+- `references/piso-visual.md`
+- `references/secciones.md`
+- `references/imagenes.md`
+- `references/verificacion.md`
+- `assets/ficha.md`
+- `assets/prompt-arranque.md`
