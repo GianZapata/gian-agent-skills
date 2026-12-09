@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.9.2"
+  version: "0.9.3"
 ---
 
 # gian-landing
@@ -33,7 +33,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 - Ninguna imagen se presenta como el local, el equipo o los trabajos del negocio si no lo es.
 - Opiniones: reseñas reales con su fuente. Si no hay, de muestra, sin nombre de persona real y sin atribuirlas a una plataforma.
 - El contenido del negocio vive en un solo archivo de datos. Entre clientes cambian datos, imágenes y tokens de piel.
-- Efectos: todos los de base de `references/efectos.md`, que son funcionales, y tres opcionales de movimiento como máximo con un solo protagonista; los acabados y la UI condicional no consumen ese cupo. Nada de su lista de lo que delata a una página hecha por IA.
+- Efectos: todos los de base de `references/efectos.md`, que son funcionales, y cinco opcionales de movimiento como máximo con un solo protagonista; los acabados y la UI condicional no consumen ese cupo. Nada de su lista de lo que delata a una página hecha por IA.
 - El `h1` y la imagen de la portada se ven desde el primer pintado. No esperan a JavaScript.
 - Dependencias: los paquetes de `references/dependencias.md` que aplican al proyecto se instalan antes de construir, sin preguntar: iconos, carrusel y una librería de movimiento siempre; el de galería, solo si hay galería de fotos reales. Ninguno se omite en silencio. Cualquier otro paquete requiere aprobación.
 - `noindex` mientras sea propuesta. Mientras quede un dato de muestra no se quita `noindex` ni se emite JSON-LD `LocalBusiness`.

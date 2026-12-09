@@ -1,6 +1,6 @@
 # Efectos
 
-Catálogo de movimiento y acabado. Toda landing lleva los de base y elige hasta tres opcionales de movimiento. Un efecto existe para guiar la vista hacia la oferta o para responder a una acción; el que no hace ninguna de las dos cosas se quita.
+Catálogo de movimiento y acabado. Toda landing lleva los de base y elige hasta cinco opcionales de movimiento. Un efecto existe para guiar la vista hacia la oferta o para responder a una acción; el que no hace ninguna de las dos cosas se quita.
 
 ## Reglas comunes
 
@@ -32,7 +32,7 @@ Son funcionales. Ninguno es una entrada animada.
 | Botón flotante | Acción principal | Aparece al salir la portada y se oculta al entrar la franja de contacto o el pie, con `IntersectionObserver`. No tapa texto |
 | Bordes y sombras | Tarjetas y fotos | Un solo tratamiento en toda la página: borde fino de 1 px o sombra suave, y la misma esquina |
 
-## Opcionales de movimiento: tres como máximo
+## Opcionales de movimiento: cinco como máximo
 
 Uno es el protagonista de la página. Los demás lo acompañan sin competir. Se eligen por el giro y por lo que la página necesita destacar.
 
@@ -75,7 +75,7 @@ Uno es el protagonista de la página. Los demás lo acompañan sin competir. Se 
 
 ## Acabados y UI condicional
 
-No cuentan dentro del máximo de tres opcionales. Se usan solo cuando el contenido o el fondo lo piden.
+No cuentan dentro del máximo de cinco opcionales. Se usan solo cuando el contenido o el fondo lo piden.
 
 | Efecto | Dónde | Condición |
 |---|---|---|

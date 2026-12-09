@@ -42,7 +42,7 @@ Los efectos y sus límites están en `efectos.md`.
 
 19. El `h1` y la imagen de la portada se ven desde el primer pintado.
 20. Están todos los efectos de base.
-21. Los opcionales de movimiento son tres como máximo, con un solo protagonista.
+21. Los opcionales de movimiento son cinco como máximo, con un solo protagonista.
 22. Una entrada animada se aplica al grupo, nunca a cada bloque.
 23. Todo elemento clicable responde al cursor, al foco y al toque.
 24. El carrusel tiene flechas, deslizamiento y teclado. No avanza solo.

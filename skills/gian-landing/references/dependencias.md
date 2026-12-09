@@ -33,7 +33,7 @@ Si el usuario pide una, se le dice por qué no va y se propone la de la lista.
 - Se usa el gestor de paquetes del proyecto.
 - El nombre exacto de la lista, desde el registro oficial. Nunca un paquete de nombre parecido.
 - La versión estable actual, fijada en el lockfile.
-- Una librería no cambia las reglas: primer pintado, `prefers-reduced-motion`, tres opcionales de movimiento con un protagonista y la lista de lo que delata a una página hecha por IA siguen igual.
+- Una librería no cambia las reglas: primer pintado, `prefers-reduced-motion`, cinco opcionales de movimiento con un protagonista y la lista de lo que delata a una página hecha por IA siguen igual.
 - El carrusel conserva flechas, puntos, teclado y deslizamiento, sin avance automático.
 
 ## Si no se puede instalar
