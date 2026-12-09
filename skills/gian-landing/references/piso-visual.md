@@ -8,7 +8,7 @@ El piso no elige paleta ni forma de las tarjetas. Eso lo decide la skill princip
 
 1. La portada es una imagen o un campo de color que cubre el primer viewport completo. Nunca una miniatura en una columna. En móvil su alto se define con `100svh`, nunca con `100vh`.
 2. Los servicios van en uno de los dos patrones de `secciones.md`. Con tarjetas, cada servicio tiene su propia imagen y dos no comparten foto. En lista editorial, la sección lleva una sola fotografía fuerte del oficio.
-3. Ninguna pantalla completa de scroll queda sin imagen, campo de color o gráfico propio. El mapa cuenta.
+3. Ninguna pantalla completa de scroll queda sin imagen, gráfico o elemento visual propio. El mapa cuenta. Un fondo plano no cuenta. En móvil no hay más de dos pantallas seguidas de solo texto.
 4. Todas las imágenes comparten luz, paleta y tratamiento de color.
 
 ## Fondo y color
@@ -30,7 +30,7 @@ Mínimo propio cuando el host no tiene una skill principal de marketing. Si la t
 
 ## Composición
 
-14. Dos secciones seguidas no repiten esqueleto (por ejemplo, título a la izquierda y lista a la derecha).
+14. Dos secciones seguidas no repiten esqueleto (por ejemplo, título a la izquierda y lista a la derecha). Se comprueba también en móvil, donde varias secciones tienden a quedar como título, frase y lista vertical.
 15. Ninguna fila deja vacío más de un tercio de su ancho, en ningún ancho comprobado. Una rejilla que al cambiar de breakpoint deja una celda sola en su fila se reacomoda.
 16. Una sección de datos (horario, contacto) no ocupa una pantalla completa por sí sola. Se combina con otra.
 17. El texto sobre foto lleva degradado o velo, con contraste AA.

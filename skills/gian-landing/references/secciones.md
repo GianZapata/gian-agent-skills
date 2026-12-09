@@ -19,13 +19,17 @@ La estructura base sola deja una página corta. Se agregan al menos tres de esta
 
 | Sección | Duda que contesta | Contenido | Composición |
 |---|---|---|---|
-| Cómo trabajamos | Qué pasa cuando llego | Tres o cuatro pasos, del primer mensaje a la entrega | Pasos numerados en fila, unidos por una línea. En móvil, en columna |
-| Por qué este negocio | Por qué aquí y no en otro | Tres o cuatro razones cortas apoyadas en datos que ya están en la ficha: días que abre, calificación, ubicación | Lista de afirmaciones con el dato grande al lado. Sin iconos en círculo ni cifras inventadas |
+| Cómo trabajamos | Qué pasa cuando llego | Tres o cuatro pasos, del primer mensaje a la entrega | Línea del tiempo: una línea visible une los pasos, y cada paso lleva su nodo con icono y su número grande. Junto a una foto del oficio. En móvil, línea vertical con los nodos a la izquierda |
+| Por qué este negocio | Por qué aquí y no en otro | Tres o cuatro razones cortas, cada una con un dato real de la ficha: días que abre, calificación, ubicación | Solo con tres datos reales o más. Con menos, va como franja de cifras de una fila, no como sección. Una palabra en grande no es un dato |
 | Preguntas frecuentes | Lo que se pregunta antes de ir | De cuatro a seis preguntas del giro | Acordeón en una columna, con el título a un lado |
 | Zona que atiende | Si me queda cerca | Colonias o zonas cercanas a la dirección | Lista corta junto al mapa. Puede ir dentro de Visítanos |
 | Galería | Cómo es el lugar y el trabajo | Fotos reales del negocio | Rejilla con ampliación. Solo con fotos reales |
 
 Los pasos, las razones y las respuestas no llevan precios, plazos ni garantías que el negocio no haya dado.
+
+Cada sección de contenido lleva un ancla visual: una foto, una línea del tiempo con iconos, una cifra grande o el mapa. Solo el acordeón de preguntas va sin ella, y no quedan dos secciones de solo texto seguidas.
+
+El icono en el nodo de una línea del tiempo no es la fila de tarjetas con icono que prohíbe `efectos.md`: va unido por la línea y numerado.
 
 El orden recomendado es Servicios, Cómo trabajamos, Opiniones, Por qué este negocio, Preguntas frecuentes, Visítanos. Los fondos siguen alternando y dos secciones seguidas no repiten esqueleto.
 
