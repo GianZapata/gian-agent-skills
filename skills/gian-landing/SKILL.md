@@ -4,7 +4,7 @@ description: "Trigger: landing, página de negocio local, demo para prospecto, p
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.9.3"
+  version: "0.9.4"
 ---
 
 # gian-landing
@@ -53,6 +53,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 | Falta otra imagen | Relleno declarado como relleno. No se presenta como final |
 | Patrón de servicios: tarjetas con foto o lista editorial | Elegirlo con la tabla de `references/secciones.md` antes de generar imágenes |
 | El negocio tiene fotos propias | Se prefieren. Confirmar derechos antes de publicar |
+| La página queda corta o con poca información | Agregar secciones de contenido de `references/secciones.md`, con datos de muestra marcados donde falte el dato |
 | El usuario pide algo que rompe el piso visual o los efectos | Advertir en una línea, hacerlo y marcarlo como excepción pedida |
 | Hace falta una librería fuera de la lista de `references/dependencias.md` | Preguntar. Si está en la lista de prohibidas, no se instala |
 | El repo no usa bundler, o un paquete de la lista no se puede instalar | Decirlo, seguir con la alternativa nativa y anotarlo en el reporte |
@@ -63,7 +64,7 @@ Esta skill decide el proceso y el piso visual. La dirección visual la fija la s
 2. Imágenes: `references/imagenes.md`. Usar las que existen, generar las que faltan. Sin esa capacidad: prompt y PARAR.
 3. Paquetes: instalar los de `references/dependencias.md` que aplican al proyecto. Piel: acento, dos tipografías, un fondo claro y uno oscuro.
 4. Portada: construirla completa, con su imagen y sus efectos. Capturas y autoexamen. PARAR: decisión del usuario.
-5. Secciones: `references/secciones.md`. Efectos: `references/efectos.md`.
+5. Secciones: la estructura base y al menos tres de contenido, de `references/secciones.md`. Efectos: `references/efectos.md`.
 6. Verificación: `references/verificacion.md`.
 7. Entrega: reporte y `PENDIENTES.md`.
 

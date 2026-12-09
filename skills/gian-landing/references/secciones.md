@@ -13,6 +13,22 @@ Estructura base. El orden se puede ajustar al negocio. Una sección sin datos no
 | 7 | Pie | Nombre y una línea de datos. No repite lo que ya aparece dos veces | Compacto | Oscuro |
 | 8 | Botón flotante | Acción principal | Aparece al salir la portada. Se oculta, con `IntersectionObserver`, al llegar a la franja de contacto o al pie | — |
 
+## Secciones de contenido
+
+La estructura base sola deja una página corta. Se agregan al menos tres de estas, entre Servicios y la franja de contacto. Cada una contesta una duda que el cliente tiene antes de escribir; ninguna es relleno. Lo que no se tenga a la mano va como muestra marcada, según `datos-de-muestra.md`.
+
+| Sección | Duda que contesta | Contenido | Composición |
+|---|---|---|---|
+| Cómo trabajamos | Qué pasa cuando llego | Tres o cuatro pasos, del primer mensaje a la entrega | Pasos numerados en fila, unidos por una línea. En móvil, en columna |
+| Por qué este negocio | Por qué aquí y no en otro | Tres o cuatro razones cortas apoyadas en datos que ya están en la ficha: días que abre, calificación, ubicación | Lista de afirmaciones con el dato grande al lado. Sin iconos en círculo ni cifras inventadas |
+| Preguntas frecuentes | Lo que se pregunta antes de ir | De cuatro a seis preguntas del giro | Acordeón en una columna, con el título a un lado |
+| Zona que atiende | Si me queda cerca | Colonias o zonas cercanas a la dirección | Lista corta junto al mapa. Puede ir dentro de Visítanos |
+| Galería | Cómo es el lugar y el trabajo | Fotos reales del negocio | Rejilla con ampliación. Solo con fotos reales |
+
+Los pasos, las razones y las respuestas no llevan precios, plazos ni garantías que el negocio no haya dado.
+
+El orden recomendado es Servicios, Cómo trabajamos, Opiniones, Por qué este negocio, Preguntas frecuentes, Visítanos. Los fondos siguen alternando y dos secciones seguidas no repiten esqueleto.
+
 ## Servicios: dos patrones
 
 Se elige en el plan de imágenes, antes de generar.

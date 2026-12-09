@@ -14,8 +14,9 @@ Se responde por escrito, mirando capturas, antes de mostrar la portada y antes d
 8. ¿Dónde está la prueba respecto a la acción principal? ¿En qué punto de la página empiezan las opiniones?
 9. ¿Qué dato aparece completo más de dos veces? ¿Hay filas idénticas sin agrupar?
 10. ¿Cada servicio dice qué problema resuelve con palabras del cliente?
-11. ¿Qué es relleno o dato de muestra?
-12. Si el usuario dijera "le falta algo", ¿qué sería? Corregirlo antes de mostrar.
+11. ¿Cuántas secciones de contenido hay además de la base, y qué duda del cliente contesta cada una?
+12. ¿Qué es relleno o dato de muestra?
+13. Si el usuario dijera "le falta algo", ¿qué sería? Corregirlo antes de mostrar.
 
 ## Capturas
 

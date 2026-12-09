@@ -61,3 +61,4 @@ Los efectos y sus límites están en `efectos.md`.
 31. Cada servicio dice qué problema resuelve con palabras del cliente: el síntoma («rechina al frenar»), no solo el nombre técnico.
 32. Un mismo dato de contacto u horario se muestra completo dos veces como máximo en toda la página. Los botones de acción no cuentan.
 33. Filas con el mismo valor se agrupan. Un horario con días iguales se escribe por rangos.
+34. La página lleva al menos tres secciones de contenido de `secciones.md`, además de la estructura base. Cada una contesta una duda del cliente.

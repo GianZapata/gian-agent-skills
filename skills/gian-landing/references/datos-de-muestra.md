@@ -11,6 +11,9 @@ Sirven para que la propuesta se vea completa cuando un dato no está a la mano. 
 | Frase de portada y textos de sección | Específicos del giro y del lugar, sin superlativos |
 | Reseñas | Texto corto y creíble. Autor genérico («Cliente del taller»), sin nombre de persona real, sin fecha y sin plataforma |
 | Preguntas frecuentes | Las habituales del giro, con respuestas que no prometen plazos ni resultados |
+| Pasos de cómo trabaja | Los habituales del giro, sin costos ni tiempos |
+| Razones para elegirlo | Solo con datos que ya están en la ficha. La frase puede ser de muestra; el dato, no |
+| Zona que atiende | Colonias reales cercanas a la dirección, marcadas como muestra hasta que el dueño las confirme |
 | Cifras del negocio (años, clientes atendidos) | Redondas y modestas |
 | Imágenes | Generadas o de banco, según `imagenes.md` |
 
