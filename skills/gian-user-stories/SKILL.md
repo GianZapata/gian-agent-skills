@@ -1,0 +1,53 @@
+---
+name: gian-user-stories
+description: "Trigger: historia de usuario, user story, criterios de aceptación, refinar ticket, dividir épica. Borradores listos para desarrollo, con grill previo y autoexamen."
+license: Apache-2.0
+metadata:
+  author: gian
+  version: "0.1.0"
+---
+
+# gian-user-stories
+
+## Activation Contract
+
+Cargar al escribir, refinar, dividir o auditar historias de usuario, criterios de aceptación o épicas.
+
+No cargar para reportar un bug, planear la implementación o escribir código. La historia dice qué y por qué; el cómo lo decide la policy de código del host.
+
+## Hard Rules
+
+- Se entrega un borrador. Crear o editar un ticket en Jira, Linear o GitHub requiere que el usuario confirme ese texto exacto.
+- Idioma: el del pedido, salvo que el usuario indique el del equipo.
+- Antes de escribir se aplica el grill de `grill-me`: una pregunta a la vez, cada una con la respuesta recomendada, y lo que responde el código se lee en el código. Si `grill-me` no está instalada, rigen esas mismas reglas.
+- El grill termina cuando la historia pasa `references/listo-para-desarrollo.md`. Una historia clara se escribe sin preguntas.
+- Si lo dudoso son los roles o el vocabulario, proponer una sesión de glosario de dominio (`grill-with-docs` o `domain-modeling`, si el host la tiene) antes de seguir.
+- Con repo disponible, leerlo primero: roles, estados, límites y mensajes que ya existen. Si la historia cambia algo existente, separar el comportamiento actual del nuevo.
+- Actor concreto. Nunca "usuario" a secas.
+- No se inventan métricas, límites, textos de mensajes ni permisos. Lo no confirmado va a Supuestos marcado `por confirmar`.
+- Cada regla de negocio tiene al menos un escenario. El escenario de error existe solo si hay un fallo que el actor ve. Sin escenarios de relleno.
+- Comportamiento observable, no implementación. Tablas, endpoints y librerías van, si acaso, en Notas técnicas.
+- La UI se describe como acción y resultado, no como posición, color o forma.
+- Más de 7 escenarios o más de un flujo independiente: dividir con `references/division.md`, por flujo de valor, nunca por capa.
+- Trabajo sin actor final: se rotula `Tech enabler` y el "Para" nombra la historia que habilita.
+
+## Execution Steps
+
+1. Leer el pedido y, si hay repo, el código y las pantallas involucradas.
+2. Grill hasta pasar la lista de listo para desarrollo.
+3. Decidir si es una historia o varias.
+4. Escribir con `assets/historia.md`. Calibrar el detalle con `references/ejemplos.md`.
+5. Autoexamen contra `references/listo-para-desarrollo.md`. Corregir lo que falle antes de entregar.
+
+## Output Contract
+
+- La o las historias con la plantilla, en orden de entrega si se dividió.
+- Lista de supuestos `por confirmar`, si quedó alguno.
+- Si se dividió, una línea por historia con el valor que entrega sola.
+
+## References
+
+- `assets/historia.md`: plantilla de salida.
+- `references/listo-para-desarrollo.md`: INVEST, lista de listo y antipatrones.
+- `references/division.md`: cuándo y cómo dividir.
+- `references/ejemplos.md`: malo contra bueno.
