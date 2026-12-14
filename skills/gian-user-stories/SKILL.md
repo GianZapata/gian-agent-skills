@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # gian-user-stories
@@ -25,17 +25,18 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - El grill termina cuando la historia pasa `references/listo-para-desarrollo.md`. Una historia clara se escribe sin preguntas.
 - Si lo dudoso son los roles o el vocabulario, proponer una sesión de glosario de dominio (`grill-with-docs` o `domain-modeling`, si el host la tiene) antes de seguir.
 - Con repo disponible, leerlo primero: roles, estados, límites y mensajes que ya existen. Si la historia cambia algo existente, separar el comportamiento actual del nuevo.
-- Actor concreto. Nunca "usuario" a secas. Un rol por `Como`. Si varios roles logran lo mismo por el mismo flujo, el escenario es un `Esquema del escenario` con columna `actor`; si el flujo o la pantalla cambian, es otra historia.
+- Actor concreto. Nunca "usuario" a secas. Un rol por `Como`. Si varios roles o canales (pantalla, portal, API) llegan al mismo comportamiento, el escenario es un `Esquema del escenario` con columna `actor` o `canal`. Es otra historia solo si cambia lo que se comprueba: reglas, resultados o permisos, no solo la puerta de entrada.
 - No se inventan métricas, límites, textos de mensajes ni permisos. Lo no confirmado va a Supuestos marcado `por confirmar`.
 - Cada regla de negocio tiene al menos un escenario. El escenario de error existe solo si hay un fallo que el actor ve. Sin escenarios de relleno.
-- Un escenario prueba una regla. Varias causas con el mismo resultado van en un `Esquema del escenario` con tabla de `Ejemplos`, una fila por causa. Cada fila cuenta como escenario para decidir si se divide.
+- Un escenario prueba una regla. Varias causas con el mismo resultado van en un `Esquema del escenario` con tabla de `Ejemplos`, una fila por causa. Para el límite de 7 se cuentan escenarios y esquemas, no filas; un esquema con más de 7 filas sí pide dividir.
 - Un "o" en una celda de `Ejemplos`, en un `Dado` o en un `Cuando` junta causas o casos: se separa en filas. Si los valores prueban la misma regla con el mismo resultado, se nombra uno solo, concreto.
 - "Claro", "correctamente", "adecuado", "rápido" y parecidos no son un resultado. El "Entonces" nombra el dato, estado o mensaje; si el texto no está confirmado, va a Supuestos.
 - Comportamiento observable, no implementación. Columnas, campos internos, variables de entorno, tablas, endpoints, clases y librerías van solo en Notas técnicas. Comportamiento actual también describe lo que se observa, no el código.
 - El texto que va al tracker no lleva rutas absolutas ni enlaces `file://`. Archivos del repo se citan con ruta relativa a su raíz.
 - Lo que está en Supuestos como `por confirmar` no aparece afirmado en otra sección.
 - La UI se describe como acción y resultado, no como posición, color o forma.
-- Más de 7 escenarios o más de un flujo independiente: dividir con `references/division.md`, por flujo de valor, nunca por capa.
+- Contexto y reglas de negocio no repite lo que ya enumera una tabla de `Ejemplos`: nombra la regla y remite al escenario.
+- Más de 7 escenarios o más de un flujo independiente: dividir con `references/division.md`, por flujo de valor, nunca por capa. No se mueve contenido entre historias para cumplir el límite: si una parte no se puede entregar sin la otra, van juntas.
 - Trabajo sin actor final: se rotula `Tech enabler` y el "Para" nombra la historia que habilita.
 
 ## Execution Steps

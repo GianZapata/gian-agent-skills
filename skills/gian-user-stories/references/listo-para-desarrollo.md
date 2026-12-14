@@ -12,9 +12,10 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 - [ ] Fuera de alcance nombra al menos lo que alguien podría asumir que va incluido.
 - [ ] Si cambia algo existente, Comportamiento actual dice qué pasa hoy.
 - [ ] No hay escenarios de relleno ni secciones vacías.
-- [ ] Tiene 7 escenarios o menos, contando cada fila de `Ejemplos`, y un solo flujo independiente.
+- [ ] Tiene 7 escenarios o menos (cada esquema cuenta uno; un esquema con más de 7 filas no pasa) y un solo flujo independiente.
 - [ ] Ningún escenario mezcla varias reglas. Varias causas con el mismo resultado están en un `Esquema del escenario`.
 - [ ] Ninguna celda de `Ejemplos`, `Dado` ni `Cuando` lleva "o" entre causas, casos o actores. Buscar " o " en esas líneas.
+- [ ] Contexto y reglas no repite filas de `Ejemplos`.
 - [ ] Ninguna columna, variable de entorno, clase o endpoint aparece fuera de Notas técnicas.
 - [ ] No hay rutas absolutas ni enlaces `file://`; los archivos van con ruta relativa al repo.
 - [ ] Nada marcado `por confirmar` en Supuestos se afirma en otra sección.
@@ -22,6 +23,8 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 ## Si se dividió
 
 - [ ] La primera historia entrega valor de punta a punta por sí sola. Si no puede por una dependencia técnica, se dice en el valor de esa historia.
+- [ ] Ninguna historia guarda o habilita algo que otra valida o completa: si no se puede entregar sola, se juntan.
+- [ ] Dos historias no comparten casi los mismos escenarios cambiando solo el actor o el canal; si es así, son una con columna `actor` o `canal`.
 - [ ] Cada historia lista en Dependencias todas las historias que necesita, incluidas las que su texto menciona (pantallas, acciones o flujos de otra historia).
 
 ## INVEST
@@ -44,7 +47,10 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 | "Error claro", "se guarda correctamente" | El mensaje, dato o estado concreto, o Supuesto `por confirmar` |
 | Un escenario con cinco causas de rechazo | `Esquema del escenario` con una fila de `Ejemplos` por causa |
 | Fila "vencido o con vigencia futura" | Una fila por causa; si son el mismo caso, un solo ejemplo concreto |
-| "Como contador o administrador", o un escenario con tres actores | Un rol por `Como`; columna `actor` si es el mismo flujo, otra historia si cambia |
+| "Como contador o administrador", o un escenario con tres actores | Un rol por `Como`; columna `actor` si el comportamiento es el mismo, otra historia si cambia |
+| Historia del panel y otra del portal con los mismos escenarios | Una historia con columna `canal` |
+| Mover un caso a otra historia para quedar en 7 | Contar esquemas, no filas; dividir solo por flujo de valor |
+| Contexto que lista las mismas causas que la tabla | Nombrar la regla y remitir al escenario |
 | Nombre de columna o variable de entorno en un criterio | Nombre del dato como lo ve el actor; lo técnico a Notas técnicas |
 | Enlace `file:///...` en el ticket | Ruta relativa al repo |
 | "Crear endpoint POST /x" como historia | Reescribir hacia el valor del actor, o `Tech enabler` |

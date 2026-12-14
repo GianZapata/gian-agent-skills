@@ -2,9 +2,9 @@
 
 ## Cuándo
 
-- Más de 7 escenarios.
+- Más de 7 escenarios, contando cada esquema como uno.
 - Más de un flujo que el actor podría usar por separado.
-- Varios actores con objetivos distintos.
+- Varios actores con objetivos distintos. El mismo comportamiento por otro rol o canal no divide: columna `actor` o `canal`.
 - El grill abre decisiones que solo afectan a una parte.
 
 ## Cómo
