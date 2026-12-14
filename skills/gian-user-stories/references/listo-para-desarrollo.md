@@ -4,7 +4,7 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 
 ## Lista
 
-- [ ] El actor es un rol concreto que existe en el sistema o en el glosario.
+- [ ] El actor es un rol concreto que existe en el sistema o en el glosario, y el `Como` nombra uno solo.
 - [ ] El "Para" es un beneficio, no la misma acción reescrita.
 - [ ] Cada regla de negocio tiene un escenario que la prueba.
 - [ ] Cada "Entonces" se puede verificar sin interpretar: un dato, un estado, un mensaje, un cambio visible.
@@ -14,6 +14,7 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 - [ ] No hay escenarios de relleno ni secciones vacías.
 - [ ] Tiene 7 escenarios o menos, contando cada fila de `Ejemplos`, y un solo flujo independiente.
 - [ ] Ningún escenario mezcla varias reglas. Varias causas con el mismo resultado están en un `Esquema del escenario`.
+- [ ] Ninguna celda de `Ejemplos`, `Dado` ni `Cuando` lleva "o" entre causas, casos o actores. Buscar " o " en esas líneas.
 - [ ] Ninguna columna, variable de entorno, clase o endpoint aparece fuera de Notas técnicas.
 - [ ] No hay rutas absolutas ni enlaces `file://`; los archivos van con ruta relativa al repo.
 - [ ] Nada marcado `por confirmar` en Supuestos se afirma en otra sección.
@@ -42,6 +43,8 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 | "Rápido", "fácil", "intuitivo" | Número o pasos confirmados, o Supuesto `por confirmar` |
 | "Error claro", "se guarda correctamente" | El mensaje, dato o estado concreto, o Supuesto `por confirmar` |
 | Un escenario con cinco causas de rechazo | `Esquema del escenario` con una fila de `Ejemplos` por causa |
+| Fila "vencido o con vigencia futura" | Una fila por causa; si son el mismo caso, un solo ejemplo concreto |
+| "Como contador o administrador", o un escenario con tres actores | Un rol por `Como`; columna `actor` si es el mismo flujo, otra historia si cambia |
 | Nombre de columna o variable de entorno en un criterio | Nombre del dato como lo ve el actor; lo técnico a Notas técnicas |
 | Enlace `file:///...` en el ticket | Ruta relativa al repo |
 | "Crear endpoint POST /x" como historia | Reescribir hacia el valor del actor, o `Tech enabler` |

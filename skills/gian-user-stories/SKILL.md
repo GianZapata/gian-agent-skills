@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # gian-user-stories
@@ -25,10 +25,11 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - El grill termina cuando la historia pasa `references/listo-para-desarrollo.md`. Una historia clara se escribe sin preguntas.
 - Si lo dudoso son los roles o el vocabulario, proponer una sesión de glosario de dominio (`grill-with-docs` o `domain-modeling`, si el host la tiene) antes de seguir.
 - Con repo disponible, leerlo primero: roles, estados, límites y mensajes que ya existen. Si la historia cambia algo existente, separar el comportamiento actual del nuevo.
-- Actor concreto. Nunca "usuario" a secas.
+- Actor concreto. Nunca "usuario" a secas. Un rol por `Como`. Si varios roles logran lo mismo por el mismo flujo, el escenario es un `Esquema del escenario` con columna `actor`; si el flujo o la pantalla cambian, es otra historia.
 - No se inventan métricas, límites, textos de mensajes ni permisos. Lo no confirmado va a Supuestos marcado `por confirmar`.
 - Cada regla de negocio tiene al menos un escenario. El escenario de error existe solo si hay un fallo que el actor ve. Sin escenarios de relleno.
 - Un escenario prueba una regla. Varias causas con el mismo resultado van en un `Esquema del escenario` con tabla de `Ejemplos`, una fila por causa. Cada fila cuenta como escenario para decidir si se divide.
+- Un "o" en una celda de `Ejemplos`, en un `Dado` o en un `Cuando` junta causas o casos: se separa en filas. Si los valores prueban la misma regla con el mismo resultado, se nombra uno solo, concreto.
 - "Claro", "correctamente", "adecuado", "rápido" y parecidos no son un resultado. El "Entonces" nombra el dato, estado o mensaje; si el texto no está confirmado, va a Supuestos.
 - Comportamiento observable, no implementación. Columnas, campos internos, variables de entorno, tablas, endpoints, clases y librerías van solo en Notas técnicas. Comportamiento actual también describe lo que se observa, no el código.
 - El texto que va al tracker no lleva rutas absolutas ni enlaces `file://`. Archivos del repo se citan con ruta relativa a su raíz.
