@@ -4,20 +4,22 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # gian-user-stories
 
 ## Activation Contract
 
-Cargar al escribir, refinar, dividir o auditar historias de usuario, criterios de aceptación o épicas.
+Cargar al escribir, refinar, dividir o auditar historias de usuario, criterios de aceptación o épicas, incluido partir de un ticket existente ambiguo.
 
 No cargar para reportar un bug, planear la implementación o escribir código. La historia dice qué y por qué; el cómo lo decide la policy de código del host.
 
 ## Hard Rules
 
 - Se entrega un borrador. Crear o editar un ticket en Jira, Linear o GitHub requiere que el usuario confirme ese texto exacto.
+- Un ticket existente es insumo, no destino: se lee, no se edita, y sus ambigüedades alimentan el grill. El resultado es una historia nueva vinculada al origen con relación `Relates`. Si se divide, cada historia se vincula al origen.
+- La historia nueva usa `assets/historia.md`, no el formato del ticket origen.
 - Idioma: el del pedido, salvo que el usuario indique el del equipo.
 - Antes de escribir se aplica el grill de `grill-me`: una pregunta a la vez, cada una con la respuesta recomendada, y lo que responde el código se lee en el código. Si `grill-me` no está instalada, rigen esas mismas reglas.
 - El grill termina cuando la historia pasa `references/listo-para-desarrollo.md`. Una historia clara se escribe sin preguntas.
@@ -33,7 +35,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 
 ## Execution Steps
 
-1. Leer el pedido y, si hay repo, el código y las pantallas involucradas.
+1. Leer el pedido o el ticket origen y, si hay repo, el código y las pantallas involucradas.
 2. Grill hasta pasar la lista de listo para desarrollo.
 3. Decidir si es una historia o varias.
 4. Escribir con `assets/historia.md`. Calibrar el detalle con `references/ejemplos.md`.
@@ -41,6 +43,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 
 ## Output Contract
 
+- Si va a un tracker, una línea por historia antes del cuerpo: proyecto, tipo y vínculo al origen.
 - La o las historias con la plantilla, en orden de entrega si se dividió.
 - Lista de supuestos `por confirmar`, si quedó alguno.
 - Si se dividió, una línea por historia con el valor que entrega sola.
