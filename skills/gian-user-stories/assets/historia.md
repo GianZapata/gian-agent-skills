@@ -13,7 +13,7 @@
 
 ## Comportamiento actual
 
-<!-- Solo si la historia cambia algo que ya existe. Si no, quitar la sección. -->
+<!-- Solo si la historia cambia algo que ya existe. Lo que ve el actor hoy, no el código. Si no, quitar la sección. -->
 
 - [Qué pasa hoy]
 
@@ -31,7 +31,17 @@
 - **Cuando** ...
 - **Entonces** ...
 
-<!-- Un escenario por regla. Agregar el de error solo si hay un fallo que el actor ve. Usar **Y** para condiciones o resultados extra. -->
+### Esquema del escenario 3: [varias causas, mismo resultado]
+
+- **Dado** ...
+- **Cuando** [acción con <causa>]
+- **Entonces** [resultado con <motivo>]
+
+| causa | motivo |
+| --- | --- |
+| ... | ... |
+
+<!-- Un escenario por regla. Agregar el de error solo si hay un fallo que el actor ve. Usar **Y** para condiciones o resultados extra. Usar el esquema solo si hay varias causas con el mismo resultado; si no, quitarlo. Cada fila cuenta como escenario. -->
 
 ## Fuera de alcance
 
@@ -50,4 +60,4 @@
 
 ## Notas técnicas
 
-<!-- Opcional. Lo que el repo ya muestra y ayuda a quien implementa. Nunca define el comportamiento. -->
+<!-- Opcional. Lo que el repo ya muestra y ayuda a quien implementa, con rutas relativas al repo. Nunca define el comportamiento. -->

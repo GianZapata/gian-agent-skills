@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # gian-user-stories
@@ -28,7 +28,11 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - Actor concreto. Nunca "usuario" a secas.
 - No se inventan métricas, límites, textos de mensajes ni permisos. Lo no confirmado va a Supuestos marcado `por confirmar`.
 - Cada regla de negocio tiene al menos un escenario. El escenario de error existe solo si hay un fallo que el actor ve. Sin escenarios de relleno.
-- Comportamiento observable, no implementación. Tablas, endpoints y librerías van, si acaso, en Notas técnicas.
+- Un escenario prueba una regla. Varias causas con el mismo resultado van en un `Esquema del escenario` con tabla de `Ejemplos`, una fila por causa. Cada fila cuenta como escenario para decidir si se divide.
+- "Claro", "correctamente", "adecuado", "rápido" y parecidos no son un resultado. El "Entonces" nombra el dato, estado o mensaje; si el texto no está confirmado, va a Supuestos.
+- Comportamiento observable, no implementación. Columnas, campos internos, variables de entorno, tablas, endpoints, clases y librerías van solo en Notas técnicas. Comportamiento actual también describe lo que se observa, no el código.
+- El texto que va al tracker no lleva rutas absolutas ni enlaces `file://`. Archivos del repo se citan con ruta relativa a su raíz.
+- Lo que está en Supuestos como `por confirmar` no aparece afirmado en otra sección.
 - La UI se describe como acción y resultado, no como posición, color o forma.
 - Más de 7 escenarios o más de un flujo independiente: dividir con `references/division.md`, por flujo de valor, nunca por capa.
 - Trabajo sin actor final: se rotula `Tech enabler` y el "Para" nombra la historia que habilita.

@@ -23,6 +23,6 @@ Cada historia resultante entrega valor sola y atraviesa todas las capas que nece
 
 ## Orden
 
-1. La primera historia es el flujo más corto que ya sirve de punta a punta.
+1. La primera historia es el flujo más corto que ya sirve de punta a punta. Guardar un dato que todavía nadie usa no es punta a punta: juntarlo con el primer uso o, si no cabe, decirlo en el valor de esa historia.
 2. Las siguientes agregan variantes, reglas o actores.
-3. Si una depende de otra, se dice en Dependencias. Si todas dependen entre sí, la división está mal.
+3. Si una depende de otra, se dice en Dependencias, también cuando solo la menciona (por ejemplo, manda al actor a una pantalla que crea otra historia). Si todas dependen entre sí, la división está mal.

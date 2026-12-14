@@ -12,7 +12,16 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 - [ ] Fuera de alcance nombra al menos lo que alguien podría asumir que va incluido.
 - [ ] Si cambia algo existente, Comportamiento actual dice qué pasa hoy.
 - [ ] No hay escenarios de relleno ni secciones vacías.
-- [ ] Tiene 7 escenarios o menos y un solo flujo independiente.
+- [ ] Tiene 7 escenarios o menos, contando cada fila de `Ejemplos`, y un solo flujo independiente.
+- [ ] Ningún escenario mezcla varias reglas. Varias causas con el mismo resultado están en un `Esquema del escenario`.
+- [ ] Ninguna columna, variable de entorno, clase o endpoint aparece fuera de Notas técnicas.
+- [ ] No hay rutas absolutas ni enlaces `file://`; los archivos van con ruta relativa al repo.
+- [ ] Nada marcado `por confirmar` en Supuestos se afirma en otra sección.
+
+## Si se dividió
+
+- [ ] La primera historia entrega valor de punta a punta por sí sola. Si no puede por una dependencia técnica, se dice en el valor de esa historia.
+- [ ] Cada historia lista en Dependencias todas las historias que necesita, incluidas las que su texto menciona (pantallas, acciones o flujos de otra historia).
 
 ## INVEST
 
@@ -31,6 +40,10 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 | --- | --- |
 | "Como usuario" | Rol concreto |
 | "Rápido", "fácil", "intuitivo" | Número o pasos confirmados, o Supuesto `por confirmar` |
+| "Error claro", "se guarda correctamente" | El mensaje, dato o estado concreto, o Supuesto `por confirmar` |
+| Un escenario con cinco causas de rechazo | `Esquema del escenario` con una fila de `Ejemplos` por causa |
+| Nombre de columna o variable de entorno en un criterio | Nombre del dato como lo ve el actor; lo técnico a Notas técnicas |
+| Enlace `file:///...` en el ticket | Ruta relativa al repo |
 | "Crear endpoint POST /x" como historia | Reescribir hacia el valor del actor, o `Tech enabler` |
 | "Botón azul arriba a la derecha" | Acción y resultado |
 | Historia de frontend y otra de backend | Un flujo completo por historia |
