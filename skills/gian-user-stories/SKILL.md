@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.3.2"
+  version: "0.3.3"
 ---
 
 # gian-user-stories
@@ -31,8 +31,8 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - Un escenario prueba una regla. Varias causas con el mismo resultado van en un `Esquema del escenario` con tabla de `Ejemplos`, una fila por causa. Para el límite de 7 se cuentan escenarios y esquemas, no filas; un esquema con más de 7 filas sí pide dividir.
 - Un "o" en una celda de `Ejemplos`, en un `Dado` o en un `Cuando` junta causas o casos: se separa en filas. Si los valores prueban la misma regla con el mismo resultado, se nombra uno solo, concreto.
 - "Claro", "correctamente", "adecuado", "rápido" y parecidos no son un resultado. El "Entonces" nombra el dato, estado o mensaje; si el texto no está confirmado, va a Supuestos.
-- Comportamiento observable, no implementación. Columnas, campos internos, variables de entorno, tablas, endpoints, clases y librerías van solo en Notas técnicas. Comportamiento actual también describe lo que se observa, no el código.
-- El texto que va al tracker no lleva rutas absolutas ni enlaces `file://`. Archivos del repo se citan con ruta relativa a su raíz.
+- El ticket lo leen negocio, QA y PM: se escribe en lenguaje de negocio. Describe lo que el actor ve y hace, no la implementación. No lleva columnas, campos internos, variables de entorno, tablas, endpoints, clases, librerías, rutas de archivos, formatos técnicos ni respuestas de API. Sí lleva los términos del dominio que ese lector ya maneja (siglas fiscales, nombres de documentos). Comportamiento actual también describe lo que se observa, no el código.
+- Lo técnico que ayude a quien implementa va en notas técnicas aparte, fuera del ticket, con rutas relativas al repo, nunca absolutas ni `file://`. Nunca definen comportamiento. A un tracker solo van como comentario, y solo si el usuario lo pide.
 - Lo que está en Supuestos como `por confirmar` no aparece afirmado en otra sección.
 - La UI se describe como acción y resultado, no como posición, color o forma.
 - Contexto y reglas de negocio no repite lo que ya enumera una tabla de `Ejemplos`: nombra la regla y remite al escenario.
@@ -53,6 +53,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - La o las historias con la plantilla, en orden de entrega si se dividió.
 - Lista de supuestos `por confirmar`, si quedó alguno.
 - Si se dividió, una línea por historia con el valor que entrega sola.
+- Opcional, al final y rotuladas como fuera del ticket: notas técnicas por historia.
 
 ## References
 

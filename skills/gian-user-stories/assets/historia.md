@@ -41,7 +41,7 @@
 | --- | --- |
 | ... | ... |
 
-<!-- Un escenario por regla. Agregar el de error solo si hay un fallo que el actor ve. Usar **Y** para condiciones o resultados extra. Usar el esquema solo si hay varias causas con el mismo resultado; si no, quitarlo. Cada fila cuenta como escenario. -->
+<!-- Un escenario por regla. Agregar el de error solo si hay un fallo que el actor ve. Usar **Y** para condiciones o resultados extra. Usar el esquema solo si hay varias causas con el mismo resultado; si no, quitarlo. Para el límite de 7, cada esquema cuenta como un escenario, no cada fila. -->
 
 ## Fuera de alcance
 
@@ -57,7 +57,3 @@
 ## Supuestos
 
 - [Decisión asumida] — `por confirmar`
-
-## Notas técnicas
-
-<!-- Opcional. Lo que el repo ya muestra y ayuda a quien implementa, con rutas relativas al repo. Nunca define el comportamiento. -->

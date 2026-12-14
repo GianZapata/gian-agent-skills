@@ -16,8 +16,8 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 - [ ] Ningún escenario mezcla varias reglas. Varias causas con el mismo resultado están en un `Esquema del escenario`.
 - [ ] Ninguna celda de `Ejemplos`, `Dado` ni `Cuando` lleva "o" entre causas, casos o actores. Buscar " o " en esas líneas.
 - [ ] Contexto y reglas no repite filas de `Ejemplos`.
-- [ ] Ninguna columna, variable de entorno, clase o endpoint aparece fuera de Notas técnicas.
-- [ ] No hay rutas absolutas ni enlaces `file://`; los archivos van con ruta relativa al repo.
+- [ ] El ticket está en lenguaje de negocio: ninguna columna, variable de entorno, clase, endpoint, librería, ruta de archivo, formato técnico ni respuesta de API. Lo técnico está en las notas aparte, fuera del ticket.
+- [ ] Las notas técnicas aparte no llevan rutas absolutas ni enlaces `file://`; los archivos van con ruta relativa al repo.
 - [ ] Nada marcado `por confirmar` en Supuestos se afirma en otra sección.
 
 ## Si se dividió
@@ -32,7 +32,7 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 | Letra | Pregunta | Si falla |
 | --- | --- | --- |
 | Independiente | ¿Se entrega sin esperar otra historia del mismo lote? | Reordenar o fusionar |
-| Negociable | ¿Deja el cómo abierto? | Mover el cómo a Notas técnicas |
+| Negociable | ¿Deja el cómo abierto? | Mover el cómo a las notas técnicas aparte |
 | Valiosa | ¿El actor nota algo al terminar? | Rotular `Tech enabler` o fusionar |
 | Estimable | ¿Quien la lea sabe qué tocar? | Grill o leer el repo |
 | Pequeña | ¿Cabe en una iteración? | `division.md` |
@@ -51,8 +51,11 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 | Historia del panel y otra del portal con los mismos escenarios | Una historia con columna `canal` |
 | Mover un caso a otra historia para quedar en 7 | Contar esquemas, no filas; dividir solo por flujo de valor |
 | Contexto que lista las mismas causas que la tabla | Nombrar la regla y remitir al escenario |
-| Nombre de columna o variable de entorno en un criterio | Nombre del dato como lo ve el actor; lo técnico a Notas técnicas |
-| Enlace `file:///...` en el ticket | Ruta relativa al repo |
+| Nombre de columna o variable de entorno en un criterio | Nombre del dato como lo ve el actor; lo técnico a las notas aparte |
+| Sección de Notas técnicas dentro del ticket | Fuera del ticket; a Jira solo como comentario si el usuario lo pide |
+| "La respuesta de creación no incluye la contraseña" | Lo que ve el actor: "nadie puede ver la contraseña ni descargar los archivos" |
+| "Formato binario DER o texto PEM" | Como lo conoce el actor: "tal como los entrega el SAT"; el formato a las notas aparte |
+| Enlace `file:///...` o ruta de archivo en el ticket | Fuera del ticket; en las notas aparte, ruta relativa al repo |
 | "Crear endpoint POST /x" como historia | Reescribir hacia el valor del actor, o `Tech enabler` |
 | "Botón azul arriba a la derecha" | Acción y resultado |
 | Historia de frontend y otra de backend | Un flujo completo por historia |
