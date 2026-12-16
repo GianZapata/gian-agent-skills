@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # gian-user-stories
@@ -38,7 +38,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - Un "o" en una celda de `Ejemplos`, en un `Dado` o en un `Cuando` junta causas o casos: se separa en filas. Si los valores prueban la misma regla con el mismo resultado, se nombra uno solo, concreto.
 - "Claro", "correctamente", "adecuado", "rápido" y parecidos no son un resultado. El "Entonces" nombra el dato, estado o mensaje; si el texto no está confirmado, va a Supuestos.
 - El ticket lo leen negocio, QA y PM: se escribe en lenguaje de negocio. Describe lo que el actor ve y hace, no la implementación. No lleva columnas, campos internos, variables de entorno, tablas, endpoints, clases, librerías, rutas de archivos, formatos técnicos ni respuestas de API. Sí lleva los términos del dominio que ese lector ya maneja (siglas fiscales, nombres de documentos). Comportamiento actual también describe lo que se observa, no el código.
-- Lo técnico que ayude a quien implementa va en notas técnicas aparte, fuera del ticket, con rutas relativas al repo, nunca absolutas ni `file://`. Nunca definen comportamiento. A un tracker solo van como comentario, y solo si el usuario lo pide.
+- Lo técnico que ayude a quien implementa va en notas técnicas aparte, fuera del ticket, con rutas relativas al repo, nunca absolutas ni `file://`. Nunca definen comportamiento. Nunca se publican en el tracker, ni como comentario.
 - Lo que está en Supuestos como `por confirmar` no aparece afirmado en otra sección.
 - La UI se describe como acción y resultado, no como posición, color o forma.
 - Contexto y reglas de negocio no repite lo que ya enumera una tabla de `Ejemplos`: nombra la regla y remite al escenario.

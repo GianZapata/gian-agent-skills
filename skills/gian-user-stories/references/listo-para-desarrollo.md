@@ -52,7 +52,7 @@ Sirve dos veces: el grill termina cuando todo pasa, y el autoexamen la recorre a
 | Mover un caso a otra historia para quedar en 7 | Contar esquemas, no filas; dividir solo por flujo de valor |
 | Contexto que lista las mismas causas que la tabla | Nombrar la regla y remitir al escenario |
 | Nombre de columna o variable de entorno en un criterio | Nombre del dato como lo ve el actor; lo técnico a las notas aparte |
-| Sección de Notas técnicas dentro del ticket | Fuera del ticket; a Jira solo como comentario si el usuario lo pide |
+| Sección de Notas técnicas dentro del ticket | Fuera del ticket; nunca se publican en el tracker, ni como comentario |
 | "La respuesta de creación no incluye la contraseña" | Lo que ve el actor: "nadie puede ver la contraseña ni descargar los archivos" |
 | "Formato binario DER o texto PEM" | Como lo conoce el actor: "tal como los entrega el SAT"; el formato a las notas aparte |
 | Enlace `file:///...` o ruta de archivo en el ticket | Fuera del ticket; en las notas aparte, ruta relativa al repo |
