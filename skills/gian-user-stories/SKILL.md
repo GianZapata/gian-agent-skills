@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # gian-user-stories
@@ -23,6 +23,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - Del ticket existente no se tocan título, tipo, estado ni comentarios.
 - Antes de crear un ticket se busca en el tracker uno del mismo tema en el proyecto. Si existe, se edita su descripción con la regla anterior. No se crea un segundo ticket para el mismo pedido.
 - Solo se crea un ticket para alcance nuevo: lo que aparece después (en QA, en la implementación) y ningún ticket cubre. Es una historia con solo lo distinto; no repite lo del ticket original. Se enlaza una vez al original: `Blocks` si lo necesita para avanzar, `Relates` si no. Nunca `Duplicate`.
+- Todo ticket nuevo va al sprint activo del proyecto. Si no hay sprint activo, se avisa y se crea sin sprint.
 - Si la historia se divide, las partes van en el mismo bloque, en orden de entrega, salvo que el usuario pida tickets separados.
 - Si ya existe un duplicado (una historia en otro ticket para el mismo pedido): la historia pasa a la descripción del original, los enlaces de dependencia del duplicado pasan al original, y se quitan los enlaces entre ambos. El duplicado no se borra ni cambia de estado.
 - El detalle usa `assets/historia.md`, no el formato del ticket origen.
@@ -55,7 +56,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 
 ## Output Contract
 
-- Si va a un tracker, una línea por historia antes del cuerpo: el ticket cuya descripción se edita, o proyecto, tipo y enlace al original si es alcance nuevo y se crea un ticket.
+- Si va a un tracker, una línea por historia antes del cuerpo: el ticket cuya descripción se edita, o proyecto, tipo, sprint activo y enlace al original si es alcance nuevo y se crea un ticket.
 - Si se edita un ticket, la descripción completa como quedará: texto original, `---` e historia. Y la lista de enlaces que se crean o se quitan.
 - La o las historias con la plantilla, en orden de entrega si se dividió.
 - Lista de supuestos `por confirmar`, si quedó alguno.
