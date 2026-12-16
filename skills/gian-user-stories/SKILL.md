@@ -4,7 +4,7 @@ description: "Trigger: historia de usuario, user story, criterios de aceptación
 license: Apache-2.0
 metadata:
   author: gian
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # gian-user-stories
@@ -18,8 +18,13 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 ## Hard Rules
 
 - Se entrega un borrador. Crear o editar un ticket en Jira, Linear o GitHub requiere que el usuario confirme ese texto exacto.
-- Un ticket existente se lee y no se reescribe: ni su descripción, ni sus comentarios, ni su tipo. Sus ambigüedades alimentan el grill. El detalle acordado se publica como un comentario nuevo en ese mismo ticket, después de que el usuario confirme el texto. No se crea un segundo ticket para el mismo pedido.
-- Solo se crea un ticket nuevo cuando no hay ticket de origen. Si la historia se divide, cada parte va como comentario aparte en el mismo ticket, salvo que el usuario pida tickets separados.
+- Un ticket existente es la fuente de su pedido. Sus ambigüedades alimentan el grill y la historia acordada va en su descripción: el texto original queda arriba, sin cambios; debajo va una línea `---` y la historia desde `## Historia de usuario`, sin la línea de título de la plantilla. Si la descripción estaba vacía, va solo la historia.
+- Si la descripción ya tiene ese bloque, se reemplaza desde su `---`. Nunca hay dos bloques de historia en un ticket.
+- Del ticket existente no se tocan título, tipo, estado ni comentarios.
+- Antes de crear un ticket se busca en el tracker uno del mismo tema en el proyecto. Si existe, se edita su descripción con la regla anterior. No se crea un segundo ticket para el mismo pedido.
+- Solo se crea un ticket para alcance nuevo: lo que aparece después (en QA, en la implementación) y ningún ticket cubre. Es una historia con solo lo distinto; no repite lo del ticket original. Se enlaza una vez al original: `Blocks` si lo necesita para avanzar, `Relates` si no. Nunca `Duplicate`.
+- Si la historia se divide, las partes van en el mismo bloque, en orden de entrega, salvo que el usuario pida tickets separados.
+- Si ya existe un duplicado (una historia en otro ticket para el mismo pedido): la historia pasa a la descripción del original, los enlaces de dependencia del duplicado pasan al original, y se quitan los enlaces entre ambos. El duplicado no se borra ni cambia de estado.
 - El detalle usa `assets/historia.md`, no el formato del ticket origen.
 - Idioma: el del pedido, salvo que el usuario indique el del equipo.
 - Antes de escribir se aplica el grill de `grill-me`: una pregunta a la vez, cada una con la respuesta recomendada, y lo que responde el código se lee en el código. Si `grill-me` no está instalada, rigen esas mismas reglas.
@@ -42,7 +47,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 
 ## Execution Steps
 
-1. Leer el pedido o el ticket origen y, si hay repo, el código y las pantallas involucradas.
+1. Leer el pedido o el ticket origen, buscar en el tracker tickets del mismo tema y, si hay repo, leer el código y las pantallas involucradas.
 2. Grill hasta pasar la lista de listo para desarrollo.
 3. Decidir si es una historia o varias.
 4. Escribir con `assets/historia.md`. Calibrar el detalle con `references/ejemplos.md`.
@@ -50,7 +55,8 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 
 ## Output Contract
 
-- Si va a un tracker, una línea por historia antes del cuerpo: el ticket de origen donde va como comentario, o proyecto y tipo si no hay origen y se crea un ticket nuevo.
+- Si va a un tracker, una línea por historia antes del cuerpo: el ticket cuya descripción se edita, o proyecto, tipo y enlace al original si es alcance nuevo y se crea un ticket.
+- Si se edita un ticket, la descripción completa como quedará: texto original, `---` e historia. Y la lista de enlaces que se crean o se quitan.
 - La o las historias con la plantilla, en orden de entrega si se dividió.
 - Lista de supuestos `por confirmar`, si quedó alguno.
 - Si se dividió, una línea por historia con el valor que entrega sola.
