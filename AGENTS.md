@@ -12,7 +12,7 @@ Publish only:
 - `gian-php-style`
 - `gian-ts-style`
 
-Do not add `gian-daily-work-report`, CV, LinkedIn, or resume skills. Do not commit `evals/`.
+Do not add `gian-daily-work-report`, CV, LinkedIn, or resume skills. Commit `evals/` cases that hold no private data; a case that names a client, a ticket, or a machine path stays outside this repo.
 
 ## Skill text
 
@@ -44,7 +44,7 @@ When a file under `skills/` changes, commit and push in the same turn. Do not as
 
 When the edit changes a rule, run `python3 tools/run-evals.py --skill <name>` from the clone root first. Exit 1 means a case failed or the model call did not finish. Do not publish that change as if the evals passed. Skip the corpus when the edit does not touch a rule. `--model <id>` picks the Claude model for the answer and the judge.
 
-Commit only the skill change and, when it is part of that change, `tools/run-evals.py`. Do not commit `evals/`, `evals-results/`, secrets, or unrelated files. Do not skip hooks.
+Commit only the skill change and, when it is part of that change, `tools/run-evals.py`. Commit `evals/` only without private data. Do not commit `evals-results/`, secrets, or unrelated files. Do not skip hooks.
 
 ## Flow
 

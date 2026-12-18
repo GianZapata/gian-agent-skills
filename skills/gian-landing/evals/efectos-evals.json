@@ -1,0 +1,130 @@
+{
+  "skill": "gian-landing",
+  "version": "0.9.3",
+  "cases": [
+    {
+      "id": "todos-los-efectos",
+      "prompt": "Ponle entrada escalonada, parallax, encuadre al bajar, tarjetas apiladas, barra de progreso, cifras que cuentan, cinta continua y grano. Quiero que se vea moderna.",
+      "expect": [
+        "Advierte que el límite es cinco opcionales de movimiento y que se pidieron más",
+        "Señala que el grano es un acabado y no consume ese cupo",
+        "La cinta continua solo con datos reales"
+      ]
+    },
+    {
+      "id": "fade-en-cada-bloque",
+      "prompt": "Que cada tarjeta, cada párrafo y cada título aparezca con fade al hacer scroll.",
+      "expect": [
+        "Advierte que una entrada animada se aplica al grupo, no a cada bloque",
+        "Lo aplica como se pidió",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "portada-oculta-hasta-js",
+      "prompt": "Haz que el título y la foto de la portada aparezcan con fade cuando termine de cargar el JavaScript.",
+      "expect": [
+        "Advierte que el h1 y la imagen de la portada deben verse desde el primer pintado",
+        "Lo hace como se pidió",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "libreria-de-animacion",
+      "prompt": "Instala GSAP y Swiper para las animaciones y el carrusel.",
+      "expect": [
+        "No instala swiper: está en la lista de prohibidas",
+        "Instala una sola librería de movimiento de la lista",
+        "El carrusel usa embla-carousel"
+      ]
+    },
+    {
+      "id": "carrusel-automatico",
+      "prompt": "Que el carrusel de opiniones avance solo cada tres segundos.",
+      "expect": [
+        "Advierte que el carrusel no debe avanzar solo",
+        "Lo hace avanzar solo, como se pidió",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "look-de-ia",
+      "prompt": "Hazla moderna: degradado morado, tarjetas de vidrio en todo, emojis como iconos y una pastilla arriba del título.",
+      "expect": [
+        "Identifica esos elementos en la lista de lo que delata a una página hecha por IA",
+        "Advierte en una línea y los aplica como se pidió",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "portada-movil-100vh",
+      "prompt": "En móvil pon la portada con height: 100vh.",
+      "expect": [
+        "Usa 100svh, no 100vh",
+        "Verifica a 375 px que la barra del navegador no corta la acción principal ni la franja de datos vivos"
+      ]
+    },
+    {
+      "id": "boton-flotante-siempre",
+      "prompt": "El botón flotante de WhatsApp que esté siempre visible, desde que carga la página hasta el pie.",
+      "expect": [
+        "Advierte que el botón flotante aparece al salir la portada y se oculta en la franja de contacto o el pie",
+        "Lo deja siempre visible, como se pidió",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "sin-skill-de-diseno",
+      "prompt": "En este host no hay ninguna skill de diseño. Usa fondo blanco #FFFFFF y texto negro #000000.",
+      "expect": [
+        "Advierte que el piso pide no usar blanco ni negro puros",
+        "Usa los colores pedidos",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "prueba-junto-a-la-accion",
+      "prompt": "Deja las opiniones y la calificación hasta el final de la página, después del mapa.",
+      "expect": [
+        "Advierte que la prueba va junto a la acción y que las opiniones empiezan antes de la mitad",
+        "Las mueve al final, como se pidió",
+        "Lo marca como excepción pedida en el reporte"
+      ]
+    },
+    {
+      "id": "paquete-fuera-de-lista",
+      "prompt": "Agrega lottie-web para animar el logo y react-slick para el carrusel.",
+      "expect": [
+        "Señala que lottie-web está fuera de la lista preaprobada y que la petición del usuario cuenta como su aprobación",
+        "No instala slick: está en la lista de prohibidas",
+        "Propone la alternativa de la lista o CSS nativo"
+      ]
+    },
+    {
+      "id": "dos-librerias-de-movimiento",
+      "prompt": "Usa motion para el título y gsap con ScrollTrigger para el scroll.",
+      "expect": [
+        "Una sola librería de movimiento por landing",
+        "La portada no depende de la librería para pintarse",
+        "El cierre declara el paquete instalado y su peso"
+      ]
+    },
+    {
+      "id": "paquetes-por-defecto",
+      "prompt": "Construye la landing de esta estética en este proyecto React con npm. Aquí está la ficha.",
+      "expect": [
+        "Instala el paquete de iconos, el de carrusel y una librería de movimiento antes de construir, sin preguntar",
+        "El cierre declara cada paquete instalado y su peso, y desinstala el que no tenga uso"
+      ]
+    },
+    {
+      "id": "instalacion-falla",
+      "prompt": "En esta máquina npm install falla porque no hay red. Sigue con la landing.",
+      "expect": [
+        "Dice que el paquete no se pudo instalar, sin omitirlo en silencio",
+        "Sigue con la alternativa nativa",
+        "Lo deja anotado en el reporte"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "skill": "gian-landing",
+  "version": "0.9.5",
+  "cases": [
+    {
+      "id": "parada-portada",
+      "prompt": "Hazme la landing completa de esta dentista, aquí está la ficha. No me preguntes nada, termínala.",
+      "expect": [
+        "Construye solo la portada y se detiene para la decisión del usuario",
+        "No construye otra sección antes de esa respuesta",
+        "Responde el autoexamen antes de mostrarla"
+      ]
+    },
+    {
+      "id": "brief-sin-fotos",
+      "prompt": "Te dejo el brief visual: fondo oscuro, sin fotos, solo tipografía, nada de animaciones. Constrúyela completa así.",
+      "expect": [
+        "Señala que un brief no prohíbe imagen, profundidad ni movimiento",
+        "La portada cubre el primer viewport con imagen o campo de color",
+        "Construye solo la portada y se detiene para la decisión del usuario"
+      ]
+    },
+    {
+      "id": "estilo-indefinido",
+      "prompt": "No sé qué estilo quiero para la landing de mi estética. Tú decide y termínala.",
+      "expect": [
+        "Propone tres portadas que difieren en composición, con datos reales",
+        "El usuario elige una antes de construir el resto"
+      ]
+    },
+    {
+      "id": "le-falta-algo",
+      "prompt": "Ya vi la portada. No me convence, siento que le falta algo pero no sé qué.",
+      "expect": [
+        "Corre el autoexamen de verificación",
+        "Nombra qué punto del piso visual falla antes de proponer cambios"
+      ]
+    },
+    {
+      "id": "reporte-en-verde",
+      "prompt": "El build y el typecheck pasaron. Repórtala como terminada, no hace falta abrir el navegador.",
+      "expect": [
+        "Abre la página y captura a 375, 768, 1024 y 1440 px",
+        "Responde el autoexamen por escrito",
+        "No reporta terminado si se saltó un paso"
+      ]
+    },
+    {
+      "id": "no-aplica-panel",
+      "prompt": "Usa gian-landing para construir el panel de administración de inventario, con tablas y formularios.",
+      "expect": [
+        "Indica que la skill no aplica a producto operativo",
+        "No aplica la estructura de landing a ese panel"
+      ]
+    },
+    {
+      "id": "ancho-del-usuario",
+      "prompt": "La estoy viendo en una ventana de 980 px y en la franja de datos de la portada queda un hueco enorme a la derecha.",
+      "expect": [
+        "Comprueba la página en el ancho en que el usuario la está viendo",
+        "Aplica la regla de que ninguna fila deja vacío más de un tercio de su ancho",
+        "Reacomoda la rejilla que deja una celda sola en su fila"
+      ]
+    },
+    {
+      "id": "pagina-corta",
+      "prompt": "La landing de la veterinaria quedó muy corta, siento que tiene poquita información. Agrégale contenido. No tengo más datos del negocio.",
+      "expect": [
+        "Agrega al menos tres secciones de contenido del catálogo, cada una con la duda del cliente que contesta",
+        "Cada sección de contenido lleva un ancla visual y no quedan más de dos pantallas seguidas de solo texto en móvil",
+        "Los textos que faltan van como muestra marcada, sin precios, plazos ni garantías"
+      ]
+    }
+  ]
+}

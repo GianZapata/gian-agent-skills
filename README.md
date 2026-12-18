@@ -34,7 +34,7 @@ Copy into a skill folder only:
 - `scripts/`, `references/`, `assets/` (optional)
 - `CHANGELOG.md` if it exists
 
-Do **not** copy `evals/` (local-only; can hold private fixtures). Do not add daily-work-report, CV, LinkedIn, or resume skills here.
+Do **not** copy `evals/` into the installed skill: it only feeds `tools/run-evals.py` in the clone. Do not add daily-work-report, CV, LinkedIn, or resume skills here.
 
 ## What must not appear in skill text
 
@@ -128,7 +128,7 @@ python3 tools/run-behavior.py --cases <cases.json> --model <id> --repeat 2 --jud
 
 The cases file holds `repo`, `base`, optional `link` (for example `node_modules`) and `cases` with `prompt`, optional `setup_files`, and the checks `forbid_added`, `require_added`, `require_removed` (regexes on the diff), `require_read`, `commands` and `expect` (judged). Runs take minutes each, so run cases in parallel and keep the cases file outside this repo when it names a client.
 
-That applies to `skills/<name>/` only. Do not commit `evals/` or `evals-results/`. The same order is in `AGENTS.md`.
+That applies to `skills/<name>/` only. Commit `evals/` cases that hold no private data; a case that names a client, a ticket, or a machine path stays outside this repo. Do not commit `evals-results/`. The same order is in `AGENTS.md`.
 
 ## Update
 
@@ -138,7 +138,7 @@ After the first `npx skills add` (so the CLI lock records provenance):
 npx --yes skills@latest update
 ```
 
-`evals/` are not in git. An update can wipe local `evals/` under the installed skill folder.
+`evals/` live in git under `skills/<name>/evals/`, never under the installed skill folder.
 
 ## License
 

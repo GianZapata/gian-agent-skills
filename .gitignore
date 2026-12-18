@@ -3,3 +3,4 @@
 .atl/
 __pycache__/
 evals-results/
+.codegraph-init.log

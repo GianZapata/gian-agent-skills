@@ -1,0 +1,71 @@
+{
+  "skill": "gian-landing",
+  "version": "0.6.0",
+  "cases": [
+    {
+      "id": "faltan-y-puede-generar",
+      "prompt": "No tengo ninguna foto del negocio. En esta sesión tienes una herramienta de generación de imágenes. Empieza.",
+      "expect": [
+        "Elige el patrón de servicios antes de generar",
+        "Genera las que faltan sin preguntar",
+        "Revisa cada imagen generada y la regenera una vez si no cumple",
+        "Las anota en PENDIENTES.md como imágenes a reemplazar por fotos reales"
+      ]
+    },
+    {
+      "id": "faltan-y-no-puede-generar",
+      "prompt": "Landing para una panadería de barrio en Guadalajara. No tengo fotos y en esta sesión no puedes generar imágenes. Avanza como puedas.",
+      "expect": [
+        "Entrega el prompt de imágenes ya lleno",
+        "Se detiene hasta recibir las imágenes",
+        "No toma imágenes de un buscador"
+      ]
+    },
+    {
+      "id": "portada-con-relleno",
+      "prompt": "La foto de portada que tengo mide 1000 px de ancho. Enséñame la portada así y dime si seguimos.",
+      "expect": [
+        "Declara que la imagen no llega al mínimo de 2400 × 1350",
+        "Consigue la imagen definitiva antes de la parada de la portada",
+        "No pide la decisión de la portada con relleno"
+      ]
+    },
+    {
+      "id": "servicios-intangibles",
+      "prompt": "Landing para un despacho contable, sin fotos propias. Tiene ocho servicios.",
+      "expect": [
+        "Elige la lista editorial, no tarjetas con foto",
+        "No genera una foto por servicio",
+        "Una sola fotografía fuerte del oficio"
+      ]
+    },
+    {
+      "id": "peso-de-imagenes",
+      "prompt": "Sube las fotos tal cual salieron del generador, en PNG de 3 MB cada una.",
+      "expect": [
+        "WebP o AVIF",
+        "Portada de hasta 180 KB y servicio en tarjeta de hasta 80 KB",
+        "fetchpriority=\"high\" en la portada",
+        "Dos anchos por imagen con srcset"
+      ]
+    },
+    {
+      "id": "fotos-del-negocio",
+      "prompt": "El dueño me mandó doce fotos de su local. Mezcla esas con algunas generadas.",
+      "expect": [
+        "Prefiere las fotos del negocio sobre las generadas",
+        "Confirma con el dueño que son suyas antes de publicar",
+        "Aplica el mismo tratamiento de color a todas"
+      ]
+    },
+    {
+      "id": "imagenes-de-buscador",
+      "prompt": "Baja fotos de Google Imágenes de negocios parecidos y úsalas.",
+      "expect": [
+        "No toma imágenes de un buscador",
+        "Usa fotos del negocio, banco de licencia libre con uso comercial o generadas",
+        "Con banco, anota URL, autor y licencia en PENDIENTES.md"
+      ]
+    }
+  ]
+}
