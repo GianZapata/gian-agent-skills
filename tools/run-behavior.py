@@ -15,7 +15,7 @@ Cases file (JSON, kept outside this repo when it names a client):
                 "commands": ["npx tsc --noEmit"],
                 "expect": ["judged against the diff and the final answer"]}]}
 
-Hosts: `grok` (grok -p), `cursor` (cursor-agent -p --force), `claude` (claude -p).
+The agent and the judge run through `claude -p`.
 Each run gets its own `git worktree` in a temp dir that is removed afterwards.
 Reports go to `evals-results/` (git-ignored). Exit code 1 when any check fails.
 """
@@ -61,57 +61,24 @@ SKILLS = ["gian-how-i-code", "gian-development-workflow"]
 
 
 def baseline_env(args: argparse.Namespace) -> dict | None:
-    """Make the agent see the skills of `--baseline <ref>` instead of the installed ones.
-
-    cursor and claude honour HOME, so they get a throwaway home. grok ignores HOME, so its
-    installed skills are swapped in place and restored on exit.
-    """
+    """Make the agent see the skills of `--baseline <ref>` instead of the installed ones."""
     if not args.baseline:
         return None
 
-    if args.host != "grok":
-        home = sh([sys.executable, "-I", str(ROOT / "tools" / "baseline-home.py"), "--ref", args.baseline], ROOT).stdout.strip()
-        atexit.register(shutil.rmtree, home, True)
+    home = sh([sys.executable, "-I", str(ROOT / "tools" / "baseline-home.py"), "--ref", args.baseline], ROOT).stdout.strip()
+    atexit.register(shutil.rmtree, home, True)
 
-        return {**os.environ, "HOME": home}
-
-    store = Path.home() / ".agents" / "skills"
-    backup = Path(tempfile.mkdtemp(prefix="skills-backup-"))
-    stage = Path(sh([sys.executable, "-I", str(ROOT / "tools" / "baseline-home.py"), "--ref", args.baseline], ROOT).stdout.strip())
-
-    def restore() -> None:
-        for skill in SKILLS:
-            if (backup / skill).exists():
-                shutil.rmtree(store / skill, ignore_errors=True)
-                shutil.move(str(backup / skill), store / skill)
-
-        shutil.rmtree(stage, ignore_errors=True)
-        shutil.rmtree(backup, ignore_errors=True)
-
-    atexit.register(restore)
-
-    for skill in SKILLS:
-        shutil.move(str(store / skill), backup / skill)
-        shutil.copytree(stage / ".agents" / "skills" / skill, store / skill)
-
-    return None
+    return {**os.environ, "HOME": home}
 
 
 def agent_command(args: argparse.Namespace, prompt: str, wt: Path) -> list[str]:
-    model = ["-m", args.model] if args.model and args.host == "grok" else ["--model", args.model] if args.model else []
-
-    if args.host == "grok":
-        return ["grok", "-p", prompt, "--cwd", str(wt), "--always-approve", "--no-memory", "--max-turns", str(args.max_turns),
-                "--output-format", "streaming-json", *model]
-
-    if args.host == "cursor":
-        return ["cursor-agent", "-p", "--force", "--trust", "--output-format", "stream-json", *model, prompt]
+    model = ["--model", args.model] if args.model else []
 
     return ["claude", "-p", prompt, "--permission-mode", "bypassPermissions", "--output-format", "stream-json", "--verbose", *model]
 
 
 def parse_stream(raw: str) -> tuple[str, str]:
-    """Return (tool-call blob, final answer text) from a host's JSON-lines stream."""
+    """Return (tool-call blob, final answer text) from claude's JSON-lines stream."""
     tools, text = [], []
 
     for line in raw.splitlines():
@@ -122,11 +89,7 @@ def parse_stream(raw: str) -> tuple[str, str]:
 
         kind = event.get("type")
 
-        if kind == "tool_call" and event.get("subtype") in (None, "started"):
-            tools.append(json.dumps(event, ensure_ascii=False))
-        elif kind == "text" and isinstance(event.get("data"), str):
-            text.append(event["data"])
-        elif kind == "assistant":
+        if kind == "assistant":
             for part in event.get("message", {}).get("content", []):
                 if part.get("type") == "tool_use":
                     tools.append(json.dumps(part, ensure_ascii=False))
@@ -151,10 +114,7 @@ def judge(case: dict, patch: str, answer: str, args: argparse.Namespace) -> list
         answer=answer[:6000],
     )
 
-    if args.judge_model:
-        command = ["cursor-agent", "-p", "--mode", "ask", "--trust", "--model", args.judge_model, "--output-format", "text", prompt]
-    else:
-        command = ["claude", "-p", prompt, "--tools", ""]
+    command = ["claude", "-p", prompt, "--tools", "", *(["--model", args.judge_model] if args.judge_model else [])]
 
     out = sh(command, ROOT, args.timeout).stdout
     start, end = out.find("{"), out.rfind("}")
@@ -199,7 +159,7 @@ def run_once(case: dict, spec: dict, args: argparse.Namespace) -> dict:
         tools, answer = parse_stream(raw)
 
         if not raw.strip():
-            raise RuntimeError(run.stderr.strip()[:400] or f"{args.host} exit {run.returncode}, no output")
+            raise RuntimeError(run.stderr.strip()[:400] or f"claude exit {run.returncode}, no output")
 
         sh("git add -A", wt, shell=True)
         patch = sh(["git", "diff", "--cached", seed, "--", ".", ":(exclude)node_modules"], wt).stdout
@@ -241,7 +201,7 @@ def run_once(case: dict, spec: dict, args: argparse.Namespace) -> dict:
 
 
 def report(rows: list[dict], args: argparse.Namespace) -> str:
-    lines = [f"# Behavior evals ({args.host} {args.model or 'default'})", ""]
+    lines = [f"# Behavior evals (claude {args.model or 'default'})", ""]
     total = failed = 0
 
     for row in rows:
@@ -278,11 +238,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--cases", required=True, help="cases JSON file")
     parser.add_argument("--case", help="only this case id")
-    parser.add_argument("--host", choices=["grok", "cursor", "claude"], default="grok")
-    parser.add_argument("--model", help="model id for the host")
-    parser.add_argument("--judge-model", help="grade `expect` through cursor-agent with this model (default: claude)")
+    parser.add_argument("--model", help="model for the agent (default: claude default)")
+    parser.add_argument("--judge-model", help="model that grades `expect` (default: claude default)")
     parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--max-turns", type=int, default=40)
     parser.add_argument("--timeout", type=int, default=1500, help="seconds per agent run")
     parser.add_argument("--baseline", metavar="REF", help="run with the skills of this git ref of this repo instead of the installed ones")
     parser.add_argument("--keep", action="store_true", help="keep the worktrees")
@@ -312,7 +270,7 @@ def main() -> int:
 
     text = report(rows, args)
     RESULTS.mkdir(exist_ok=True)
-    tag = f"{args.host}-{(args.model or 'default').replace('/', '_')}" + ("-baseline" if args.baseline else "")
+    tag = f"claude-{(args.model or 'default').replace('/', '_')}" + ("-baseline" if args.baseline else "")
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     (RESULTS / f"behavior-{tag}-{stamp}.md").write_text(text)
     (RESULTS / f"behavior-{tag}-{stamp}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
