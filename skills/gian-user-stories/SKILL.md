@@ -54,6 +54,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 3. Decidir si es una historia o varias.
 4. Escribir con `assets/historia.md`. Calibrar el detalle con `references/ejemplos.md`.
 5. Autoexamen contra `references/listo-para-desarrollo.md`. Corregir lo que falle antes de entregar.
+6. Opcional, solo si el usuario lo pide y el host tiene `cross-check`: segunda opinión antes de publicar en el tracker con `xcheck codex,gemini`. El prompt lleva la historia, el ticket origen y `references/listo-para-desarrollo.md`, y pide escenarios faltantes, reglas sin escenario y afirmaciones no confirmadas. Cada hallazgo se verifica contra el código y el ticket antes de cambiar la historia. Nunca `deepseek`: la historia lleva datos del cliente y ese proveedor pasa por un proxy de terceros.
 
 ## Output Contract
 
