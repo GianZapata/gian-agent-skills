@@ -27,6 +27,7 @@ No cargar para reportar un bug, planear la implementación o escribir código. L
 - Si la historia se divide, las partes van en el mismo bloque, en orden de entrega, salvo que el usuario pida tickets separados.
 - Si ya existe un duplicado (una historia en otro ticket para el mismo pedido): la historia pasa a la descripción del original, los enlaces de dependencia del duplicado pasan al original, y se quitan los enlaces entre ambos. El duplicado no se borra ni cambia de estado.
 - El detalle usa `assets/historia.md`, no el formato del ticket origen.
+- Si el ticket pasa a implementación, la rama se llama exactamente como su clave (`PROJ-123`), sin prefijo (`feat/`) ni descripción. La clave se copia del ticket; no se escribe de memoria.
 - Idioma: el del pedido, salvo que el usuario indique el del equipo.
 - Antes de escribir se aplica el grill de `grill-me`: una pregunta a la vez, cada una con la respuesta recomendada, y lo que responde el código se lee en el código. Si `grill-me` no está instalada, rigen esas mismas reglas.
 - El grill termina cuando la historia pasa `references/listo-para-desarrollo.md`. Una historia clara se escribe sin preguntas.
