@@ -105,37 +105,65 @@ class Report:
         self.lines.append(f"  {step:<10} {state}{(' - ' + detail) if detail else ''}")
 
 
-def alias_project(output: str) -> str | None:
+def resolved_aliases(output: str) -> dict:
     try:
         data, _ = json.JSONDecoder().raw_decode(output[output.index("{"):])
-        return data.get("aliases", {}).get("project")
+        return data.get("aliases") or {}
     except (ValueError, AttributeError, IndexError):
-        return None
+        return {}
+
+
+def project_name(folder: Path) -> str | None:
+    config = folder / ".engram/config.json"
+    return json.loads(config.read_text()).get("project_name") if config.exists() else None
+
+
+def write_project_name(folder: Path, project: str) -> None:
+    config = folder / ".engram/config.json"
+    current = json.loads(config.read_text()) if config.exists() else {}
+    config.parent.mkdir(exist_ok=True)
+    config.write_text(json.dumps({**current, "project_name": project}, indent=2) + "\n")
 
 
 def step_engram(root: Path, repos: list[Path], rep: Report) -> None:
-    config = root / ".engram/config.json"
-    want = {"project_name": root.name}
-    current = json.loads(config.read_text()) if config.exists() else None
-    if current and current.get("project_name") == root.name:
-        rep.add("engram", "ok", root.name)
+    """The root config names the project; sub-repo configs and aliases follow it.
+
+    An existing root name wins over the folder name (a repo folder may carry
+    another product name). A sub-repo `.engram/config.json` beats every alias,
+    so one that names another project splits the memory and is rewritten.
+    """
+    project = project_name(root)
+    if project:
+        rep.add("engram", "ok", project)
     elif rep.apply:
-        config.parent.mkdir(exist_ok=True)
-        config.write_text(json.dumps({**(current or {}), **want}, indent=2) + "\n")
-        rep.add("engram", "created", root.name)
+        project = root.name
+        write_project_name(root, project)
+        rep.add("engram", "created", project)
     else:
-        rep.add("engram", "missing", f"would write {config}")
-    for repo in repos:
-        if repo == root:
-            continue
+        project = root.name
+        rep.add("engram", "missing", f"would write {root / '.engram/config.json'}")
+    members = [repo for repo in repos if repo != root]
+    members += [nested for repo in members for nested in child_repos(repo)]  # e.g. repos inside a launcher repo
+    for repo in members:
+        found = project_name(repo)
+        if found and found != project:
+            if rep.apply:
+                write_project_name(repo, project)
+            rep.add("engram", "rewritten" if rep.apply else "conflict", f"{repo.name} config {found} -> {project}")
         code, out = run(["engram", "projects", "alias", "resolve", "--cwd", str(repo)])
-        if code == 0 and alias_project(out) == root.name:
+        if code == 0 and resolved_aliases(out).get("project") == project:
             continue
         if rep.apply:
-            code, out = run(["engram", "projects", "alias", "set", "--cwd", str(repo), "--project", root.name])
-            rep.add("engram", "aliased" if code == 0 else "alias-failed", f"{repo.name} -> {root.name}")
+            code, out = run(["engram", "projects", "alias", "set", "--cwd", str(repo), "--project", project])
+            rep.add("engram", "aliased" if code == 0 else "alias-failed", f"{repo.name} -> {project}")
         else:
-            rep.add("engram", "unaliased", f"{repo.name} -> {root.name}")
+            rep.add("engram", "unaliased", f"{repo.name} -> {project}")
+    code, out = run(["engram", "projects", "alias", "resolve", "--cwd", str(root)])
+    stale = (resolved_aliases(out).get("cwd_alias") or {}).get("project") if code == 0 else None
+    if stale and stale != project:
+        if rep.apply:
+            code, out = run(["engram", "projects", "alias", "set", "--cwd", str(root), "--project", project])
+        rep.add("engram", "realiased" if rep.apply else "stale-alias", f"{root.name} {stale} -> {project}")
 
 
 def step_codegraph(root: Path, rep: Report) -> None:
