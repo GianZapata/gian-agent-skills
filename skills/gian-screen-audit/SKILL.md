@@ -29,7 +29,7 @@ Sin modo y sin `inventory.md` previo, empieza por `inventario`. Con inventario y
 Pídelas una sola vez, juntas, si faltan. No las adivines.
 
 - **Roles.** URL base de cada rol (con puerto) y cómo entrar: sesión ya abierta, o credenciales que el usuario da en el momento. No se buscan en `.env`, seeders ni archivos del proyecto. No se escriben en el reporte.
-- **Viewports.** 1440 siempre. Otros solo si el usuario o el archivo de instrucciones del proyecto los declara, y solo en los módulos indicados.
+- **Viewports.** 1440 siempre. Otros solo si el usuario o el archivo de instrucciones del proyecto los declara, y solo en los módulos indicados. Cada viewport declarado lleva captura, pasada de `checks.md` y sus candidatos. Una pantalla capturada y sin medir a un ancho se lista en `Incompletas` como `<pantalla> @<ancho>`.
 - **Sistema de diseño y manifiesto** (`package.json`, `composer.json` o equivalente), para saber qué componentes y librerías ya existen, y el tema o los tokens (colores, radios), que V2 necesita.
 - **Prohibiciones del proyecto**, si su archivo de instrucciones las trae.
 - **Escrituras declaradas**, solo para flujos (ver Seguridad).
@@ -91,7 +91,7 @@ Un módulo o un flujo por corrida. Un solo navegador: ningún subagente navega.
 8. **Coherencia de acciones.** Cada botón o link lleva a lo que nombra, con el filtro aplicado y visible y la misma cantidad que anunciaba.
 9. **Aplica** `references/rules.md` y `references/coverage.md`. Si es un flujo, llena primero la tabla de `references/flows.md`.
 10. **Ubica la causa.** Lee el código lo justo para nombrar el componente de origen. Una causa es un hallazgo: si ya existe en otro módulo, agrega la pantalla a su lista.
-11. **Cobertura.** Por pantalla marca `sí`, `parcial` o `no` en: pasada visual, interacción, estados, consola y red, medición, candidatos resueltos. Una pantalla con la pasada visual o la medición en `no` se lista en la línea `Incompletas` del encabezado de `<módulo>.md` y no pasa a `auditada` en `inventory.md`.
+11. **Cobertura.** Por pantalla marca `sí`, `parcial` o `no` en: pasada visual, interacción, estados, consola y red, medición, candidatos resueltos. `Visual` es `sí` solo si la pantalla tiene su sección con las seis líneas en `tmp/<módulo>-visual.md`. `Candidatos` es `sí` solo si tiene su sección en `tmp/<módulo>-candidatos.md`. Antes de llenar la tabla abre los dos archivos y cuenta las secciones. Cada módulo escribe sus dos archivos, aunque sus hallazgos ya existan en otro módulo. Una pantalla con la pasada visual o la medición en `no` se lista en la línea `Incompletas` del encabezado de `<módulo>.md` y no pasa a `auditada` en `inventory.md`.
 12. Escribe `<módulo>.md` y actualiza `inventory.md` e `index.md` según `references/report-format.md`.
 13. Entrega el siguiente prompt («implementar» y «re-auditar») y la ruta del reporte, el conteo por severidad y lo no verificado.
 

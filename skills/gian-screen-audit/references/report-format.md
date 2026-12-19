@@ -53,6 +53,7 @@ Pantallas: /users, /users/create, /users/3/edit
 Rol y viewport: admin · 1440
 Visión: archivo — botón principal cobalto arriba a la derecha; zona vacía más grande a la derecha del formulario; ninguno
 Incompletas: /users/3/edit
+Evidencia: tmp/<módulo>-visual.md · <n> pantallas; tmp/<módulo>-candidatos.md · <n> candidatos
 Resumen: 1 Alta · 3 Media · 4 Baja
 
 ## Cobertura
@@ -87,6 +88,8 @@ Un flujo agrega su tabla de `flows.md` y el conteo antes de «Hallazgos».
 
 `Visión` dice cómo se vio la captura: `archivo | inline | subagente | no disponible`, y los tres detalles de la prueba de visión: botón principal (color y posición); zona vacía más grande; elemento desalineado o pegado, o «ninguno». Con `no disponible` no lleva detalles y todo hallazgo visual va a «No verificado».
 
+`Evidencia` contrasta los archivos de la pasada con la tabla de Cobertura. Si `<n> pantallas` en la línea `Evidencia` es menor que las pantallas auditadas del encabezado, las que faltan van en `Incompletas`.
+
 ## Bloque de hallazgo
 
 Se escribe para que otro modelo lo ejecute sin más contexto.
@@ -114,6 +117,7 @@ Nota del usuario:
 - `Criterio de aceptación` es medible o visible en una captura. «Se ve mejor» no sirve.
 - El criterio de aceptación se comprueba solo; si depende de que otro hallazgo se aplique primero, lo dice con su ID.
 - La propuesta es una sola decisión; nunca condicional (si X haz A, si no B).
+- Una causa, un hallazgo. Si la propuesta lista cambios que se pueden aprobar por separado, son hallazgos separados.
 - `No tocar` nombra lo que el cambio no debe mover.
 - Un hallazgo que ya existe en otro módulo no se duplica: se agrega la pantalla a su lista y este reporte lo cita por ID.
 
@@ -134,6 +138,7 @@ Nota del usuario:
 ```
 
 - Sin severidad y fuera del conteo del Resumen.
+- Si las pantallas de la decisión tienen públicos distintos, «Por qué» nombra a cada uno y cada opción dice qué ve cada uno.
 - Dos opciones concretas, ninguna con datos que el sistema no tiene ni con datos de la plataforma en una pantalla sin sesión.
 - Máximo tres por módulo.
 - IDs `DD-01`… únicos en toda la auditoría.

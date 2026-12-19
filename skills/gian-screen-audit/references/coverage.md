@@ -14,6 +14,8 @@ Provócalos con interceptación de red o con datos que ya existan. No escribas p
 | Sin permisos | Responder 403, o entrar con un rol menor | Muestra acciones que luego fallan |
 | Datos largos | Nombre de 80 caracteres, monto de 10 cifras, 50 filas | Texto cortado sin tooltip, columnas que se montan, overflow |
 
+Si el cliente de la app rechaza la respuesta simulada, copia una respuesta real del mismo endpoint y cambia solo el código y el cuerpo del error. Si aun así no se ve el estado, va a «No verificado» con lo que se intentó.
+
 Lo que no se pudo provocar va a «No verificado» con el motivo.
 
 ## C. Consistencia entre pantallas

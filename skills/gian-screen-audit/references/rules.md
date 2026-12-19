@@ -215,6 +215,8 @@ La familia V mira lo que solo se ve en la captura. Cada regla exige un criterio 
 
 Elementos hermanos de un bloque, o de zonas espejo (dos mitades, dos columnas), que deberían compartir borde o renglón y difieren de 2 a 12 px. Se confirma con «Medir elementos señalados» (`checks.md`).
 
+En una pantalla partida en zonas (dos mitades, columnas hermanas), mide siempre con «Medir elementos señalados» el primer y el último texto de cada zona. Una diferencia de 2 a 12 px en `top` o `bottom` entre zonas es candidato, aunque nadie la haya visto.
+
 - Criterio de aceptación: diferencia de 0 a 1 px.
 - BAD: una etiqueta que arranca 6 px a la derecha del borde del pie de su mismo panel; los pies de dos mitades a distinta altura.
 - GOOD: un solo eje por bloque.

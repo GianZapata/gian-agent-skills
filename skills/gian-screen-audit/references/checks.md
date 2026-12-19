@@ -4,10 +4,27 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
 
 ```js
 () => {
+  const clipped = (el) => {
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+      const r = p.getBoundingClientRect();
+      const s = getComputedStyle(p);
+      if (s.opacity === '0') return true;
+      if ((r.width <= 1 || r.height <= 1) && s.overflow !== 'visible') return true;
+    }
+    return false;
+  };
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !clipped(el);
+  };
+  const frameOf = (el) => {
+    const h = el.getBoundingClientRect().height;
+    let node = el;
+    for (let i = 0; i < 4 && node; i++, node = node.parentElement) {
+      if (parseFloat(getComputedStyle(node).borderLeftWidth) > 0 && node.getBoundingClientRect().height <= h + 16) return node;
+    }
+    return el;
   };
   const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();
   const px = (v) => Math.round(parseFloat(v) || 0);
@@ -71,10 +88,18 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
         helper: helperId ? helperId.split(' ').map((id) => clean(document.getElementById(id)?.textContent)).join(' | ') : '',
         value: /pass/i.test([el.type, el.name, el.id, el.getAttribute('autocomplete')].join(' ')) ? '' : (el.value ?? ''),
         disabled: el.disabled || el.readOnly || el.getAttribute('aria-disabled') === 'true',
-        height: Math.round(r.height),
-        radius: s.borderTopLeftRadius,
+        height: Math.round(frameOf(el).getBoundingClientRect().height),
+        radius: getComputedStyle(frameOf(el)).borderTopLeftRadius,
         padLeft: px(s.paddingLeft),
         padRight: px(s.paddingRight),
+        textInset: (() => {
+          const start = r.left + parseFloat(s.paddingLeft);
+          const fr = frameOf(el).getBoundingClientRect();
+          const prev = el.previousElementSibling;
+          const pr = prev && visible(prev) ? prev.getBoundingClientRect() : null;
+          const sameRow = pr && pr.top < r.bottom && pr.bottom > r.top && pr.right <= start + 1 && pr.right > fr.left;
+          return Math.round(start - (sameRow ? pr.right : fr.left));
+        })(),
         labelGap: lr ? Math.round(sameRow ? r.left - lr.right : r.top - lr.bottom) : null,
         labelSide: lr ? (sameRow ? 'inline' : 'above') : null,
         placeholderCut: placeholderCut(el, s),
@@ -88,8 +113,9 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
   const shapeCount = new Map();
   for (const el of [...root.querySelectorAll('button, [role="button"], input:not([type=hidden]):not([type=radio]), select, textarea, [role="combobox"], [role="checkbox"], [role="switch"]')].filter(visible)) {
     if (kind(el) === 'button' && !clean(el.textContent)) continue;
-    const r = el.getBoundingClientRect();
-    const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
+    const box = kind(el) === 'field' ? frameOf(el) : el;
+    const r = box.getBoundingClientRect();
+    const radius = parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0;
     const key = `${kind(el)}|${radius >= r.height / 2 ? 'pill' : radius}`;
     shapeCount.set(key, (shapeCount.get(key) || 0) + 1);
   }
@@ -157,7 +183,7 @@ Un script para evaluar en el navegador (`browser_evaluate`, `page.evaluate` o eq
 | `width.emptyRatio` | `null`: no hay contenido medible; se revisa como estado vacío, no como R4 | E |
 | `controls[].placeholderCut` | `true` | V5 |
 | `shapes[]` | dos filas del mismo `type` con distinto `radius` | R11 si `type` es `field` o `select`; V2 en los demás |
-| `controls[].padLeft` / `padRight` | menor a 8 | R11 |
+| `controls[].textInset` | menor a 8: el texto empieza a menos de 8 px del borde del campo o del divisor que lo precede | R11 |
 | `controls[].labelGap` | menor a 8 | R11 |
 | `controls[].height` o `radius` distintos entre hermanos | cualquier diferencia | R11 |
 | `controls[]` todos `disabled` en una vista de detalle | — | R11 |
@@ -173,10 +199,19 @@ Segundo script, aparte para no inflar el primero. Corre en la captura de viewpor
 
 ```js
 () => {
+  const clipped = (el) => {
+    for (let p = el; p && p !== document.documentElement; p = p.parentElement) {
+      const r = p.getBoundingClientRect();
+      const s = getComputedStyle(p);
+      if (s.opacity === '0') return true;
+      if ((r.width <= 1 || r.height <= 1) && s.overflow !== 'visible') return true;
+    }
+    return false;
+  };
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     const s = getComputedStyle(el);
-    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && !clipped(el);
   };
   const px = (v) => parseFloat(v) || 0;
   const clean = (t) => (t || '').replace(/\s+/g, ' ').trim();

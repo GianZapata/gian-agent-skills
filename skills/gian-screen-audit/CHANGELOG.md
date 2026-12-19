@@ -19,6 +19,7 @@ Agrega dos familias de reglas, decisiones de diseño y corrige las mediciones.
 - R3 y R6 ampliadas.
 - Severidad de paleta, de A y de V.
 - Cobertura por pantalla y línea `Incompletas`; candidatos medidos con destino obligatorio; nombre de la regla en el encabezado del hallazgo; credenciales fuera de snapshots y resultados.
+- Cobertura contrastada con los archivos de la pasada visual y de candidatos, y línea `Evidencia`; viewports declarados sin medir cuentan como incompletos; la medición ignora controles ocultos y lee alto y radio del marco del campo; `textInset` para el texto pegado al borde o al divisor; medición fija de cabecera y pie en zonas espejo.
 
 ## 2.0.0
 
