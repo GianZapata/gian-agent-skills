@@ -50,9 +50,11 @@ Commit only the skill change and, when it is part of that change, `tools/run-eva
 
 0. Before comparing, verifying or editing: `git pull --ff-only origin main`. Compare and sync against `origin/main`, never against an older commit named in a prompt. Never restore the installed copy to an older commit's text; if they differ, report it.
 1. Edit files under `skills/` in this clone.
-2. Apply the same edit to the installed copy of that skill.
+2. Sync the installed copy: `python3 tools/sync-installed.py --apply --skill <name>`, then `--check`. The tool skips `evals/` and `evals-results/` and keeps runtime state in the installed folder.
 3. Commit and push in the same turn, without asking.
 4. After provenance is in the CLI lock: `npx --yes skills@latest update`.
 5. New skill name: `npx --yes skills@latest add GianZapata/gian-agent-skills --skill <name>`.
 
 Do not maintain a hand-made symlink tree between agent skill directories and this clone. Let the CLI install.
+
+The pre-commit hook in `.githooks/` runs `--check` on every staged skill and blocks the commit when the installed copy differs. Enable it once per clone: `git config core.hooksPath .githooks`.

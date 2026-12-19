@@ -1,0 +1,11 @@
+#!/bin/sh
+# Block a commit when a staged skill differs from its installed copy in ~/.agents/skills.
+skills=$(git diff --cached --name-only | sed -n 's#^skills/\([^/]*\)/.*#\1#p' | sort -u)
+args=""
+for name in $skills; do
+  [ -f "skills/$name/SKILL.md" ] && args="$args --skill $name"
+done
+[ -z "$args" ] && exit 0
+python3 tools/sync-installed.py --check $args && exit 0
+echo "pre-commit: installed copy differs. Sync first: python3 tools/sync-installed.py --apply$args" >&2
+exit 1
